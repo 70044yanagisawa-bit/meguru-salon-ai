@@ -435,16 +435,8 @@
   <a class="textlink" href="#apply">応募する</a>
 </div>
 
+<script src="/assets/reveal.js"></script>
 <script>
-// フェードアップ：.reveal が画面に入ったら .is-in を付ける（1回だけ）
-(function(){
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('is-in')});return;}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});
-  },{rootMargin:'0px 0px -12% 0px'});
-  els.forEach(function(el){io.observe(el)});
-})();
 // スマホの固定バーは、ヒーローを過ぎてから、相談セクションが見えるまでの間だけ表示
 (function(){
   var bar=document.getElementById('fixbar'),hero=document.getElementById('top'),talk=document.getElementById('talk');
