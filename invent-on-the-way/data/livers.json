@@ -1,0 +1,80 @@
+{
+  "_説明": "本番用の所属ライバー情報。確定した人だけ載せる。placeholder:true の間は「（…）」の仮表示になり、ページは検索に出さない。空の項目・空の配列はページに表示しない。",
+  "livers": [
+    {
+      "slug": "liver-01",
+      "placeholder": true,
+      "name": "（活動名）",
+      "catch": "（本人らしい一言）",
+      "intro": "（短い紹介文。60〜100字ほど）",
+      "genres": ["（配信ジャンル）"],
+      "photo": "",
+      "is_new": false,
+      "video": "",
+      "style": {
+        "content": "（何を配信しているか）",
+        "audience": "（どんな人に楽しんでもらえるか）",
+        "time": "（主な配信時間）",
+        "app": "TikTok LIVE",
+        "first": "（初めて見る人へのひとこと）"
+      },
+      "profile": [["（項目）", "（内容）"]],
+      "interview": [
+        ["配信を始めたきっかけは？", "（回答）"],
+        ["配信で大切にしていることは？", "（回答）"],
+        ["これから挑戦したいことは？", "（回答）"],
+        ["初めて見に来る方へ、ひとこと！", "（回答）"]
+      ],
+      "challenge": "",
+      "support_voice": "",
+      "links": [],
+      "works": [],
+      "pickup": null
+    },
+    {
+      "slug": "liver-02",
+      "placeholder": true,
+      "name": "（活動名）",
+      "catch": "（本人らしい一言）",
+      "intro": "（短い紹介文。60〜100字ほど）",
+      "genres": ["（配信ジャンル）"],
+      "photo": "",
+      "is_new": false,
+      "video": "",
+      "style": {"content": "（何を配信しているか）", "audience": "（どんな人に楽しんでもらえるか）", "time": "（主な配信時間）", "app": "TikTok LIVE", "first": "（初めて見る人へのひとこと）"},
+      "profile": [["（項目）", "（内容）"]],
+      "interview": [["配信を始めたきっかけは？", "（回答）"], ["これから挑戦したいことは？", "（回答）"]],
+      "challenge": "", "support_voice": "", "links": [], "works": [], "pickup": null
+    },
+    {
+      "slug": "liver-03",
+      "placeholder": true,
+      "name": "（活動名）",
+      "catch": "（本人らしい一言）",
+      "intro": "（短い紹介文。60〜100字ほど）",
+      "genres": ["（配信ジャンル）"],
+      "photo": "",
+      "is_new": false,
+      "video": "",
+      "style": {"content": "（何を配信しているか）", "audience": "（どんな人に楽しんでもらえるか）", "time": "（主な配信時間）", "app": "TikTok LIVE", "first": "（初めて見る人へのひとこと）"},
+      "profile": [["（項目）", "（内容）"]],
+      "interview": [["配信を始めたきっかけは？", "（回答）"], ["これから挑戦したいことは？", "（回答）"]],
+      "challenge": "", "support_voice": "", "links": [], "works": [], "pickup": null
+    },
+    {
+      "slug": "liver-04",
+      "placeholder": true,
+      "name": "（活動名）",
+      "catch": "（本人らしい一言）",
+      "intro": "（短い紹介文。60〜100字ほど）",
+      "genres": ["（配信ジャンル）"],
+      "photo": "",
+      "is_new": false,
+      "video": "",
+      "style": {"content": "（何を配信しているか）", "audience": "（どんな人に楽しんでもらえるか）", "time": "（主な配信時間）", "app": "TikTok LIVE", "first": "（初めて見る人へのひとこと）"},
+      "profile": [["（項目）", "（内容）"]],
+      "interview": [["配信を始めたきっかけは？", "（回答）"], ["これから挑戦したいことは？", "（回答）"]],
+      "challenge": "", "support_voice": "", "links": [], "works": [], "pickup": null
+    }
+  ]
+}
