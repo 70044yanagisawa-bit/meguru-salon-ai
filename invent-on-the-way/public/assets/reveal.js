@@ -1,16 +1,10 @@
 // フェードアップ：スクロールで画面に入った要素を、下からゆっくり浮かび上がらせる（1回だけ）
 // ・HTMLで class="reveal" を付けた要素（順番は style="--d:.2s" で指定）
 // ・下の GROUPS に当てはまる要素（自動で reveal を付け、並んでいるものは少しずつずらす）
+// それ以外の見出し・本文・条件・FAQなどは、読みやすさを優先して固定表示
 (function () {
-  var GROUPS = [
-    'section:not(.hero):not(.apps-band) h2',
-    'section:not(.hero) .lead',
-    '.worry', '.key', '.merits .merit', '.voice', '.sup-item', '.consult',
-    '.staff', '.summary', '.cond-more', '.cond', '.contract',
-    '.concept-head > *', '.concept-item', '.embody', '.approach',
-    '.message > *', '.suits li', '#already .wrap > *', '.faq',
-    '.flow li', '.contact > *', '.apply-row', '.subpage-cta .apply-row'
-  ];
+  // 動かすのは「差別化セクション（HTMLで reveal 指定）」「メリットの数字カード」「相談の流れ」の3か所だけ
+  var GROUPS = ['.key', '.flow li'];
   var STEP = 0.12, MAX = 0.6; // 並んだ要素のずらし幅（秒）と上限
 
   GROUPS.forEach(function (sel) {
