@@ -9,11 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "public"
 PHOTOS = [  # ページ内の写真枠の順番どおり
     ("hero", "仮写真：トップ"),
-    ("voice1", "仮写真：ライバー"), ("voice2", "仮写真：ライバー"), ("voice3", "仮写真：ライバー"),
+    ("liver1", "仮写真：所属ライバー"), ("liver2", "仮写真：所属ライバー"),
     ("staff1", "仮写真：担当者"), ("staff2", "仮写真：担当者"), ("staff3", "仮写真：担当者"),
     ("message", "仮写真：代表"),
 ]
-CREDITS = "Lechon Kirb / Benjamin Combs / Roksolana Zasiadko / Alexander Shustov / Eutah Mizushima / Olu Eletu / Alejandro Escamilla / hieu le"
+CREDITS = "Lechon Kirb / Benjamin Combs / Roksolana Zasiadko / Eutah Mizushima / Olu Eletu / Alejandro Escamilla / hieu le"
 
 s = (ROOT / "index.html").read_text(encoding="utf-8")
 pat = re.compile(r'<div class="ph[^"]*"[^>]*><svg.*?</div>', re.S)

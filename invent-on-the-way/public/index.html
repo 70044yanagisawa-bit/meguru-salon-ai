@@ -17,8 +17,8 @@
   - TikTok LIVE の報酬・条件ページ、100％還元の範囲・受取方法、よくある質問、Instagram / X … href="#TODO-…" の箇所
   - 報酬・費用・契約期間などの条件が、自社の契約内容と一致しているか確認・修正すること
   - 写真：public/assets/photos/ に置き、各枠の <div class="ph">…</div> を <img src="/assets/photos/ファイル名.jpg" alt="写真の説明"> に置き換える
-      ヒーロー（横長/縦長）、所属ライバーの声×3（正方形）、担当者×3（正方形）、代表（縦4:5）
-  - 所属ライバーの声・担当者・代表メッセージの文章と名前（「（ここに…）」「お名前」の箇所）
+      ヒーロー（横長/縦長）、所属ライバー紹介×2（縦4:5）、担当者×3（正方形）、代表（縦4:5）
+  - 所属ライバー紹介（ニックネーム・キャッチコピー・タグ・コメント）、担当者・代表メッセージの文章と名前（「（ここに…）」「お名前」の箇所）
 -->
 <link rel="stylesheet" href="/assets/style.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -153,27 +153,33 @@
   </div>
 </section>
 
-<!-- VOICES -->
-<!-- 写真とコメントが届いたら差し替え。顔出しNGの方は手元・シルエット写真でも可 -->
-<section id="voices">
+<!-- LIVERS（所属ライバー紹介・2人） -->
+<!-- 写真・ニックネーム・キャッチコピー・タグ・コメントが届いたら差し替え -->
+<section id="voices" class="livers-sec">
   <div class="wrap">
-    <h2>所属ライバーの声</h2>
-    <div class="voices">
-      <figure class="voice">
-        <div class="photo voice-photo" title="ライバー本人の写真（顔出しNGなら手元・シルエット）"><div class="ph "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>写真：ライバー本人</span></div></div>
-        <blockquote>（ここに本人のコメント。60〜100字ほど。所属して変わったこと、コーチングで気づいたことなど）</blockquote>
-        <figcaption><b>ニックネーム</b><span>20代・TikTok LIVE</span></figcaption>
-      </figure>
-      <figure class="voice">
-        <div class="photo voice-photo" title="ライバー本人の写真（顔出しNGなら手元・シルエット）"><div class="ph "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>写真：ライバー本人<br>（手元・シルエットでも可）</span></div></div>
-        <blockquote>（ここに本人のコメント。60〜100字ほど。所属して変わったこと、コーチングで気づいたことなど）</blockquote>
-        <figcaption><b>ニックネーム</b><span>20代・TikTok LIVE</span></figcaption>
-      </figure>
-      <figure class="voice">
-        <div class="photo voice-photo" title="ライバー本人の写真（顔出しNGなら手元・シルエット）"><div class="ph "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>写真：ライバー本人</span></div></div>
-        <blockquote>（ここに本人のコメント。60〜100字ほど。所属して変わったこと、コーチングで気づいたことなど）</blockquote>
-        <figcaption><b>ニックネーム</b><span>20代・TikTok LIVE</span></figcaption>
-      </figure>
+    <h2>所属ライバー紹介</h2>
+    <p class="lead">コーチと仲間と一緒に、TikTok LIVE で活動しています。</p>
+    <div class="livers">
+      <article class="liver">
+        <div class="photo liver-photo"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>写真：ライバー本人（縦長）<br>顔出しNGなら手元・シルエットでも可</span></div></div>
+        <div class="liver-plate">
+          <span class="no">LIVER 01</span>
+          <h3 class="liver-name">ニックネーム</h3>
+          <p class="liver-catch">（キャッチコピー：例）雑談で、見る人の一日を少し明るく</p>
+          <ul class="liver-tags"><li>雑談</li><li>20代</li><li>配信歴1年</li></ul>
+        </div>
+        <blockquote class="liver-quote">（ここに本人のコメント。80〜120字ほど。所属して変わったこと、コーチングで気づいたこと、これからの目標など）</blockquote>
+      </article>
+      <article class="liver">
+        <div class="photo liver-photo"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>写真：ライバー本人（縦長）<br>顔出しNGなら手元・シルエットでも可</span></div></div>
+        <div class="liver-plate">
+          <span class="no">LIVER 02</span>
+          <h3 class="liver-name">ニックネーム</h3>
+          <p class="liver-catch">（キャッチコピー：例）歌とトークで、毎晩の居場所をつくる</p>
+          <ul class="liver-tags"><li>歌枠</li><li>20代</li><li>未経験から</li></ul>
+        </div>
+        <blockquote class="liver-quote">（ここに本人のコメント。80〜120字ほど。所属して変わったこと、コーチングで気づいたこと、これからの目標など）</blockquote>
+      </article>
     </div>
   </div>
 </section>

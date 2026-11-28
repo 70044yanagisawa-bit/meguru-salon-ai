@@ -191,17 +191,26 @@ details .d-body{padding:0 0 18px;font-size:14px;color:var(--ink-2);line-height:1
 /* ブランドの飾り：ライムの斜め線（ロゴの y の先端と同じ角度感） */
 .photo.deco::after,.hero-photo::after{content:"";position:absolute;right:-10px;top:24px;width:56px;height:10px;background:var(--lime);border-radius:3px;transform:skewX(-35deg)}
 
-/* voices */
-.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
-.voice{margin:0;display:flex;flex-direction:column}
-.voice-photo{width:120px;height:120px;margin-bottom:20px}
-.voice-photo .ph,.voice-photo img{border-radius:50%}
-.voice-photo .ph{padding:8px}
-.voice-photo .ph span{display:none}
-.voice blockquote{margin:0;font-size:15px;color:var(--ink);line-height:1.9;flex:1}
-.voice figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
-.voice figcaption b{color:var(--ink);margin-right:10px}
-@media (max-width:760px){.voices{grid-template-columns:1fr;gap:36px}.voice{display:grid;grid-template-columns:88px 1fr;column-gap:16px}.voice-photo{width:88px;height:88px;grid-row:span 2;margin:0}}
+/* 所属ライバー紹介（2人を主役に） */
+.livers{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.liver{position:relative}
+.liver:nth-child(2){margin-top:72px}
+.liver-photo{aspect-ratio:4/5}
+.liver-photo .ph,.liver-photo img{border-radius:16px}
+.liver-plate{position:relative;margin:-72px 24px 0 24px;background:var(--card);border-radius:var(--radius);padding:20px 24px 22px;box-shadow:0 10px 30px rgba(27,35,64,.08)}
+.liver-plate::before{content:"";position:absolute;left:24px;top:-6px;width:44px;height:10px;background:var(--lime);border-radius:3px;transform:skewX(-35deg)}
+.liver .no{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue)}
+.liver-name{font-size:clamp(24px,3vw,30px);margin:2px 0 6px;letter-spacing:.06em}
+.liver-catch{font-size:16px;font-weight:700;color:var(--ink);line-height:1.6}
+.liver-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.liver-tags li{font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.liver-quote{margin:20px 24px 0;font-size:15px;color:var(--ink-2);line-height:1.9;padding-left:16px;border-left:2px solid var(--blue)}
+@media (max-width:760px){
+  .livers{grid-template-columns:1fr;gap:48px}
+  .liver:nth-child(2){margin-top:0}
+  .liver-plate{margin:-56px 16px 0}
+  .liver-quote{margin:18px 16px 0}
+}
 
 /* staff */
 .staffs{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
