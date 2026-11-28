@@ -316,3 +316,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
 @media (max-width:600px){.subpage-cta .apply-row{padding:24px 20px}}
 
 #conditions .summary{margin-bottom:0}
+
+/* フェードアップ（スクロールで画面に入ったら、下からゆっくり上がりながら表示） */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity 1s ease var(--d,0s),transform 1s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
+.js .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
