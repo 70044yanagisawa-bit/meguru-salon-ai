@@ -21,6 +21,7 @@
   - 所属ライバーの声・担当者・代表メッセージの文章と名前（「（ここに…）」「お名前」の箇所）
 -->
 <link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -68,11 +69,11 @@
 <!-- WHY（差別化） -->
 <section id="why">
   <div class="wrap">
-    <h2><span class="ib">ライバーが辞めてしまう壁を、</span><span class="ib">「認知科学コーチング」で越える</span></h2>
-    <p class="lead">配信者は、コメントや視聴者数など、外からの刺激を受け続けます。<br>Invent on the way は、事務所の中にコーチがいることを強みにしています。</p>
+    <h2 class="reveal"><span class="ib">ライバーが辞めてしまう壁を、</span><span class="ib">「認知科学コーチング」で越える</span></h2>
+    <p class="lead reveal" style="--d:.12s">配信者は、コメントや視聴者数など、外からの刺激を受け続けます。<br>Invent on the way は、事務所の中にコーチがいることを強みにしています。</p>
 
     <div class="why-grid">
-      <div class="why-panel alone">
+      <div class="why-panel alone reveal" style="--d:.25s">
         <svg viewBox="0 0 320 170" fill="none" stroke="#1b2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="22" y="22" width="70" height="38" rx="8"/><path d="M38 60l-4 12 14-12"/><path d="M34 35h46M34 46h30"/>
           <rect x="226" y="14" width="74" height="38" rx="8"/><path d="M242 52l-4 12 14-12"/><path d="M238 27h48M238 38h30"/>
@@ -86,11 +87,11 @@
         <ul class="why-quotes"><li>3ヶ月でみんな辞めてしまう</li><li>メンタルを病む</li></ul>
         <p class="note">ライバーの方からよく聞く声です。</p>
       </div>
-      <div class="why-mid">
+      <div class="why-mid reveal" style="--d:.5s">
         <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
         <span>パフォーマンス<br>コーチング</span>
       </div>
-      <div class="why-panel together">
+      <div class="why-panel together reveal" style="--d:.75s">
         <svg viewBox="0 0 320 170" fill="none" stroke="#1010ef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="160" cy="92" r="66" stroke="#c9cbd6" stroke-dasharray="2 9"/>
           <circle cx="160" cy="80" r="16"/><path d="M128 146c0-22 14-36 32-36s32 14 32 36z"/>
@@ -107,7 +108,7 @@
       </div>
     </div>
 
-    <div class="strength">
+    <div class="strength reveal" style="--d:1s">
       <span class="k">OUR STRENGTH</span>
       <p>所属するライバーにコーチがつくことで、ライブの質を高め、成果につなげます。</p>
     </div>
@@ -432,6 +433,15 @@
 </div>
 
 <script>
+// フェードアップ：.reveal が画面に入ったら .is-in を付ける（1回だけ）
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('is-in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});
+  },{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
 // スマホの固定バーは、ヒーローを過ぎてから、相談セクションが見えるまでの間だけ表示
 (function(){
   var bar=document.getElementById('fixbar'),hero=document.getElementById('top'),talk=document.getElementById('talk');
