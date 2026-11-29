@@ -530,3 +530,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
 .quals li{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
 @media (max-width:760px){.message{grid-template-columns:1fr}.rep-photo{max-width:180px}}
 .rep-photo{height:auto}
+
+/* SNSの丸いアプリロゴ */
+.sns-icons{list-style:none;display:flex;flex-wrap:wrap;gap:20px 28px}
+.sns-icons a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink-2);font-size:12px;font-weight:500;min-width:64px}
+.sns-ico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.sns-ico svg{width:30px;height:30px}
+.sns-icons a:hover .sns-ico{transform:translateY(-2px)}

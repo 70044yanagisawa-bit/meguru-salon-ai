@@ -160,6 +160,39 @@ SUPPORT = [
 ]
 
 
+
+# SNSの丸いアプリロゴ（ラベルの小文字で選ぶ。該当がなければWebサイトのアイコン）
+TIKTOK_PATH = ("M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03"
+               "c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94"
+               "-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49"
+               ".18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37"
+               "-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61"
+               ".19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z")
+SNS_ICONS = {
+    "tiktok": ('#000', '<svg viewBox="-3.5 -3 31 30" aria-hidden="true">'
+               f'<path d="{TIKTOK_PATH}" fill="#25F4EE" transform="translate(-1.2,-1)"/>'
+               f'<path d="{TIKTOK_PATH}" fill="#FE2C55" transform="translate(1.2,1)"/>'
+               f'<path d="{TIKTOK_PATH}" fill="#fff"/></svg>'),
+    "instagram": ('radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)',
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" aria-hidden="true">'
+                  '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/>'
+                  '<circle cx="16.9" cy="7.1" r="1.1" fill="#fff" stroke="none"/></svg>'),
+    "x": ('#000', '<svg viewBox="-1.5 -1.5 27 27" aria-hidden="true"><path fill="#fff" d="M17.75 3h3.07l-6.72 7.68L22 21h-6.19'
+          'l-4.85-6.34L5.4 21H2.33l7.19-8.21L2 3h6.35l4.38 5.79L17.75 3zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2z"/></svg>'),
+    "youtube": ('#ff0000', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="3.5" fill="#fff"/>'
+                '<path d="M10.2 9.4v5.7l5-2.85z" fill="#ff0000"/></svg>'),
+    "web": ('var(--blue)', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true">'
+            '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.4 2.3 3.5 5 3.5 8s-1.1 5.7-3.5 8c-2.4-2.3-3.5-5-3.5-8s1.1-5.7 3.5-8z"/></svg>'),
+}
+
+
+def sns_icon(label, url):
+    key = label.lower()
+    bg, svg = SNS_ICONS.get(key, SNS_ICONS["web"])
+    return (f'<li><a href="{E(url)}" rel="noopener" aria-label="{E(label)}">'
+            f'<span class="sns-ico" style="background:{bg}">{svg}</span><span class="sns-name">{E(label)}</span></a></li>')
+
+
 def build_top(livers, news, r, photos_dir, preview):
     by = {l["slug"]: l for l in livers}
     picks = [l for l in livers if l.get("pickup")]
@@ -378,9 +411,8 @@ def build_liver(l, livers, news, r, photos_dir, preview):
         sec.append(f'<section class="lp-sec">\n    <h2>活動ニュース・挑戦</h2>\n    {ch}\n    {nl}\n  </section>')
 
     if links:
-        sec.append('<section class="lp-sec">\n    <h2>配信・SNS</h2>\n    <ul class="sns-list">' +
-                   "".join(f'<li><a href="{E(x["url"])}" rel="noopener">{E(x["label"])}<span aria-hidden="true">→</span></a></li>' for x in links) +
-                   "</ul>\n  </section>")
+        sec.append('<section class="lp-sec">\n    <h2>配信・SNS</h2>\n    <ul class="sns-icons">' +
+                   "".join(sns_icon(x["label"], x["url"]) for x in links) + "</ul>\n  </section>")
 
     works = l.get("works") or []
     works_html = ("<p>対応できるお仕事の例</p>" + tags(works, "work-list")) if works else "<p>PR配信やイベント出演など、お仕事のご相談を受け付けています。</p>"
