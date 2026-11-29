@@ -1,0 +1,8 @@
+{
+  "_説明": "デザイン確認用の架空ニュース。/preview/ にだけ使う。",
+  "news": [
+    {"date": "2026-11-20", "category": "所属", "title": "ライバーB（仮）、ライバーD（仮）が所属しました", "livers": ["liver-02", "liver-04"]},
+    {"date": "2026-11-12", "category": "イベント", "title": "ライバーC（仮）が TikTok LIVE のイベントに参加します", "livers": ["liver-03"]},
+    {"date": "2026-11-03", "category": "活動報告", "title": "ライバーA（仮）がオリジナル曲の制作をスタート", "livers": ["liver-01"]}
+  ]
+}

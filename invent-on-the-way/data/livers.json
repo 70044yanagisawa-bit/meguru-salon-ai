@@ -1,0 +1,67 @@
+{
+  "_説明": "本番用の所属ライバー情報。確定した人だけ載せる。空の項目・空の配列はページに表示しない。写真は public/assets/livers/。",
+  "livers": [
+    {
+      "slug": "mukky",
+      "name": "ムキムキむっきー",
+      "catch": "元気がない人は俺んとこ来い！！",
+      "intro": "テンション高め、愛情多め。笑って、ふざけて、全力で生きる、お祭り男。",
+      "genres": [
+        "お祭り",
+        "筋トレ",
+        "自然"
+      ],
+      "photo": "mukky.webp",
+      "is_new": false,
+      "video": "",
+      "style": {
+        "content": "",
+        "audience": "",
+        "time": "",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@mukky_omatsuri"
+        }
+      ],
+      "works": [],
+      "pickup": null
+    },
+    {
+      "slug": "hal",
+      "name": "ハル",
+      "catch": "朝8時から、LIVE配信しています。",
+      "intro": "朝8:00〜LIVE配信。夜の定期配信は、ストーリーで告知しています。",
+      "genres": [],
+      "photo": "hal.webp",
+      "is_new": false,
+      "video": "",
+      "style": {
+        "content": "",
+        "audience": "",
+        "time": "朝8:00〜（夜の定期配信はストーリーで告知）",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@haltakagi"
+        }
+      ],
+      "works": [],
+      "pickup": null
+    }
+  ]
+}
