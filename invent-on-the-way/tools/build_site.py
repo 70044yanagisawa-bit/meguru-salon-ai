@@ -126,7 +126,7 @@ def liver_card(l, r, photos_dir):
         <a class="lcard" href="{r}/livers/{l["slug"]}/">
           <div class="lcard-photo">{photo(l, photos_dir)}{badge}</div>
           <div class="lcard-body">
-            {tags(l.get("genres"))}
+            {tags(l.get("genres")) or '<ul class="genres"></ul>'}
             <h3>{E(l["name"])}</h3>
             <p class="lcard-catch">{E(l["catch"])}</p>
             <span class="lcard-more">プロフィールを見る <span aria-hidden="true">→</span></span>
@@ -162,6 +162,7 @@ def build_top(livers, news, r, photos_dir, preview):
     has_news = bool(news)
     fv_photos = [l for l in livers][:3]
     fv = "".join(f'<figure class="fv-ph fv-ph{i+1}">{photo(l, photos_dir)}</figure>' for i, l in enumerate(fv_photos))
+    fv_n = len(fv_photos)
     cards = "\n".join(liver_card(l, r, photos_dir) for l in livers)
 
     pickup = ""
@@ -245,7 +246,7 @@ def build_top(livers, news, r, photos_dir, preview):
         <a class="btn ghost" href="{r}/contact/#join">所属について相談する</a>
       </div>
     </div>
-    <div class="fv-photos">{fv}</div>
+    <div class="fv-photos n{fv_n}">{fv}</div>
   </div>
 </section>
 
@@ -256,7 +257,7 @@ def build_top(livers, news, r, photos_dir, preview):
       <h2>所属ライバー</h2>
       <p class="sec-copy">あなたらしさが、誰かの楽しみになる。</p>
     </div>
-    <ul class="liver-grid">
+    <ul class="liver-grid n{min(len(livers), 4)}">
 {cards}
     </ul>
   </div>

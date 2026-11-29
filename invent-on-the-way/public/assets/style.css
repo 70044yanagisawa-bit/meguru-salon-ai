@@ -497,3 +497,20 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
   .lp-photo{aspect-ratio:1/1;max-width:none}
   .lp-text h1{margin-top:4px}
 }
+
+/* FVの写真が2枚のとき／1枚のとき */
+.fv-photos.n2{grid-template-columns:1fr 1fr;grid-template-rows:1fr;aspect-ratio:5/4}
+.fv-photos.n2 .fv-ph1{grid-row:auto}
+.fv-photos.n2 .fv-ph2{margin-top:15%;}
+.fv-photos.n1{grid-template-columns:1fr;grid-template-rows:1fr;aspect-ratio:4/5}
+
+/* 人数が少ないときは、カードを大きく見せる */
+.genres{min-height:22px}
+.liver-grid.n1{grid-template-columns:minmax(0,420px)}
+.liver-grid.n2{grid-template-columns:repeat(2,minmax(0,400px));gap:32px}
+.liver-grid.n3{grid-template-columns:repeat(3,1fr);gap:28px}
+.liver-grid.n2 .lcard h3,.liver-grid.n1 .lcard h3{font-size:24px}
+.liver-grid.n2 .lcard-catch,.liver-grid.n1 .lcard-catch{font-size:15px}
+@media (max-width:760px){.liver-grid.n2,.liver-grid.n3{grid-template-columns:repeat(2,1fr);gap:24px 12px}.liver-grid.n2 .lcard h3{font-size:18px}}
+.lcard .genres{min-height:26px}
+@media (max-width:760px){.lcard .genres{flex-wrap:nowrap;overflow:hidden;gap:4px}.lcard .genres li{font-size:11px;padding:2px 8px;white-space:nowrap}}
