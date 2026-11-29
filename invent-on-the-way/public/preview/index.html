@@ -24,10 +24,9 @@
 </header>
 
 <main>
-<!-- FV：写真を全面に、文字は3段だけ -->
-<section class="fv-full" id="top">
-  <div class="fv-bg n2" aria-hidden="true"><div class="fv-bg-ph"><img src="/preview/photos/liver1.webp" alt="ライバーA（仮）" width="800" height="1000" loading="lazy" class=""></div><div class="fv-bg-ph"><img src="/preview/photos/liver2.webp" alt="ライバーB（仮）" width="800" height="1000" loading="lazy" class=""></div></div>
-  <div class="fv-shade" aria-hidden="true"></div>
+<!-- FV：背景は tsParticles（点と線のアニメーション）、文字は3段だけ -->
+<section class="fv-full fv-particles" id="top">
+  <div id="fv-particles" class="fv-bg" aria-hidden="true"></div>
   <div class="wrap fv-inner">
     <p class="fv-pill">ライバー事務所 × コーチング</p>
     <h1><span class="ib">なりたい自分に、</span><span class="ib">今日からなる。</span></h1>
@@ -287,5 +286,7 @@
 
 <a class="float-line" href="/preview/contact/#join">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
+<script src="/assets/vendor/tsparticles.slim.bundle.min.js" defer></script>
+<script src="/assets/fv-particles.js" defer></script>
 </body>
 </html>

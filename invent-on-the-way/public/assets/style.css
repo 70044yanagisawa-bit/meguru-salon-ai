@@ -582,3 +582,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
 .message-body .msg-lead{font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:8px}
 .message-body p+.msg-lead{margin-top:40px}
 .message-body .msg-sign{margin-top:36px;font-size:14px;color:var(--ink-2);text-align:right}
+
+/* FV：tsParticles 版（白基調、文字は中央） */
+.fv-full.fv-particles{background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,var(--white) 60%,#eef0fb 100%);color:var(--ink);align-items:center}
+.fv-particles .fv-bg{position:absolute;inset:0}
+.fv-particles .fv-bg canvas{display:block}
+.fv-particles .fv-inner{pointer-events:none;padding-top:56px;padding-bottom:56px}
+.fv-particles .fv-inner a{pointer-events:auto}
+.fv-particles .fv-pill{background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+.fv-particles h1{color:var(--ink);text-shadow:0 0 24px rgba(250,249,246,.9),0 0 8px rgba(250,249,246,.9)}
+@media (max-width:760px){.fv-full.fv-particles{align-items:center;min-height:calc(100svh - 160px)}}

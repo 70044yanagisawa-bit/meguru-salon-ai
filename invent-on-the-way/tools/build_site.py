@@ -197,13 +197,7 @@ def build_top(livers, news, r, photos_dir, preview):
     by = {l["slug"]: l for l in livers}
     picks = [l for l in livers if l.get("pickup")]
     has_news = bool(news)
-    if filled(SITE.get("fv_photo")) and not preview:
-        fv_bg = f'<img src="/assets/{E(SITE["fv_photo"])}" alt="" class="fv-bg-img">'
-        fv_n = 1
-    else:
-        fv_photos = [l for l in livers][:2]
-        fv_bg = "".join(f'<div class="fv-bg-ph">{photo(l, photos_dir)}</div>' for l in fv_photos)
-        fv_n = len(fv_photos)
+
     cards = "\n".join(liver_card(l, r, photos_dir) for l in livers)
 
     pickup = ""
@@ -275,10 +269,9 @@ def build_top(livers, news, r, photos_dir, preview):
     page += f'''
 
 <main>
-<!-- FV：写真を全面に、文字は3段だけ -->
-<section class="fv-full" id="top">
-  <div class="fv-bg n{fv_n}" aria-hidden="true">{fv_bg}</div>
-  <div class="fv-shade" aria-hidden="true"></div>
+<!-- FV：背景は tsParticles（点と線のアニメーション）、文字は3段だけ -->
+<section class="fv-full fv-particles" id="top">
+  <div id="fv-particles" class="fv-bg" aria-hidden="true"></div>
   <div class="wrap fv-inner">
     <p class="fv-pill">ライバー事務所 × コーチング</p>
     <h1><span class="ib">なりたい自分に、</span><span class="ib">今日からなる。</span></h1>
@@ -371,6 +364,8 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
+<script src="/assets/vendor/tsparticles.slim.bundle.min.js" defer></script>
+<script src="/assets/fv-particles.js" defer></script>
 </body>
 </html>
 '''
