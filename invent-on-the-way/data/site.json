@@ -1,10 +1,10 @@
 {
-  "_説明": "サイト全体の設定。空文字の項目は表示しない（未確定のため）。",
+  "_説明": "サイト全体の設定。空文字の項目は表示しない（未確定のため）。typekit_id に Adobe Fonts のキットIDを入れると、見出しが「見出ゴMB31」になる（Adobe Fonts でこのサイトのドメインを登録したキットが必要）。",
   "office_name": "Invent on the way",
   "company": "CoEmbody株式会社",
   "company_motto": "「共に体現する」",
-  "company_address": "",
-  "company_representative": "",
+  "company_address": "〒108-0073 東京都港区三田3丁目4番3号 RIPL9. 104",
+  "company_representative": "片岡 和也",
   "line_url": "",
   "contact_email": "",
   "privacy_url": "",
@@ -12,5 +12,7 @@
     "instagram": "",
     "x": "",
     "tiktok": ""
-  }
+  },
+  "company_founded": "2024年2月",
+  "typekit_id": ""
 }

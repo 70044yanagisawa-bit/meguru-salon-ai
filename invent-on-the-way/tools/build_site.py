@@ -36,6 +36,7 @@ def filled(v):
 
 # ---------------------------------------------------------------- 共通パーツ
 def head(title, desc, noindex=False):
+    TYPEKIT = (f'\n<link rel="stylesheet" href="https://use.typekit.net/{E(SITE["typekit_id"])}.css">' if filled(SITE.get("typekit_id")) else "")
     robots = '\n<meta name="robots" content="noindex,nofollow">' if noindex else ""
     return f'''<!doctype html>
 <html lang="ja">
@@ -48,7 +49,7 @@ def head(title, desc, noindex=False):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
 <link rel="stylesheet" href="/assets/style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -68,7 +69,7 @@ def header(r, has_news, has_pickup):
     return f'''<header>
   <div class="wrap hd">
     <a class="logo" href="{r}/"><img src="/assets/logo-horizontal.png" alt="Invent on the way" width="771" height="101"></a>
-    <nav class="nav" aria-label="メインメニュー">{links}<a class="btn" href="{r}/contact/">お問い合わせ</a></nav>
+    <nav class="nav" aria-label="メインメニュー">{links}<a href="{r}/contact/">お問い合わせ</a><a class="btn" href="{r}/contact/#join">所属の相談</a></nav>
   </div>
 </header>'''
 
@@ -76,10 +77,12 @@ def header(r, has_news, has_pickup):
 def footer(r):
     s = SITE
     company = [f'<div>運営 {E(s["company"])} {E(s["company_motto"])}</div>']
+    if filled(s.get("company_representative")):
+        company.append(f'<div>代表取締役 {E(s["company_representative"])}</div>')
+    if filled(s.get("company_founded")):
+        company.append(f'<div>設立 {E(s["company_founded"])}</div>')
     if filled(s.get("company_address")):
         company.append(f'<div>所在地 {E(s["company_address"])}</div>')
-    if filled(s.get("company_representative")):
-        company.append(f'<div>代表 {E(s["company_representative"])}</div>')
     links = [f'<a href="{r}/contact/">お問い合わせ</a>', '<a href="/join/">所属について</a>']
     links.append(f'<a href="{E(s["privacy_url"])}">プライバシーポリシー</a>' if filled(s.get("privacy_url"))
                  else '<span class="muted">プライバシーポリシー（準備中）</span>')
@@ -148,6 +151,8 @@ def news_list(news, livers_by_slug, r, limit=None):
     return '<ul class="news">\n' + "\n".join(out) + "\n    </ul>"
 
 
+WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(encoding="utf-8")
+
 SUPPORT = [
     ("コーチがつく", "所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。"),
     ("ライバー同士で振り返る", "ライバー同士がコーチとして対話し、状態を整え、次の配信で新しいやり方を試します。"),
@@ -156,13 +161,44 @@ SUPPORT = [
 ]
 
 
+
+# SNSの丸いアプリロゴ（ラベルの小文字で選ぶ。該当がなければWebサイトのアイコン）
+TIKTOK_PATH = ("M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03"
+               "c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94"
+               "-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49"
+               ".18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37"
+               "-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61"
+               ".19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z")
+SNS_ICONS = {
+    "tiktok": ('#000', '<svg viewBox="-3.5 -3 31 30" aria-hidden="true">'
+               f'<path d="{TIKTOK_PATH}" fill="#25F4EE" transform="translate(-1.2,-1)"/>'
+               f'<path d="{TIKTOK_PATH}" fill="#FE2C55" transform="translate(1.2,1)"/>'
+               f'<path d="{TIKTOK_PATH}" fill="#fff"/></svg>'),
+    "instagram": ('radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)',
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" aria-hidden="true">'
+                  '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/>'
+                  '<circle cx="16.9" cy="7.1" r="1.1" fill="#fff" stroke="none"/></svg>'),
+    "x": ('#000', '<svg viewBox="-1.5 -1.5 27 27" aria-hidden="true"><path fill="#fff" d="M17.75 3h3.07l-6.72 7.68L22 21h-6.19'
+          'l-4.85-6.34L5.4 21H2.33l7.19-8.21L2 3h6.35l4.38 5.79L17.75 3zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2z"/></svg>'),
+    "youtube": ('#ff0000', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="3.5" fill="#fff"/>'
+                '<path d="M10.2 9.4v5.7l5-2.85z" fill="#ff0000"/></svg>'),
+    "web": ('var(--blue)', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true">'
+            '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.4 2.3 3.5 5 3.5 8s-1.1 5.7-3.5 8c-2.4-2.3-3.5-5-3.5-8s1.1-5.7 3.5-8z"/></svg>'),
+}
+
+
+def sns_icon(label, url):
+    key = label.lower()
+    bg, svg = SNS_ICONS.get(key, SNS_ICONS["web"])
+    return (f'<li><a href="{E(url)}" rel="noopener" aria-label="{E(label)}">'
+            f'<span class="sns-ico" style="background:{bg}">{svg}</span><span class="sns-name">{E(label)}</span></a></li>')
+
+
 def build_top(livers, news, r, photos_dir, preview):
     by = {l["slug"]: l for l in livers}
     picks = [l for l in livers if l.get("pickup")]
     has_news = bool(news)
-    fv_photos = [l for l in livers][:3]
-    fv = "".join(f'<figure class="fv-ph fv-ph{i+1}">{photo(l, photos_dir)}</figure>' for i, l in enumerate(fv_photos))
-    fv_n = len(fv_photos)
+
     cards = "\n".join(liver_card(l, r, photos_dir) for l in livers)
 
     pickup = ""
@@ -234,19 +270,31 @@ def build_top(livers, news, r, photos_dir, preview):
     page += f'''
 
 <main>
-<!-- FV -->
-<section class="fv" id="top">
-  <div class="wrap fv-grid">
-    <div class="fv-text">
-      <p class="kicker">TikTok LIVE 専門 ライバー事務所 × コーチング</p>
-      <h1><span class="ib">なりたい自分に、</span><span class="ib">今日からなる。</span></h1>
-      <p class="lead">ライバー同士がコーチとして支え合い、配信で育てた信頼を、自分の商品や仕事につなげる事務所です。</p>
+<!-- FV：背景は tsParticles（点と線のアニメーション）、文字は3段だけ -->
+<section class="fv-full fv-particles" id="top">
+  <div id="fv-particles" class="fv-bg" aria-hidden="true"></div>
+  <div class="wrap fv-inner">
+    <p class="fv-pill">ライバー事務所 × コーチング</p>
+    <h1><span class="ib">なりたい自分に、</span><span class="ib">今日からなる。</span></h1>
+    <p class="fv-band">TikTok LIVE 専門のライバー事務所</p>
+  </div>
+</section>
+
+<!-- 2画面目：事務所の紹介と強み（FVから移動） -->
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div>
+      <p class="intro-lead">ライバー同士がコーチとして支え合い、配信で育てた信頼を、自分の商品や仕事につなげる事務所です。</p>
       <div class="btns">
         <a class="btn" href="#livers">ライバーを見る</a>
         <a class="btn ghost" href="{r}/contact/#join">所属について相談する</a>
       </div>
     </div>
-    <div class="fv-photos n{fv_n}">{fv}</div>
+    <ul class="badges">
+      <li><b>TikTok LIVE</b>専門</li>
+      <li><b>コーチ</b>がつく</li>
+      <li><b>顔出し</b>は自由</li>
+    </ul>
   </div>
 </section>
 
@@ -268,10 +316,9 @@ def build_top(livers, news, r, photos_dir, preview):
 <section id="support">
   <div class="wrap">
     <h2>事務所のサポート</h2>
-    <p class="lead">配信者は、コメントや視聴者数など、外からの刺激を受け続けます。事務所の中にコーチがいることが、私たちの強みです。</p>
+{WHY}
     <ol class="supports">{support_items}</ol>
 {voice_html}
-    <p class="cond-more"><a class="textlink" href="/join/#why">コーチングについて詳しく見る →</a></p>
   </div>
 </section>
 
@@ -316,12 +363,10 @@ def build_top(livers, news, r, photos_dir, preview):
 
 {footer(r)}
 
-<div class="fixbar" id="fixbar">
-  <a class="btn" href="#livers">ライバーを見る</a>
-  <a class="textlink" href="{r}/contact/#join">所属の相談</a>
-</div>
+<a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/fixbar.js"></script>
+<script src="/assets/vendor/tsparticles.slim.bundle.min.js" defer></script>
+<script src="/assets/fv-particles.js" defer></script>
 </body>
 </html>
 '''
@@ -375,9 +420,8 @@ def build_liver(l, livers, news, r, photos_dir, preview):
         sec.append(f'<section class="lp-sec">\n    <h2>活動ニュース・挑戦</h2>\n    {ch}\n    {nl}\n  </section>')
 
     if links:
-        sec.append('<section class="lp-sec">\n    <h2>配信・SNS</h2>\n    <ul class="sns-list">' +
-                   "".join(f'<li><a href="{E(x["url"])}" rel="noopener">{E(x["label"])}<span aria-hidden="true">→</span></a></li>' for x in links) +
-                   "</ul>\n  </section>")
+        sec.append('<section class="lp-sec">\n    <h2>配信・SNS</h2>\n    <ul class="sns-icons">' +
+                   "".join(sns_icon(x["label"], x["url"]) for x in links) + "</ul>\n  </section>")
 
     works = l.get("works") or []
     works_html = ("<p>対応できるお仕事の例</p>" + tags(works, "work-list")) if works else "<p>PR配信やイベント出演など、お仕事のご相談を受け付けています。</p>"
@@ -603,6 +647,8 @@ def sync_join():
     s = re.sub(r"<header>.*?</header>", header("", bool(load("news.json")["news"]),
                                                any(l.get("pickup") for l in load("livers.json")["livers"])), s, count=1, flags=re.S)
     s = re.sub(r"<footer>.*?</footer>", footer(""), s, count=1, flags=re.S)
+    s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
+               lambda m: head("", "").split("<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n")[1].split("\n<link rel=\"stylesheet\" href=\"/assets/style.css\">")[0], s, count=1)
     p.write_text(s, encoding="utf-8")
 
 
