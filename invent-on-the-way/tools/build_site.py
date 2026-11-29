@@ -68,7 +68,7 @@ def header(r, has_news, has_pickup):
     return f'''<header>
   <div class="wrap hd">
     <a class="logo" href="{r}/"><img src="/assets/logo-horizontal.png" alt="Invent on the way" width="771" height="101"></a>
-    <nav class="nav" aria-label="メインメニュー">{links}<a class="btn" href="{r}/contact/">お問い合わせ</a></nav>
+    <nav class="nav" aria-label="メインメニュー">{links}<a href="{r}/contact/">お問い合わせ</a><a class="btn" href="{r}/contact/#join">所属の相談</a></nav>
   </div>
 </header>'''
 
@@ -197,9 +197,13 @@ def build_top(livers, news, r, photos_dir, preview):
     by = {l["slug"]: l for l in livers}
     picks = [l for l in livers if l.get("pickup")]
     has_news = bool(news)
-    fv_photos = [l for l in livers][:3]
-    fv = "".join(f'<figure class="fv-ph fv-ph{i+1}">{photo(l, photos_dir)}</figure>' for i, l in enumerate(fv_photos))
-    fv_n = len(fv_photos)
+    if filled(SITE.get("fv_photo")) and not preview:
+        fv_bg = f'<img src="/assets/{E(SITE["fv_photo"])}" alt="" class="fv-bg-img">'
+        fv_n = 1
+    else:
+        fv_photos = [l for l in livers][:2]
+        fv_bg = "".join(f'<div class="fv-bg-ph">{photo(l, photos_dir)}</div>' for l in fv_photos)
+        fv_n = len(fv_photos)
     cards = "\n".join(liver_card(l, r, photos_dir) for l in livers)
 
     pickup = ""
@@ -271,19 +275,32 @@ def build_top(livers, news, r, photos_dir, preview):
     page += f'''
 
 <main>
-<!-- FV -->
-<section class="fv" id="top">
-  <div class="wrap fv-grid">
-    <div class="fv-text">
-      <p class="kicker">TikTok LIVE 専門 ライバー事務所 × コーチング</p>
-      <h1><span class="ib">なりたい自分に、</span><span class="ib">今日からなる。</span></h1>
-      <p class="lead">ライバー同士がコーチとして支え合い、配信で育てた信頼を、自分の商品や仕事につなげる事務所です。</p>
+<!-- FV：写真を全面に、文字は3段だけ -->
+<section class="fv-full" id="top">
+  <div class="fv-bg n{fv_n}" aria-hidden="true">{fv_bg}</div>
+  <div class="fv-shade" aria-hidden="true"></div>
+  <div class="wrap fv-inner">
+    <p class="fv-pill">ライバー事務所 × コーチング</p>
+    <h1><span class="ib">なりたい自分に、</span><span class="ib">今日からなる。</span></h1>
+    <p class="fv-band">TikTok LIVE 専門のライバー事務所</p>
+  </div>
+</section>
+
+<!-- 2画面目：事務所の紹介と強み（FVから移動） -->
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div>
+      <p class="intro-lead">ライバー同士がコーチとして支え合い、配信で育てた信頼を、自分の商品や仕事につなげる事務所です。</p>
       <div class="btns">
         <a class="btn" href="#livers">ライバーを見る</a>
         <a class="btn ghost" href="{r}/contact/#join">所属について相談する</a>
       </div>
     </div>
-    <div class="fv-photos n{fv_n}">{fv}</div>
+    <ul class="badges">
+      <li><b>TikTok LIVE</b>専門</li>
+      <li><b>コーチ</b>がつく</li>
+      <li><b>顔出し</b>は自由</li>
+    </ul>
   </div>
 </section>
 
@@ -352,12 +369,8 @@ def build_top(livers, news, r, photos_dir, preview):
 
 {footer(r)}
 
-<div class="fixbar" id="fixbar">
-  <a class="btn" href="#livers">ライバーを見る</a>
-  <a class="textlink" href="{r}/contact/#join">所属の相談</a>
-</div>
+<a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/fixbar.js"></script>
 </body>
 </html>
 '''
