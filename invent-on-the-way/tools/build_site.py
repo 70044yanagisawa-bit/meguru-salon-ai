@@ -36,6 +36,7 @@ def filled(v):
 
 # ---------------------------------------------------------------- 共通パーツ
 def head(title, desc, noindex=False):
+    TYPEKIT = (f'\n<link rel="stylesheet" href="https://use.typekit.net/{E(SITE["typekit_id"])}.css">' if filled(SITE.get("typekit_id")) else "")
     robots = '\n<meta name="robots" content="noindex,nofollow">' if noindex else ""
     return f'''<!doctype html>
 <html lang="ja">
@@ -48,7 +49,7 @@ def head(title, desc, noindex=False):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
 <link rel="stylesheet" href="/assets/style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -646,6 +647,8 @@ def sync_join():
     s = re.sub(r"<header>.*?</header>", header("", bool(load("news.json")["news"]),
                                                any(l.get("pickup") for l in load("livers.json")["livers"])), s, count=1, flags=re.S)
     s = re.sub(r"<footer>.*?</footer>", footer(""), s, count=1, flags=re.S)
+    s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
+               lambda m: head("", "").split("<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n")[1].split("\n<link rel=\"stylesheet\" href=\"/assets/style.css\">")[0], s, count=1)
     p.write_text(s, encoding="utf-8")
 
 
