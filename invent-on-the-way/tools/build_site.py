@@ -76,10 +76,12 @@ def header(r, has_news, has_pickup):
 def footer(r):
     s = SITE
     company = [f'<div>運営 {E(s["company"])} {E(s["company_motto"])}</div>']
+    if filled(s.get("company_representative")):
+        company.append(f'<div>代表取締役 {E(s["company_representative"])}</div>')
+    if filled(s.get("company_founded")):
+        company.append(f'<div>設立 {E(s["company_founded"])}</div>')
     if filled(s.get("company_address")):
         company.append(f'<div>所在地 {E(s["company_address"])}</div>')
-    if filled(s.get("company_representative")):
-        company.append(f'<div>代表 {E(s["company_representative"])}</div>')
     links = [f'<a href="{r}/contact/">お問い合わせ</a>', '<a href="/join/">所属について</a>']
     links.append(f'<a href="{E(s["privacy_url"])}">プライバシーポリシー</a>' if filled(s.get("privacy_url"))
                  else '<span class="muted">プライバシーポリシー（準備中）</span>')
@@ -147,6 +149,8 @@ def news_list(news, livers_by_slug, r, limit=None):
       </li>''')
     return '<ul class="news">\n' + "\n".join(out) + "\n    </ul>"
 
+
+WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(encoding="utf-8")
 
 SUPPORT = [
     ("コーチがつく", "所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。"),
@@ -268,10 +272,9 @@ def build_top(livers, news, r, photos_dir, preview):
 <section id="support">
   <div class="wrap">
     <h2>事務所のサポート</h2>
-    <p class="lead">配信者は、コメントや視聴者数など、外からの刺激を受け続けます。事務所の中にコーチがいることが、私たちの強みです。</p>
+{WHY}
     <ol class="supports">{support_items}</ol>
 {voice_html}
-    <p class="cond-more"><a class="textlink" href="/join/#why">コーチングについて詳しく見る →</a></p>
   </div>
 </section>
 

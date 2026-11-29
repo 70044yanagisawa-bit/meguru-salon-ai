@@ -514,3 +514,19 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
 @media (max-width:760px){.liver-grid.n2,.liver-grid.n3{grid-template-columns:repeat(2,1fr);gap:24px 12px}.liver-grid.n2 .lcard h3{font-size:18px}}
 .lcard .genres{min-height:26px}
 @media (max-width:760px){.lcard .genres{flex-wrap:nowrap;overflow:hidden;gap:4px}.lcard .genres li{font-size:11px;padding:2px 8px;white-space:nowrap}}
+
+/* 事務所のサポート内の差別化の図 */
+#support .why-title{font-size:clamp(20px,2.8vw,28px);line-height:1.5;margin:8px 0 14px}
+#support .why-grid{margin-top:32px}
+#support .supports{margin-top:56px}
+
+/* 代表（所属についてページ） */
+.message{grid-template-columns:280px 1fr}
+.rep{text-align:center}
+.rep-photo{width:100%;max-width:240px;aspect-ratio:1/1;border-radius:50%;margin:0 auto;object-fit:cover}
+.rep .sign{margin-top:16px}
+.rep-h{font-size:16px;margin:28px 0 8px}
+.quals{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px}
+.quals li{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+@media (max-width:760px){.message{grid-template-columns:1fr}.rep-photo{max-width:180px}}
+.rep-photo{height:auto}

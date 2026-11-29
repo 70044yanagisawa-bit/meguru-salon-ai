@@ -37,9 +37,12 @@
     {
       "slug": "hal",
       "name": "ハル",
-      "catch": "朝8時から、LIVE配信しています。",
-      "intro": "朝8:00〜LIVE配信。夜の定期配信は、ストーリーで告知しています。",
-      "genres": [],
+      "catch": "決めたことを、やり切れる自分へ。",
+      "intro": "朝8:00〜LIVE配信。オールライフ目標達成コーチ（髙木 晴）として、これまで1,000人以上にコーチングを提供してきました。",
+      "genres": [
+        "朝LIVE",
+        "コーチ"
+      ],
       "photo": "hal.webp",
       "is_new": false,
       "video": "",
@@ -50,7 +53,24 @@
         "app": "TikTok LIVE",
         "first": ""
       },
-      "profile": [],
+      "profile": [
+        [
+          "コーチとしての活動",
+          "オールライフ目標達成コーチ／フィットネスコーチ／恋愛・パートナーシップコーチ（髙木 晴）"
+        ],
+        [
+          "コーチング実績",
+          "これまで1,000人以上（経営者、会社員、アスリートなど）"
+        ],
+        [
+          "経歴",
+          "中学時代に東京都選抜のキャプテン、日本体育大学サッカー部で選手兼主務。株式会社リクルートを経て独立"
+        ],
+        [
+          "ボディメイク",
+          "ベストボディジャパン 地方大会グランプリ（初出場）、HYROX MEN Single Pro に挑戦"
+        ]
+      ],
       "interview": [],
       "challenge": "",
       "support_voice": "",
@@ -58,6 +78,14 @@
         {
           "label": "TikTok",
           "url": "https://www.tiktok.com/@haltakagi"
+        },
+        {
+          "label": "コーチングサイト",
+          "url": "https://www.haltakagi.com/"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/hal.takagi/"
         }
       ],
       "works": [],
