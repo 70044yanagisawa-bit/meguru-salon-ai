@@ -574,3 +574,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
 .fv-inner{padding-bottom:72px}
 .fv-bg-ph img,.fv-bg-img{object-position:50% 20%}
 @media (max-width:760px){.fv-inner{padding-bottom:40px}}
+
+/* 代表メッセージ本文 */
+.message-body{max-width:34em}
+.message-body p{color:var(--ink);line-height:2.05}
+.message-body p+p{margin-top:18px}
+.message-body .msg-lead{font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:8px}
+.message-body p+.msg-lead{margin-top:40px}
+.message-body .msg-sign{margin-top:36px;font-size:14px;color:var(--ink-2);text-align:right}
