@@ -601,3 +601,9 @@ h2{letter-spacing:.08em}
 .fv-pill{letter-spacing:.16em}
 .fv-band{letter-spacing:.1em}
 .lp-text h1{letter-spacing:.08em}
+
+/* 代表の写真：縦長（4:5）の四角で大きく */
+.message{grid-template-columns:340px 1fr;gap:56px}
+.rep{text-align:left;position:sticky;top:96px;align-self:start}
+.rep-photo{max-width:none;width:100%;aspect-ratio:4/5;border-radius:14px;object-fit:cover;object-position:50% 20%}
+@media (max-width:760px){.message{grid-template-columns:1fr}.rep{position:static}.rep-photo{max-width:320px}}
