@@ -745,8 +745,9 @@ def sync_join():
     s = re.sub(r"<header>.*?</header>", header("", bool(load("news.json")["news"]),
                                                any(l.get("pickup") for l in load("livers.json")["livers"])), s, count=1, flags=re.S)
     s = re.sub(r"<footer>.*?</footer>", footer(""), s, count=1, flags=re.S)
+    fonts = re.search(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?', head("", "")).group(0)
     s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
-               lambda m: head("", "").split("<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n")[1].split("\n<link rel=\"stylesheet\" href=\"/assets/style.css\">")[0], s, count=1)
+               lambda m: fonts, s, count=1)
     p.write_text(s, encoding="utf-8")
 
 

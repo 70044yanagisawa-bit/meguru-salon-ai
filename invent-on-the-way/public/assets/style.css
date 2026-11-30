@@ -811,3 +811,11 @@ h2{letter-spacing:.08em}
 /* トップのFV（波の演出）：ヘッダーの高さに合わせる */
 main > .lab-fv{height:calc(100svh - 68px)}
 @media (max-width:860px){main > .lab-fv{height:calc(100svh - 110px)}}
+
+/* 所属について：白とほんのりグレーを交互に（青い帯の「相談」と冒頭は除く） */
+:root{--tint:#f1f0ec}
+.page-join #first,.page-join #conditions,.page-join #message,.page-join #already{background:var(--tint);border-top-color:transparent}
+.page-join #first + section,.page-join #conditions + section,.page-join #message + section,.page-join #already + section{border-top-color:transparent}
+/* グレーの上ではカード類を白に */
+.page-join #message .quals li,.page-join #first .worry{background:transparent}
+.page-join #conditions .btn.ghost{background:#fff}
