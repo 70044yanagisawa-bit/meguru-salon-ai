@@ -805,3 +805,5 @@ h2{letter-spacing:.08em}
 @media (max-width:600px){.critter.whale{width:100px;bottom:30px}}
 .critter.whale{bottom:30px}
 @media (max-width:600px){.critter.whale{bottom:42px}}
+/* ブルドッグは少し大きめに */
+.critter.dog{width:clamp(100px,10vw,136px)}
