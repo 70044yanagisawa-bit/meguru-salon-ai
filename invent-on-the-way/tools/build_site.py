@@ -119,7 +119,8 @@ def tags(items, cls="genres"):
 
 def line_btn(label="LINEで相談する", cls="btn line"):
     url = SITE.get("line_url") or "#TODO-line"
-    return f'<a class="{cls}" href="{E(url)}">{label}</a>'
+    ext = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+    return f'<a class="{cls}" href="{E(url)}"{ext}>{label}</a>'
 
 
 # ---------------------------------------------------------------- トップ
@@ -156,7 +157,7 @@ WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(enco
 SUPPORT = [
     ("コーチがつく", "所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。"),
     ("ライバー同士で振り返る", "ライバー同士がコーチとして対話し、状態を整え、次の配信で新しいやり方を試します。"),
-    ("一人ひとりの紹介ページ", "新人も含めて、全員に紹介ページをつくります。ニュースや挑戦を重ねて、活動とともに育てていきます。"),
+    ("一人ひとりの紹介ページ", "ご希望の方には、掲載内容を一緒に確認し、ご本人の同意を得たうえで紹介ページを作成します。ニュースや挑戦を重ねて、活動とともに育てていきます。"),
     ("信頼を、商品や仕事へ", "配信で育てた信頼を、自分の商品や仕事につなげられるよう、企業からのお仕事相談の窓口になります。"),
 ]
 
@@ -254,7 +255,7 @@ def build_top(livers, news, r, photos_dir, preview):
         ("活動の条件はありますか？", "TikTok LIVE の報酬制度やイベントには、配信日数や時間などの条件があります。事務所としての活動条件は、面談の際にご説明します。"),
         ("仕事や学校と両立できますか？", "生活のペースをお聞きしたうえで、続け方を一緒に考えます。"),
         ("顔出しは必須ですか？", "顔出しは自由です。顔を出さない配信も選べます。どんな見せ方がよいかは、一緒に考えます。"),
-        ("年齢の条件はありますか？", "未成年の方は、保護者の同意が必要です。また、TikTok の年齢条件を確認したうえでご案内します。"),
+        ("年齢の条件はありますか？", "所属のお申し込みは、満18歳以上の方が対象です。TikTok LIVEの利用条件も事前に確認します。"),
     ]
     faq_html = "\n".join(f'      <details><summary><span>{E(q)}</span></summary><div class="d-body">{E(a)}</div></details>' for q, a in faq)
     flow = [("相談", "LINEで、知りたいことや今の配信状況をお送りください。"), ("ご連絡", "内容を確認し、担当者から面談の日程をご連絡します。"),
@@ -349,6 +350,7 @@ def build_top(livers, news, r, photos_dir, preview):
         <h3>所属についての相談</h3>
         <p>配信の経験がなくても大丈夫です。気になることから聞いてください。</p>
         <div class="btns">{line_btn()}<a class="textlink" href="/join/">所属について詳しく</a></div>
+        <p class="note pp-link">ご相談の前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
       </div>
       <div class="ccard">
         <span class="ccard-k">企業・団体の方</span>
@@ -363,7 +365,7 @@ def build_top(livers, news, r, photos_dir, preview):
 
 {footer(r)}
 
-<a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}">LINEで相談</a>
+<a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
 <script src="/assets/vendor/tsparticles.slim.bundle.min.js" defer></script>
 <script src="/assets/fv-particles.js" defer></script>
@@ -511,6 +513,7 @@ def build_contact(livers, r, preview):
       <h2>所属についての相談</h2>
       <p>LINEで、知りたいことや今の配信状況をお送りください。担当者からご連絡します。</p>
       <div class="btns">{line_btn("LINEで相談する")}<a class="textlink" href="/join/">所属について詳しく見る</a></div>
+      <p class="note pp-link">ご相談の前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
     </div>
   </div>
 </section>
@@ -628,8 +631,8 @@ def build_privacy():
              "本サイトおよびサービスの改善",
              "法令に基づく対応"],
         ]),
-        ("3. 未成年の方の個人情報", [
-            "未成年の方が所属についてご相談・お申し込みをされる場合は、保護者の同意を得たうえで個人情報をご提供ください。所属の手続きにあたっては、保護者の同意を確認します。",
+        ("3. 年齢について", [
+            "所属のお申し込みは、満18歳以上の方を対象としています。",
         ]),
         ("4. 第三者提供", [
             "当社は、法令に定める場合を除き、あらかじめご本人の同意を得ることなく、個人情報を第三者に提供しません。",
@@ -645,7 +648,7 @@ def build_privacy():
             "これらの事業者は外国にサーバーを置いている場合があり、その場合は外国にある第三者のもとで情報が取り扱われることがあります。",
         ]),
         ("7. Cookie・アクセス解析", [
-            "本サイトでは、現在、アクセス解析ツールおよび広告目的のCookieは使用していません。今後、Googleアナリティクス等のアクセス解析ツールを導入する場合は、本ポリシーを改定してお知らせします。Cookieは、ブラウザの設定により無効にすることができます。",
+            "本サイトでは、サービスの改善を目的として、Googleアナリティクス（Google LLC）等のアクセス解析ツールを使用することがあります。これらのツールはCookieを使用してアクセス情報を収集しますが、個人を特定する情報は含まれません。収集された情報は、各ツール提供事業者のプライバシーポリシーに従って管理されます。Cookieは、ブラウザの設定により無効にすることができます。",
         ]),
         ("8. 安全管理措置", [
             "当社は、取得した個人情報の漏えい・滅失・毀損を防ぐため、次のような措置を講じます。",
