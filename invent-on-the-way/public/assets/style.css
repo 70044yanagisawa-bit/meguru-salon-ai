@@ -842,3 +842,5 @@ main > .lab-fv{height:calc(100svh - 68px)}
 .liver-grid .lcard-more{min-height:36px;display:inline-flex;align-items:center}
 @media (max-width:760px){.lcard-tt-label{display:none}.lcard-tt .sns-ico{width:32px;height:32px}.lcard-tt .sns-ico svg{width:19px;height:19px}}
 @media (max-width:760px){.lcard-tt{top:6px;right:6px;bottom:auto;padding:0}.lcard-tt .sns-ico{box-shadow:0 2px 8px rgba(0,0,0,.25)}}
+/* 所属について冒頭：点と線は左右とも同じ薄さに */
+.hero-particles .hero-bg{-webkit-mask-image:none;mask-image:none;opacity:.22}
