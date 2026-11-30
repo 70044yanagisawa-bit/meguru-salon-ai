@@ -759,3 +759,49 @@ h2{letter-spacing:.08em}
   48%{transform:translateY(-12%)}
   100%{transform:translateY(52.5%)}
 }
+
+/* 試し：下に残った波が左から右へゆらゆら流れる */
+.lab-sweep path{animation:waveSlide 7s linear infinite}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(200px)}}
+
+/* 試し：ときどき出てくる犬とクジラ（波の後ろに置き、下半分は波に隠れる） */
+.lab-critters{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.lab-sweep{z-index:0}
+.lab-critters + .lab-sweep{z-index:0}
+.critter{position:absolute;opacity:0}
+.critter svg{display:block;width:100%;height:auto;overflow:visible}
+/* 犬：波打ち際（FVの下から約9%）を左から右へサーフィン */
+.critter.dog{width:clamp(88px,9vw,124px);bottom:calc(9% - 14px);left:0;transform:translateX(-130%)}
+.critter.dog.go{opacity:1;animation:dogRide 9s linear forwards}
+.critter.dog.go svg{animation:dogBob 1.4s ease-in-out infinite}
+@keyframes dogRide{from{left:0;transform:translateX(-130%)}to{left:100%;transform:translateX(30%)}}
+@keyframes dogBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12%) rotate(5deg)}}
+/* クジラ：波の間からぷかっと浮いて、潮を吹いて、沈む */
+.critter.whale{width:clamp(100px,10vw,140px);bottom:calc(6% - 30px);left:50%;transform:translateY(100%)}
+.critter.whale.go{opacity:1;animation:whaleUp 5.2s ease-in-out forwards}
+@keyframes whaleUp{0%{transform:translateY(100%)}22%{transform:translateY(0)}35%{transform:translateY(6%)}48%{transform:translateY(0)}78%{transform:translateY(4%)}100%{transform:translateY(105%)}}
+.critter.whale .spout{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);opacity:0}
+.critter.whale.go .spout{animation:spout 2.4s ease-out 1.3s forwards}
+@keyframes spout{0%{transform:scaleY(0);opacity:0}25%{transform:scaleY(1.15);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1.05) translateY(-6%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.critter{display:none}.lab-sweep path{animation:none}}
+/* 谷の下にも海が続くよう、残る波の位置を少し上げる */
+.lab-fv.static .lab-sweep{transform:translateY(48%)}
+@keyframes sweepCover{
+  0%{transform:translateY(63%)}
+  38%{transform:translateY(-12%)}
+  48%{transform:translateY(-12%)}
+  100%{transform:translateY(48%)}
+}
+.critter.dog{bottom:calc(12% - 10px)}
+.critter.whale{bottom:calc(5% - 24px)}
+.lab-sweep .sw-m{display:none}
+@media (max-width:600px){.lab-sweep .sw-m{display:inline}.lab-sweep .sw-d{display:none}}
+.critter.whale{bottom:calc(14% - 44px)}
+@media (max-width:600px){.critter.whale{bottom:calc(11% - 34px)}.critter.dog{bottom:calc(10% - 8px)}}
+.critter.whale{bottom:16%}
+@media (max-width:600px){.critter.whale{bottom:14%}}
+/* クジラ：体を下に長くして、谷間でも体の下端が見えないように */
+.critter.whale{width:clamp(110px,10vw,130px);bottom:8px}
+@media (max-width:600px){.critter.whale{width:100px;bottom:30px}}
+.critter.whale{bottom:30px}
+@media (max-width:600px){.critter.whale{bottom:42px}}
