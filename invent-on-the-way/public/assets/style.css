@@ -825,3 +825,5 @@ main > .lab-fv{height:calc(100svh - 68px)}
 .page-join #staff + section{border-top-color:transparent}
 .page-join #staff{background:transparent;border-top-color:var(--line)}
 .page-join #first + section{border-top-color:var(--line)}
+.page-join #already{background:transparent;border-top-color:var(--line)}
+.page-join #already + section{border-top-color:var(--line)}
