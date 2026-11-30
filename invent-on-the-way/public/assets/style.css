@@ -827,3 +827,7 @@ main > .lab-fv{height:calc(100svh - 68px)}
 .page-join #first + section{border-top-color:var(--line)}
 .page-join #already{background:transparent;border-top-color:var(--line)}
 .page-join #already + section{border-top-color:var(--line)}
+
+/* 所属について冒頭：文字のある左側は点と線をかなり薄く、右側はしっかり見せる */
+.hero-particles .hero-bg{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 50%,rgba(0,0,0,.85) 78%,#000 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 50%,rgba(0,0,0,.85) 78%,#000 100%)}
+@media (max-width:760px){.hero-particles .hero-bg{-webkit-mask-image:none;mask-image:none;opacity:.25}}
