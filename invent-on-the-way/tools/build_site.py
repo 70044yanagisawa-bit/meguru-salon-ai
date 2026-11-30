@@ -527,6 +527,7 @@ def build_contact(livers, r, preview):
         <label>メールアドレス<input name="email" type="email" required autocomplete="email"></label>
         <label>ご相談したいライバー<select name="liver"><option value="">未定・おまかせ</option>{opts}</select></label>
         <label>ご相談内容<textarea name="body" rows="6" required placeholder="内容、時期、ご予算の目安など"></textarea></label>
+        <p class="note">送信前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
         <button class="btn" type="submit">メールで送る</button>
         <p class="note form-msg" role="status"></p>
       </form>
@@ -601,6 +602,106 @@ def build_conditions():
     return page
 
 
+# ---------------------------------------------------------------- プライバシーポリシー
+def build_privacy():
+    c = SITE
+    email = c.get("contact_email") or ""
+    contact_lines = [f"事業者名：{E(c['company'])}"]
+    if filled(c.get("company_address")):
+        contact_lines.append(f"所在地：{E(c['company_address'])}")
+    if filled(c.get("company_representative")):
+        contact_lines.append(f"代表取締役：{E(c['company_representative'])}")
+    contact_lines.append(f"メールアドレス：<a href=\"mailto:{E(email)}\">{E(email)}</a>" if email
+                         else '窓口：<a href="/contact/">お問い合わせページ</a>')
+    sec = [
+        ("1. 取得する情報", [
+            "当社は、本サイトおよび本サイトから案内するLINE公式アカウントを通じて、次の情報を取得することがあります。",
+            ["所属に関するご相談：LINEの表示名、プロフィール画像、メッセージの内容、ご本人が送信した年齢・配信状況などの情報",
+             "お仕事のご依頼・ご相談：会社名・団体名、ご担当者名、メールアドレス、ご相談内容",
+             "本サイトへのアクセス情報：IPアドレス、ブラウザの種類、閲覧したページ、閲覧日時など"],
+        ]),
+        ("2. 利用目的", [
+            "取得した個人情報は、次の目的のために利用します。",
+            ["所属に関するご相談への回答、面談の日程調整およびご案内",
+             "お仕事のご依頼・ご相談への回答、所属ライバーとの調整",
+             "当社のサービスに関するご案内",
+             "本サイトおよびサービスの改善",
+             "法令に基づく対応"],
+        ]),
+        ("3. 未成年の方の個人情報", [
+            "未成年の方が所属についてご相談・お申し込みをされる場合は、保護者の同意を得たうえで個人情報をご提供ください。所属の手続きにあたっては、保護者の同意を確認します。",
+        ]),
+        ("4. 第三者提供", [
+            "当社は、法令に定める場合を除き、あらかじめご本人の同意を得ることなく、個人情報を第三者に提供しません。",
+        ]),
+        ("5. 委託", [
+            "当社は、利用目的の達成に必要な範囲で、個人情報の取り扱いを外部の事業者に委託することがあります。その場合は、個人情報を適切に取り扱う事業者を選び、必要かつ適切な監督を行います。",
+        ]),
+        ("6. 外部サービスの利用", [
+            "本サイトでは、次の外部サービスを利用しています。これらのサービスにおける情報の取り扱いは、各事業者のプライバシーポリシーに従います。",
+            ["LINE公式アカウント（LINEヤフー株式会社）：所属に関するご相談の窓口として",
+             "Cloudflare（Cloudflare, Inc.）：本サイトの配信のため。配信の過程でアクセス情報が処理されます",
+             "Google Fonts（Google LLC）：本サイトの文字表示のため。表示の際に、閲覧者のIPアドレスなどがGoogleに送信されます"],
+            "これらの事業者は外国にサーバーを置いている場合があり、その場合は外国にある第三者のもとで情報が取り扱われることがあります。",
+        ]),
+        ("7. Cookie・アクセス解析", [
+            "本サイトでは、現在、アクセス解析ツールおよび広告目的のCookieは使用していません。今後、Googleアナリティクス等のアクセス解析ツールを導入する場合は、本ポリシーを改定してお知らせします。Cookieは、ブラウザの設定により無効にすることができます。",
+        ]),
+        ("8. 安全管理措置", [
+            "当社は、取得した個人情報の漏えい・滅失・毀損を防ぐため、次のような措置を講じます。",
+            ["個人情報を取り扱う者を必要な範囲に限定し、取り扱いのルールを定める",
+             "個人情報を取り扱う機器・アカウントへのアクセス制限と、認証の管理を行う",
+             "個人情報を取り扱う者に対し、適切な取り扱いについて周知する"],
+        ]),
+        ("9. 開示・訂正・利用停止等のご請求", [
+            "ご本人から、保有個人データの利用目的の通知、開示、内容の訂正・追加・削除、利用の停止・消去、第三者への提供の停止のご請求があった場合は、ご本人であることを確認したうえで、法令に従い遅滞なく対応します。ご請求は、下記のお問い合わせ窓口までご連絡ください。",
+        ]),
+        ("10. お問い合わせ窓口", [
+            "個人情報の取り扱いに関するご質問・ご相談、苦情のお申し出は、次の窓口までご連絡ください。",
+            "<br>".join(contact_lines),
+        ]),
+        ("11. 改定", [
+            "当社は、法令の変更やサービス内容の変更に応じて、本ポリシーを改定することがあります。改定後のポリシーは、本ページに掲載した時点から効力を生じます。",
+        ]),
+    ]
+    body = []
+    for h, parts in sec:
+        inner = []
+        for x in parts:
+            if isinstance(x, list):
+                inner.append("<ul>" + "".join(f"<li>{E(i)}</li>" for i in x) + "</ul>")
+            elif x.startswith("事業者名"):
+                inner.append(f'<p class="pp-contact">{x}</p>')
+            else:
+                inner.append(f"<p>{E(x)}</p>")
+        body.append(f"<section class=\"pp-sec\"><h2>{E(h)}</h2>{''.join(inner)}</section>")
+    page = head("プライバシーポリシー｜Invent on the way", "Invent on the way（CoEmbody株式会社）のプライバシーポリシー。")
+    page += header("", False, False)
+    page += f'''
+
+<main>
+<section class="subpage-head" style="border-top:0">
+  <div class="wrap">
+    <p class="crumb"><a href="/">トップ</a> ／ プライバシーポリシー</p>
+    <h1>プライバシーポリシー</h1>
+    <p class="lead">{E(c["company"])}（以下「当社」）は、当社が運営するライバー事務所「Invent on the way」のウェブサイト（以下「本サイト」）において、ご利用者の個人情報を適切に取り扱うため、以下のとおりプライバシーポリシーを定めます。</p>
+  </div>
+</section>
+<section style="border-top:0;padding-top:16px">
+  <div class="wrap pp">
+    {"".join(body)}
+    <p class="pp-date">制定日：2026年11月30日<br>{E(c["company"])}</p>
+  </div>
+</section>
+</main>
+
+{footer("")}
+</body>
+</html>
+'''
+    return page
+
+
 def liver_list_page(livers, r, photos_dir, preview):
     page = head(("【デザイン確認用】" if preview else "") + "所属ライバー｜Invent on the way", "Invent on the way の所属ライバー一覧。", noindex=preview)
     page += preview_banner() if preview else ""
@@ -656,6 +757,7 @@ if __name__ == "__main__":
     prod_l, prod_n = load("livers.json")["livers"], load("news.json")["news"]
     build(prod_l, prod_n, PUB, "", "/assets/livers", preview=False)
     write(PUB / "conditions" / "index.html", build_conditions())
+    write(PUB / "privacy" / "index.html", build_privacy())
     sync_join()
     pv_l, pv_n = load("livers.preview.json")["livers"], load("news.preview.json")["news"]
     build(pv_l, pv_n, PUB / "preview", "/preview", "/preview/photos", preview=True)

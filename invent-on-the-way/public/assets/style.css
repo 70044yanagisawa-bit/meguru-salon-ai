@@ -601,3 +601,16 @@ h2{letter-spacing:.08em}
 .fv-pill{letter-spacing:.16em}
 .fv-band{letter-spacing:.1em}
 .lp-text h1{letter-spacing:.08em}
+
+/* プライバシーポリシー */
+.pp{max-width:760px}
+.pp-sec{padding:28px 0;border-top:1px solid var(--line)}
+.pp-sec h2{font-size:19px;margin-bottom:12px;letter-spacing:.04em}
+.pp-sec p{color:var(--ink-2)}
+.pp-sec p+p,.pp-sec ul+p{margin-top:12px}
+.pp-sec ul{margin:10px 0 0 1.2em;color:var(--ink-2)}
+.pp-sec li+li{margin-top:6px}
+.pp-contact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:12px;line-height:2}
+.pp-date{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);text-align:right;color:var(--ink-2);font-size:14px}
+.pp{max-width:var(--max)}
+.pp-sec,.pp-date{max-width:760px}
