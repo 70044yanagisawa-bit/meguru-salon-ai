@@ -744,3 +744,18 @@ h2{letter-spacing:.08em}
   100%{transform:translateY(84%)}
 }
 @media (max-width:600px){.lab-fv{height:calc(100svh - 150px)}.lab-fv .lab-inner{padding-bottom:16vh}}
+/* 覆ったときに波の下端が見えないよう、波の面を縦に長く（FVの1.6倍） */
+.lab-sweep{height:160%;transform:translateY(63%)}
+.lab-fv.static .lab-sweep{transform:translateY(52.5%)}
+@keyframes sweepCover{
+  0%{transform:translateY(63%)}       /* FVの下に隠れている */
+  38%{transform:translateY(-5%)}      /* 全体を覆う（下端は画面外） */
+  48%{transform:translateY(-5%)}
+  100%{transform:translateY(52.5%)}   /* 下へ引いて、下の方に残る（FVの下16%） */
+}
+@keyframes sweepCover{
+  0%{transform:translateY(63%)}
+  38%{transform:translateY(-12%)}     /* 上の波の谷まで画面外に出して、全体を完全に覆う */
+  48%{transform:translateY(-12%)}
+  100%{transform:translateY(52.5%)}
+}
