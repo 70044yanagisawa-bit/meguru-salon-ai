@@ -717,3 +717,30 @@ h2{letter-spacing:.08em}
 .lab-fv.sweep .lab-sweep{animation:sweepUp 1.4s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes sweepUp{from{transform:translateY(42%)}to{transform:translateY(-100%)}}
 @media (prefers-reduced-motion:reduce){.lab-sweep{display:none}}
+
+/* 試し：青い波が全体を覆ったあと下へ引き、下の方に残る（緑なし） */
+.lab-sweep .sw-lime{display:none}
+.lab-sweep{height:100%;z-index:0;transform:translateY(100%)}
+.lab-fv .lab-inner{z-index:1;padding-bottom:clamp(120px,20vh,190px)}
+.lab-fv.sweep .lab-sweep{animation:sweepCover 2s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes sweepCover{
+  0%{transform:translateY(100%)}
+  38%{transform:translateY(-8%)}      /* 全体を覆う */
+  48%{transform:translateY(-8%)}      /* 一瞬止まる */
+  100%{transform:translateY(80%)}     /* 下へ引いて、下の方に残る */
+}
+.lab-fv.static .lab-sweep{transform:translateY(80%)}
+@media (prefers-reduced-motion:reduce){.lab-sweep{display:block}}
+/* FVを画面の高さに収め、下に残る波が最初の画面で見えるように */
+.lab-fv{height:calc(100svh - 110px);min-height:560px;max-height:900px}
+.lab-fv .lab-inner{padding-top:16px;padding-bottom:18vh}
+.lab-logo{margin-bottom:24px}
+.lab-replay{position:absolute;right:20px;top:16px;margin:0;z-index:2;background:rgba(255,255,255,.8)}
+.lab-fv.static .lab-sweep{transform:translateY(84%)}
+@keyframes sweepCover{
+  0%{transform:translateY(100%)}
+  38%{transform:translateY(-8%)}
+  48%{transform:translateY(-8%)}
+  100%{transform:translateY(84%)}
+}
+@media (max-width:600px){.lab-fv{height:calc(100svh - 150px)}.lab-fv .lab-inner{padding-bottom:16vh}}

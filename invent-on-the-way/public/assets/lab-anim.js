@@ -19,8 +19,8 @@
     var root = document.querySelector('.lab-fv');
     clearTimeout(timer);
     root.classList.remove('play', 'sweep'); void root.offsetWidth;
-    root.classList.add('sweep');                       // 青い波が下から全体を覆って上へ抜ける
-    timer = setTimeout(function () { root.classList.add('play'); }, 650);  // 覆った瞬間に中身の演出を開始
+    root.classList.add('sweep');                       // 青い波が下から全体を覆い、下へ引いて下の方に残る
+    timer = setTimeout(function () { root.classList.add('play'); }, 900);  // 波が引き始めたら中身の演出を開始
   }
   if (reduce) { document.querySelector('.lab-fv').classList.add('static'); }
   else { play(); }
