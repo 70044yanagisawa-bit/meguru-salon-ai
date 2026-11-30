@@ -685,3 +685,23 @@ h2{letter-spacing:.08em}
   88% {transform:translate(0,-8%) scale(.97,1.04)}
   100%{opacity:1;transform:none}
 }
+
+/* 試し：青い帯のまわりの、ゆらゆら揺れる波（3山3谷） */
+.lab-wavewrap{position:relative;width:min(760px,100%);margin:18px auto 0;display:flex;justify-content:center;align-items:center;min-height:84px}
+.lab-wavewrap .lab-band{position:relative;z-index:1;margin-top:0}
+.lab-wave{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.lab-wave path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lab-wave .w-blue path{stroke:var(--blue);stroke-width:2.5;opacity:.85}
+.lab-wave .w-lime path{stroke:var(--lime);stroke-width:3}
+.lab-wave g{animation:waveFlow 6s linear infinite}
+.lab-wave .w-lime{animation-duration:8s}
+@keyframes waveFlow{from{transform:translateX(-200px)}to{transform:translateX(0)}}
+.js .lab-fv:not(.static) .lab-wave{opacity:0}
+.lab-fv.play .lab-wave{animation:fadeIn 1.2s ease 2.9s forwards}
+@keyframes fadeIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lab-wave g{animation:none}}
+@media (max-width:600px){.lab-wavewrap{min-height:72px}}
+@media (max-width:600px){
+  .lab-wavewrap{flex-direction:column;min-height:0;gap:6px}
+  .lab-wave{position:relative;inset:auto;height:44px;order:2}
+}
