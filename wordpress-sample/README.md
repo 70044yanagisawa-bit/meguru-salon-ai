@@ -60,3 +60,11 @@ tar xzf ~/wp-local/backup-日時.tar.gz -C ~/wp-local/site
   - 仮の【テスト記事】6件と、仮画像(`test-*`。おすすめ背景の `test-recommend-bg.jpg` を除く)は削除される。
 - 未取り込み: 公式LINE・Instagramへのリンク、LINEのQRコード、バランスホイール、プライバシーポリシー、恋愛／フィットネスの各ページ。
 - 注意: 経歴などの内容は、クライアントのサイトの記載をそのまま転載したもの。公開前に、本人に最終確認すること。
+
+## Local(無料のWordPress環境)で再現する
+クライアントに管理画面を触ってもらう(Live Link で一時共有する)ために、Local のサイトに同じ内容を作る。
+1. Local をインストールし、新しいサイトを作る(管理者のユーザー名・パスワードは、強いものにする)。
+2. そのサイトの「Site Shell」を開き、`bash ~/meguru-salon-ai/wordpress-sample/setup-local.sh` を実行する。
+3. 最後に「完了」と出たら、サイトと管理画面を開いて確認する。
+- 子テーマは「コピー」で入るため、コードを直したときは、再度 `setup-local.sh` を実行するか、`wp-content/themes/lightning-child-sample` に上書きコピーする(ただし、`setup-local.sh` の再実行は、ホームの本文を上書きする)。
+- 本番サーバーへ移すときは、Local のサイトを、移行用のプラグインなどで移す(未検証)。
