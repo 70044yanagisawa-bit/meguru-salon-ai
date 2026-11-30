@@ -7,10 +7,13 @@
 """
 import html
 import json
+import sys
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from phrase_wrap import wrap_html  # noqa: E402
 PUB = ROOT / "public"
 DATA = ROOT / "data"
 E = html.escape
@@ -69,7 +72,10 @@ def header(r, has_news, has_pickup):
     return f'''<header>
   <div class="wrap hd">
     <a class="logo" href="{r}/"><img src="/assets/logo-horizontal.png" alt="Invent on the way" width="771" height="101"></a>
-    <nav class="nav" aria-label="メインメニュー">{links}<a href="{r}/contact/">お問い合わせ</a><a class="btn" href="{r}/contact/#join">所属の相談</a></nav>
+    <nav class="nav" id="site-nav" aria-label="メインメニュー">{links}<a href="{r}/contact/">お問い合わせ</a><a class="btn nav-cta" href="{r}/contact/#join">所属の相談</a></nav>
+    <a class="btn hd-cta" href="{r}/contact/#join">所属の相談</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"
+      onclick="var o=this.closest('header').classList.toggle('menu-open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')"><span></span><span></span><span></span></button>
   </div>
 </header>'''
 
@@ -170,7 +176,7 @@ FV = (Path(__file__).resolve().parent / "partials" / "fv.html").read_text(encodi
 SUPPORT = [
     ("コーチがつく", "所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。"),
     ("ライバー同士で振り返る", "ライバー同士がコーチとして対話し、状態を整え、次の配信で新しいやり方を試します。"),
-    ("一人ひとりの紹介ページ", "ご希望の方には、掲載内容を一緒に確認し、ご本人の同意を得たうえで紹介ページを作成します。ニュースや挑戦を重ねて、活動とともに育てていきます。"),
+    ("一人ひとりの紹介ページ", "ご希望の方には、掲載内容を一緒に確認し、ご本人の同意を得たうえで紹介ページを作成します。活動報告や新しい挑戦を掲載し、紹介ページを更新していきます。"),
     ("信頼を、商品や仕事へ", "配信で育てた信頼を、自分の商品や仕事につなげられるよう、企業からのお仕事相談の窓口になります。"),
 ]
 
@@ -531,11 +537,11 @@ def build_contact(livers, r, preview):
       <h2>お仕事のご依頼・ご相談</h2>
       <p>PR配信やイベント出演など、所属ライバーへのお仕事のご相談を受け付けています。</p>
       <form class="biz-form" id="biz-form" data-email="{E(email)}">
-        <label>会社名・団体名<input name="company" required autocomplete="organization"></label>
-        <label>ご担当者名<input name="person" required autocomplete="name"></label>
-        <label>メールアドレス<input name="email" type="email" required autocomplete="email"></label>
-        <label>ご相談したいライバー<select name="liver"><option value="">未定・おまかせ</option>{opts}</select></label>
-        <label>ご相談内容<textarea name="body" rows="6" required placeholder="内容、時期、ご予算の目安など"></textarea></label>
+        <label><span class="lb">会社名・団体名<span class="req">必須</span></span><input name="company" required autocomplete="organization"></label>
+        <label><span class="lb">ご担当者名<span class="req">必須</span></span><input name="person" required autocomplete="name"></label>
+        <label><span class="lb">メールアドレス<span class="req">必須</span></span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span class="lb">ご相談したいライバー<span class="opt">任意</span></span><select name="liver"><option value="">未定・おまかせ</option>{opts}</select></label>
+        <label><span class="lb">ご相談内容<span class="req">必須</span></span><textarea name="body" rows="6" required placeholder="内容、時期、ご予算の目安など"></textarea></label>
         <p class="note">送信前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
         <button class="btn" type="submit">メールで送る</button>
         <p class="note form-msg" role="status"></p>
@@ -598,7 +604,7 @@ def build_conditions():
         <h3 style="font-size:22px">わからないところは、LINEで聞いてください</h3>
         <p class="body">条件を一緒に確認してから進めます。</p>
       </div>
-      <div class="btns">{line_btn("LINEで相談する")}<a class="textlink" href="/join/">所属についてに戻る</a></div>
+      <div class="btns">{line_btn("LINEで相談する")}<a class="textlink" href="/join/">所属案内に戻る</a></div>
     </div>
   </div>
 </section>
@@ -739,6 +745,8 @@ def liver_list_page(livers, r, photos_dir, preview):
 # ---------------------------------------------------------------- 出力
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix == ".html":
+        text = wrap_html(text)      # 日本語を文節の切れ目だけで改行させる（iPhone対策）
     path.write_text(text, encoding="utf-8")
 
 
@@ -760,7 +768,10 @@ def sync_join():
     fonts = re.search(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?', head("", "")).group(0)
     s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
                lambda m: fonts, s, count=1)
-    p.write_text(s, encoding="utf-8")
+    p.write_text(wrap_html(s), encoding="utf-8")
+    lab = PUB / "lab" / "index.html"
+    if lab.exists():
+        lab.write_text(wrap_html(lab.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 if __name__ == "__main__":

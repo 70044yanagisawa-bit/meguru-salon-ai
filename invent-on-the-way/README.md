@@ -33,6 +33,20 @@ python3 tools/build_site.py
 npx wrangler deploy
 ```
 
+## 改行（スマホ・iPhone）
+
+生成時に `tools/phrase_wrap.py` が日本語の文節の切れ目に `<wbr>` を入れる（Google の BudouX を使用、`pip install budoux`）。
+CSS は `word-break: keep-all` なので、改行は文節の切れ目と句読点の位置だけ。助詞が行の頭に来ず、短い「〇〇の」は次の言葉と一緒に改行される。
+特定の位置で改行したい見出しは `<span class="ib">…</span>` で区切る。
+
+## お名前.com へのアップロード
+
+```bash
+python3 tools/make_zip.py
+```
+
+`dist/invent-on-the-way-upload.zip` の中の `upload` フォルダの中身を、サーバーの `public_html/invent.coembody.jp` に入れる（`.htaccess` 含む）。
+
 ## 掲載しないもの
 
 確認できていない条件（報酬率・費用・違約金・ノルマ・受付時間・対応地域など）は載せない。確定したら `/join/` と `/conditions/` に追記する。
