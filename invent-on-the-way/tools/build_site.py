@@ -7,10 +7,13 @@
 """
 import html
 import json
+import sys
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from phrase_wrap import wrap_html  # noqa: E402
 PUB = ROOT / "public"
 DATA = ROOT / "data"
 E = html.escape
@@ -742,6 +745,8 @@ def liver_list_page(livers, r, photos_dir, preview):
 # ---------------------------------------------------------------- 出力
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix == ".html":
+        text = wrap_html(text)      # 日本語を文節の切れ目だけで改行させる（iPhone対策）
     path.write_text(text, encoding="utf-8")
 
 
@@ -763,7 +768,10 @@ def sync_join():
     fonts = re.search(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?', head("", "")).group(0)
     s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
                lambda m: fonts, s, count=1)
-    p.write_text(s, encoding="utf-8")
+    p.write_text(wrap_html(s), encoding="utf-8")
+    lab = PUB / "lab" / "index.html"
+    if lab.exists():
+        lab.write_text(wrap_html(lab.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 if __name__ == "__main__":

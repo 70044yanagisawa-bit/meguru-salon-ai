@@ -895,3 +895,9 @@ main > .lab-fv{height:calc(100svh - 68px)}
 .staff figcaption{min-width:0}
 @media (max-width:760px){.staff{grid-template-columns:112px minmax(0,1fr)}.staff-photo{width:112px}}
 @media (max-width:400px){.staff{grid-template-columns:92px minmax(0,1fr);column-gap:12px}.staff-photo{width:92px}}
+
+/* 日本語は文節の切れ目（<wbr>）と句読点の位置でだけ改行する。iPhoneのSafariでも有効 */
+body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,.merit b{word-break:keep-all;overflow-wrap:anywhere}
+.chat .bub{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:360px){h2{font-size:22px;letter-spacing:.04em}}
+@media (max-width:360px){.page-join .hero h1{font-size:30px;letter-spacing:.06em}}
