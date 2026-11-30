@@ -618,3 +618,4 @@ h2{letter-spacing:.08em}
 .staff-sns .sns-ico{width:40px;height:40px}
 .staff-sns .sns-ico svg{width:22px;height:22px}
 .staff-sns a{flex-direction:row;gap:8px;min-width:0}
+.hero-grid.hero-solo{grid-template-columns:1fr}
