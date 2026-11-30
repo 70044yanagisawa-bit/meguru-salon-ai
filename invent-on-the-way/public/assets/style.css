@@ -901,3 +901,7 @@ body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,
 .chat .bub{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:360px){h2{font-size:22px;letter-spacing:.04em}}
 @media (max-width:360px){.page-join .hero h1{font-size:30px;letter-spacing:.06em}}
+/* 担当者・コーチ：4人を並べる */
+.staffs{grid-template-columns:repeat(4,1fr);gap:28px}
+@media (max-width:1000px){.staffs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.staffs{grid-template-columns:1fr}}
