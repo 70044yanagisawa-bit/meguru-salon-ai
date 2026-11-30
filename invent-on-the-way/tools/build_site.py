@@ -50,7 +50,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261130">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -153,6 +153,7 @@ def news_list(news, livers_by_slug, r, limit=None):
 
 
 WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(encoding="utf-8")
+FV = (Path(__file__).resolve().parent / "partials" / "fv.html").read_text(encoding="utf-8")
 
 SUPPORT = [
     ("コーチがつく", "所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。"),
@@ -271,15 +272,8 @@ def build_top(livers, news, r, photos_dir, preview):
     page += f'''
 
 <main>
-<!-- FV：背景は tsParticles（点と線のアニメーション）、文字は3段だけ -->
-<section class="fv-full fv-particles" id="top">
-  <div id="fv-particles" class="fv-bg" aria-hidden="true"></div>
-  <div class="wrap fv-inner">
-    <p class="fv-pill">ライバー事務所 × コーチング</p>
-    <h1><span class="ib">なりたい自分に、</span><span class="ib">今日からなる。</span></h1>
-    <p class="fv-band">TikTok LIVE 専門のライバー事務所</p>
-  </div>
-</section>
+<!-- FV：青い波が覆って引き、ロゴの線・見出し・ライム。下の波にときどきクジラ（部品は tools/partials/fv.html） -->
+{FV}
 
 <!-- 2画面目：事務所の紹介と強み（FVから移動） -->
 <section class="intro">
@@ -367,8 +361,8 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/vendor/tsparticles.slim.bundle.min.js" defer></script>
-<script src="/assets/fv-particles.js" defer></script>
+<script src="/assets/lab-anim.js?v=20261130"></script>
+<script src="/assets/lab-critters.js?v=20261130"></script>
 </body>
 </html>
 '''

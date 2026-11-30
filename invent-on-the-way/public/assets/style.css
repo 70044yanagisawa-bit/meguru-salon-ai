@@ -807,3 +807,7 @@ h2{letter-spacing:.08em}
 @media (max-width:600px){.critter.whale{bottom:42px}}
 /* ブルドッグは少し大きめに */
 .critter.dog{width:clamp(100px,10vw,136px)}
+
+/* トップのFV（波の演出）：ヘッダーの高さに合わせる */
+main > .lab-fv{height:calc(100svh - 68px)}
+@media (max-width:860px){main > .lab-fv{height:calc(100svh - 110px)}}
