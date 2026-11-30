@@ -1,5 +1,5 @@
 {
-  "_説明": "サイト全体の設定。空文字の項目は表示しない（未確定のため）。typekit_id に Adobe Fonts のキットIDを入れると、見出しが「見出ゴMB31」になる（Adobe Fonts でこのサイトのドメインを登録したキットが必要）。",
+  "_説明": "サイト全体の設定。空文字の項目は表示しない（未確定のため）。typekit_id に Adobe Fonts のキットIDを入れると、見出しが「見出ゴMB31」になる（Adobe Fonts でこのサイトのドメインを登録したキットが必要）。ga4_id に GA4 の測定ID（G-XXXXXXX）を入れると、全ページに GA4 のタグが入る（空なら入らない）。",
   "office_name": "Invent on the way",
   "company": "CoEmbody株式会社",
   "company_motto": "「共に体現する」",
@@ -14,5 +14,6 @@
     "tiktok": ""
   },
   "company_founded": "2024年2月",
-  "typekit_id": ""
+  "typekit_id": "",
+  "ga4_id": ""
 }

@@ -38,6 +38,15 @@ def filled(v):
 
 
 # ---------------------------------------------------------------- 共通パーツ
+def ga4_tag():
+    gid = SITE.get("ga4_id") or ""
+    if not re.fullmatch(r"G-[A-Z0-9]+", gid):
+        return ""
+    return (f'<!-- GA4 -->\n<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+            f"gtag('js',new Date());gtag('config','{gid}');</script>\n<script src=\"/assets/analytics.js\" defer></script>\n")
+
+
 def head(title, desc, noindex=False):
     TYPEKIT = (f'\n<link rel="stylesheet" href="https://use.typekit.net/{E(SITE["typekit_id"])}.css">' if filled(SITE.get("typekit_id")) else "")
     robots = '\n<meta name="robots" content="noindex,nofollow">' if noindex else ""
@@ -55,7 +64,7 @@ def head(title, desc, noindex=False):
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
 <link rel="stylesheet" href="/assets/style.css?v=20261130">
 <script>document.documentElement.classList.add("js")</script>
-</head>
+{"" if noindex else ga4_tag()}</head>
 <body>
 '''
 
@@ -768,6 +777,8 @@ def sync_join():
     fonts = re.search(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?', head("", "")).group(0)
     s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
                lambda m: fonts, s, count=1)
+    s = re.sub(r"<!-- GA4 -->.*?analytics\.js\" defer></script>\n", "", s, flags=re.S)
+    s = s.replace("</head>", ga4_tag() + "</head>", 1)
     p.write_text(wrap_html(s), encoding="utf-8")
     lab = PUB / "lab" / "index.html"
     if lab.exists():

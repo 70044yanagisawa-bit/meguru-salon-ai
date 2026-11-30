@@ -47,6 +47,11 @@ python3 tools/make_zip.py
 
 `dist/invent-on-the-way-upload.zip` の中の `upload` フォルダの中身を、サーバーの `public_html/invent.coembody.jp` に入れる（`.htaccess` 含む）。
 
+## アクセス解析（GA4）
+
+`data/site.json` の `ga4_id` に測定ID（`G-` から始まる）を入れて生成すると、本番の全ページに GA4 のタグが入る（/preview/ と /lab/ には入らない）。
+クリックは `assets/analytics.js` がイベントとして送る：`line_click`（LINEボタン）、`tiktok_click`（TikTok）、`contact_click`（お問い合わせへのリンク）、`outbound_click`（その他の外部リンク）、`business_inquiry`（企業向けフォームの送信、対象ライバー付き）。
+
 ## 掲載しないもの
 
 確認できていない条件（報酬率・費用・違約金・ノルマ・受付時間・対応地域など）は載せない。確定したら `/join/` と `/conditions/` に追記する。
