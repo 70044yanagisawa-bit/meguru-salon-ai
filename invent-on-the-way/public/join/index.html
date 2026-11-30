@@ -24,7 +24,10 @@
 <header>
   <div class="wrap hd">
     <a class="logo" href="/"><img src="/assets/logo-horizontal.png" alt="Invent on the way" width="771" height="101"></a>
-    <nav class="nav" aria-label="メインメニュー"><a href="/#livers">ライバー</a><a href="/#support">サポート</a><a href="/join/">所属について</a><a href="/contact/">お問い合わせ</a><a class="btn" href="/contact/#join">所属の相談</a></nav>
+    <nav class="nav" id="site-nav" aria-label="メインメニュー"><a href="/#livers">ライバー</a><a href="/#support">サポート</a><a href="/join/">所属について</a><a href="/contact/">お問い合わせ</a><a class="btn nav-cta" href="/contact/#join">所属の相談</a></nav>
+    <a class="btn hd-cta" href="/contact/#join">所属の相談</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"
+      onclick="var o=this.closest('header').classList.toggle('menu-open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')"><span></span><span></span><span></span></button>
   </div>
 </header>
 

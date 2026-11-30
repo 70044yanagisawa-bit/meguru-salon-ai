@@ -17,7 +17,10 @@
 <header>
   <div class="wrap hd">
     <a class="logo" href="/"><img src="/assets/logo-horizontal.png" alt="Invent on the way" width="771" height="101"></a>
-    <nav class="nav" aria-label="メインメニュー"><a href="/#livers">ライバー</a><a href="/#support">サポート</a><a href="/join/">所属について</a><a href="/contact/">お問い合わせ</a><a class="btn" href="/contact/#join">所属の相談</a></nav>
+    <nav class="nav" id="site-nav" aria-label="メインメニュー"><a href="/#livers">ライバー</a><a href="/#support">サポート</a><a href="/join/">所属について</a><a href="/contact/">お問い合わせ</a><a class="btn nav-cta" href="/contact/#join">所属の相談</a></nav>
+    <a class="btn hd-cta" href="/contact/#join">所属の相談</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"
+      onclick="var o=this.closest('header').classList.toggle('menu-open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -117,7 +120,7 @@
 <section id="support">
   <div class="wrap">
     <h2>事務所のサポート</h2>
-    <h3 class="why-title reveal"><span class="ib">ライバーが辞めてしまう壁を、</span><span class="ib">「認知科学コーチング」で越える</span></h3>
+    <h3 class="why-title reveal"><span class="ib">配信を続けるうえでの壁を、</span><span class="ib">コーチングで乗り越える</span></h3>
     <p class="lead reveal" style="--d:.12s">配信者は、コメントや視聴者数など、外からの刺激を受け続けます。<br>Invent on the way は、事務所の中にコーチがいることを強みにしています。</p>
 
     <div class="why-grid">
@@ -132,7 +135,7 @@
           <path d="M60 162h200" stroke="#d6d3cb" stroke-width="4"/>
         </svg>
         <p class="p-label">ひとりで配信していると</p>
-        <ul class="why-quotes"><li>3ヶ月でみんな辞めてしまう</li><li>メンタルを病む</li></ul>
+        <ul class="why-quotes"><li>配信を始めても、数ヶ月で続けるのが難しくなる</li><li>数字や反応が気になり、気持ちが疲れてしまう</li></ul>
         <p class="note">ライバーの方からよく聞く声です。</p>
       </div>
       <div class="why-mid reveal" style="--d:.5s">
@@ -152,7 +155,7 @@
           <path d="M60 162h200" stroke="#d6d3cb" stroke-width="4"/>
         </svg>
         <p class="p-label">コーチと仲間がいると</p>
-        <ul class="why-pills"><li>離脱の減少</li><li>ステータス向上</li><li>成功確率の向上</li></ul>
+        <ul class="why-pills"><li>配信を続けやすくなる</li><li>自分の強みが明確になる</li><li>目標に向けて改善できる</li></ul>
       </div>
     </div>
 
@@ -161,7 +164,7 @@
       <p>所属するライバーにコーチがつくことで、ライブの質を高め、成果につなげます。</p>
     </div>
 
-    <ol class="supports"><li><span class="s-num">01</span><h3>コーチがつく</h3><p>所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。</p></li><li><span class="s-num">02</span><h3>ライバー同士で振り返る</h3><p>ライバー同士がコーチとして対話し、状態を整え、次の配信で新しいやり方を試します。</p></li><li><span class="s-num">03</span><h3>一人ひとりの紹介ページ</h3><p>ご希望の方には、掲載内容を一緒に確認し、ご本人の同意を得たうえで紹介ページを作成します。ニュースや挑戦を重ねて、活動とともに育てていきます。</p></li><li><span class="s-num">04</span><h3>信頼を、商品や仕事へ</h3><p>配信で育てた信頼を、自分の商品や仕事につなげられるよう、企業からのお仕事相談の窓口になります。</p></li></ol>
+    <ol class="supports"><li><span class="s-num">01</span><h3>コーチがつく</h3><p>所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。</p></li><li><span class="s-num">02</span><h3>ライバー同士で振り返る</h3><p>ライバー同士がコーチとして対話し、状態を整え、次の配信で新しいやり方を試します。</p></li><li><span class="s-num">03</span><h3>一人ひとりの紹介ページ</h3><p>ご希望の方には、掲載内容を一緒に確認し、ご本人の同意を得たうえで紹介ページを作成します。活動報告や新しい挑戦を掲載し、紹介ページを更新していきます。</p></li><li><span class="s-num">04</span><h3>信頼を、商品や仕事へ</h3><p>配信で育てた信頼を、自分の商品や仕事につなげられるよう、企業からのお仕事相談の窓口になります。</p></li></ol>
 
   </div>
 </section>

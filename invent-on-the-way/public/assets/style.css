@@ -844,3 +844,49 @@ main > .lab-fv{height:calc(100svh - 68px)}
 @media (max-width:760px){.lcard-tt{top:6px;right:6px;bottom:auto;padding:0}.lcard-tt .sns-ico{box-shadow:0 2px 8px rgba(0,0,0,.25)}}
 /* 所属について冒頭：点と線は左右とも同じ薄さに */
 .hero-particles .hero-bg{-webkit-mask-image:none;mask-image:none;opacity:.22}
+
+/* ===== 1. ヘッダー：スマホは「所属の相談」＋メニューボタン ===== */
+.hd-cta,.menu-btn{display:none}
+@media (max-width:860px){
+  html{scroll-padding-top:80px}
+  .hd{height:64px;flex-wrap:nowrap;padding-top:0;row-gap:0;position:relative}
+  .hd-cta{display:inline-flex;margin-left:auto;min-height:40px;padding:8px 16px;font-size:13px}
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-left:8px;padding:0 11px;background:none;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  .menu-btn span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+  .menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .menu-btn span:nth-child(2){opacity:0}
+  .menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px;background:rgba(250,249,246,.98);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(27,35,64,.08);overflow:visible}
+  .menu-open .nav{display:flex}
+  .nav a{padding:14px 4px;border-bottom:1px solid var(--line);border-radius:0;font-size:15px;color:var(--ink)}
+  .nav .nav-cta{display:none}
+  main > .lab-fv{height:calc(100svh - 64px)}
+}
+
+/* ===== 2. トップの大見出し：狭い幅は文字を小さく・字間を詰め、意味のまとまりで改行 ===== */
+.lab-h1 .ib{white-space:nowrap}
+@media (max-width:420px){.lab-h1{font-size:min(8.4vw,34px);letter-spacing:.05em}.lab-pill{letter-spacing:.08em}}
+
+/* ===== 3. ライバーカード：「プロフィールを見る」の高さをそろえる／狭いスマホは1列 ===== */
+.liver-grid > li{display:flex}
+.liver-grid .lcard{display:flex;flex-direction:column;width:100%}
+.liver-grid .lcard-body{display:flex;flex-direction:column;flex:1}
+.liver-grid .lcard-more{margin-top:auto;padding-top:10px}
+@media (max-width:480px){
+  .liver-grid,.liver-grid.n2,.liver-grid.n3,.liver-grid.small{grid-template-columns:1fr;gap:36px}
+  .liver-grid .lcard-photo{aspect-ratio:1/1}
+  .liver-grid .lcard h3{font-size:20px}
+  .liver-grid .lcard-catch{font-size:15px}
+}
+
+/* ===== 4. 下層ページの見出し：狭い幅で単語の途中で折り返さない ===== */
+@media (max-width:600px){.subpage-head h1{font-size:min(7vw,30px);letter-spacing:.02em}}
+
+/* ===== 6. フォーム：必須・任意の表示 ===== */
+.biz-form .lb{display:flex;align-items:center;gap:8px}
+.req,.opt{font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:4px}
+.req{background:var(--blue);color:#fff}
+.opt{background:var(--line);color:var(--ink-2)}
+@media (max-width:860px){.hd-cta{white-space:nowrap;min-height:38px;padding:7px 14px;font-size:13px}.logo img{height:20px}}
+@media (max-width:360px){.hd-cta{padding:7px 11px;font-size:12px}.logo img{height:17px}.menu-btn{width:40px;height:40px;padding:0 10px}}
+@media (max-width:420px){.lab-band{font-size:13px;letter-spacing:.04em;padding:8px 16px}}
