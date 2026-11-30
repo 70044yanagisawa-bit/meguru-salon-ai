@@ -819,3 +819,7 @@ main > .lab-fv{height:calc(100svh - 68px)}
 /* グレーの上ではカード類を白に */
 .page-join #message .quals li,.page-join #first .worry{background:transparent}
 .page-join #conditions .btn.ghost{background:#fff}
+/* はじめてでも大丈夫は白に戻し、交互のリズムを保つため担当者・コーチをグレーに */
+.page-join #first{background:transparent;border-top-color:var(--line)}
+.page-join #staff{background:var(--tint);border-top-color:transparent}
+.page-join #staff + section{border-top-color:transparent}
