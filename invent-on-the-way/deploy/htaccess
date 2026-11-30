@@ -1,0 +1,37 @@
+# Invent on the way（お名前.com 用の設定）
+# このファイルは公開フォルダの一番上に「.htaccess」という名前で置く
+
+# ---- HTTPS への自動転送 ----
+# SSL（https）の設定が完了してから、下の3行の先頭の「#」を外して有効にする
+# （SSLが未設定のまま有効にすると、サイトが開けなくなります）
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# ---- フォルダ名だけのURLで index.html を表示 ----
+DirectoryIndex index.html
+
+# ---- フォルダの中身の一覧を表示しない ----
+Options -Indexes
+
+# ---- 安全性のヘッダー ----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---- キャッシュ：ページは毎回確認、画像・CSS・JSは1日 ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType image/webp "access plus 1 day"
+  ExpiresByType image/png "access plus 1 day"
+  ExpiresByType image/jpeg "access plus 1 day"
+</IfModule>
+
+# ---- webp 画像の種類を正しく伝える（古いサーバー向け） ----
+AddType image/webp .webp

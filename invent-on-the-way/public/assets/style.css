@@ -890,3 +890,8 @@ main > .lab-fv{height:calc(100svh - 68px)}
 @media (max-width:860px){.hd-cta{white-space:nowrap;min-height:38px;padding:7px 14px;font-size:13px}.logo img{height:20px}}
 @media (max-width:360px){.hd-cta{padding:7px 11px;font-size:12px}.logo img{height:17px}.menu-btn{width:40px;height:40px;padding:0 10px}}
 @media (max-width:420px){.lab-band{font-size:13px;letter-spacing:.04em;padding:8px 16px}}
+/* 担当者：長い肩書きでも欄が横にはみ出さないように */
+.staff{min-width:0}
+.staff figcaption{min-width:0}
+@media (max-width:760px){.staff{grid-template-columns:112px minmax(0,1fr)}.staff-photo{width:112px}}
+@media (max-width:400px){.staff{grid-template-columns:92px minmax(0,1fr);column-gap:12px}.staff-photo{width:92px}}
