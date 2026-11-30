@@ -50,7 +50,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261130">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -119,10 +119,22 @@ def tags(items, cls="genres"):
 
 def line_btn(label="LINEで相談する", cls="btn line"):
     url = SITE.get("line_url") or "#TODO-line"
-    return f'<a class="{cls}" href="{E(url)}">{label}</a>'
+    ext = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+    return f'<a class="{cls}" href="{E(url)}"{ext}>{label}</a>'
 
 
 # ---------------------------------------------------------------- トップ
+def tiktok_btn(l):
+    """カードの右下に置く TikTok のアイコンリンク（プロフィールへのリンクとは別のリンク）"""
+    t = next((x for x in l.get("links", []) if x.get("label", "").lower() == "tiktok" and filled(x.get("url"))), None)
+    if not t:
+        return ""
+    bg, svg = SNS_ICONS["tiktok"]
+    return (f'<a class="lcard-tt" href="{E(t["url"])}" target="_blank" rel="noopener" '
+            f'aria-label="{E(l["name"])}のTikTokを見る"><span class="sns-ico" style="background:{bg}">{svg}</span>'
+            f'<span class="lcard-tt-label">TikTok</span></a>')
+
+
 def liver_card(l, r, photos_dir):
     badge = '<span class="badge">NEW</span>' if l.get("is_new") else ""
     return f'''      <li>
@@ -135,6 +147,7 @@ def liver_card(l, r, photos_dir):
             <span class="lcard-more">プロフィールを見る <span aria-hidden="true">→</span></span>
           </div>
         </a>
+        {tiktok_btn(l)}
       </li>'''
 
 
@@ -152,11 +165,12 @@ def news_list(news, livers_by_slug, r, limit=None):
 
 
 WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(encoding="utf-8")
+FV = (Path(__file__).resolve().parent / "partials" / "fv.html").read_text(encoding="utf-8")
 
 SUPPORT = [
     ("コーチがつく", "所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。"),
     ("ライバー同士で振り返る", "ライバー同士がコーチとして対話し、状態を整え、次の配信で新しいやり方を試します。"),
-    ("一人ひとりの紹介ページ", "新人も含めて、全員に紹介ページをつくります。ニュースや挑戦を重ねて、活動とともに育てていきます。"),
+    ("一人ひとりの紹介ページ", "ご希望の方には、掲載内容を一緒に確認し、ご本人の同意を得たうえで紹介ページを作成します。ニュースや挑戦を重ねて、活動とともに育てていきます。"),
     ("信頼を、商品や仕事へ", "配信で育てた信頼を、自分の商品や仕事につなげられるよう、企業からのお仕事相談の窓口になります。"),
 ]
 
@@ -254,7 +268,7 @@ def build_top(livers, news, r, photos_dir, preview):
         ("活動の条件はありますか？", "TikTok LIVE の報酬制度やイベントには、配信日数や時間などの条件があります。事務所としての活動条件は、面談の際にご説明します。"),
         ("仕事や学校と両立できますか？", "生活のペースをお聞きしたうえで、続け方を一緒に考えます。"),
         ("顔出しは必須ですか？", "顔出しは自由です。顔を出さない配信も選べます。どんな見せ方がよいかは、一緒に考えます。"),
-        ("年齢の条件はありますか？", "未成年の方は、保護者の同意が必要です。また、TikTok の年齢条件を確認したうえでご案内します。"),
+        ("年齢の条件はありますか？", "所属のお申し込みは、満18歳以上の方が対象です。TikTok LIVEの利用条件も事前に確認します。"),
     ]
     faq_html = "\n".join(f'      <details><summary><span>{E(q)}</span></summary><div class="d-body">{E(a)}</div></details>' for q, a in faq)
     flow = [("相談", "LINEで、知りたいことや今の配信状況をお送りください。"), ("ご連絡", "内容を確認し、担当者から面談の日程をご連絡します。"),
@@ -270,15 +284,8 @@ def build_top(livers, news, r, photos_dir, preview):
     page += f'''
 
 <main>
-<!-- FV：背景は tsParticles（点と線のアニメーション）、文字は3段だけ -->
-<section class="fv-full fv-particles" id="top">
-  <div id="fv-particles" class="fv-bg" aria-hidden="true"></div>
-  <div class="wrap fv-inner">
-    <p class="fv-pill">ライバー事務所 × コーチング</p>
-    <h1><span class="ib">なりたい自分に、</span><span class="ib">今日からなる。</span></h1>
-    <p class="fv-band">TikTok LIVE 専門のライバー事務所</p>
-  </div>
-</section>
+<!-- FV：青い波が覆って引き、ロゴの線・見出し・ライム。下の波にときどきクジラ（部品は tools/partials/fv.html） -->
+{FV}
 
 <!-- 2画面目：事務所の紹介と強み（FVから移動） -->
 <section class="intro">
@@ -349,6 +356,7 @@ def build_top(livers, news, r, photos_dir, preview):
         <h3>所属についての相談</h3>
         <p>配信の経験がなくても大丈夫です。気になることから聞いてください。</p>
         <div class="btns">{line_btn()}<a class="textlink" href="/join/">所属について詳しく</a></div>
+        <p class="note pp-link">ご相談の前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
       </div>
       <div class="ccard">
         <span class="ccard-k">企業・団体の方</span>
@@ -363,10 +371,10 @@ def build_top(livers, news, r, photos_dir, preview):
 
 {footer(r)}
 
-<a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}">LINEで相談</a>
+<a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/vendor/tsparticles.slim.bundle.min.js" defer></script>
-<script src="/assets/fv-particles.js" defer></script>
+<script src="/assets/lab-anim.js?v=20261130"></script>
+<script src="/assets/lab-critters.js?v=20261130"></script>
 </body>
 </html>
 '''
@@ -511,6 +519,7 @@ def build_contact(livers, r, preview):
       <h2>所属についての相談</h2>
       <p>LINEで、知りたいことや今の配信状況をお送りください。担当者からご連絡します。</p>
       <div class="btns">{line_btn("LINEで相談する")}<a class="textlink" href="/join/">所属について詳しく見る</a></div>
+      <p class="note pp-link">ご相談の前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
     </div>
   </div>
 </section>
@@ -527,6 +536,7 @@ def build_contact(livers, r, preview):
         <label>メールアドレス<input name="email" type="email" required autocomplete="email"></label>
         <label>ご相談したいライバー<select name="liver"><option value="">未定・おまかせ</option>{opts}</select></label>
         <label>ご相談内容<textarea name="body" rows="6" required placeholder="内容、時期、ご予算の目安など"></textarea></label>
+        <p class="note">送信前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
         <button class="btn" type="submit">メールで送る</button>
         <p class="note form-msg" role="status"></p>
       </form>
@@ -601,6 +611,106 @@ def build_conditions():
     return page
 
 
+# ---------------------------------------------------------------- プライバシーポリシー
+def build_privacy():
+    c = SITE
+    email = c.get("contact_email") or ""
+    contact_lines = [f"事業者名：{E(c['company'])}"]
+    if filled(c.get("company_address")):
+        contact_lines.append(f"所在地：{E(c['company_address'])}")
+    if filled(c.get("company_representative")):
+        contact_lines.append(f"代表取締役：{E(c['company_representative'])}")
+    contact_lines.append(f"メールアドレス：<a href=\"mailto:{E(email)}\">{E(email)}</a>" if email
+                         else '窓口：<a href="/contact/">お問い合わせページ</a>')
+    sec = [
+        ("1. 取得する情報", [
+            "当社は、本サイトおよび本サイトから案内するLINE公式アカウントを通じて、次の情報を取得することがあります。",
+            ["所属に関するご相談：LINEの表示名、プロフィール画像、メッセージの内容、ご本人が送信した年齢・配信状況などの情報",
+             "お仕事のご依頼・ご相談：会社名・団体名、ご担当者名、メールアドレス、ご相談内容",
+             "本サイトへのアクセス情報：IPアドレス、ブラウザの種類、閲覧したページ、閲覧日時など"],
+        ]),
+        ("2. 利用目的", [
+            "取得した個人情報は、次の目的のために利用します。",
+            ["所属に関するご相談への回答、面談の日程調整およびご案内",
+             "お仕事のご依頼・ご相談への回答、所属ライバーとの調整",
+             "当社のサービスに関するご案内",
+             "本サイトおよびサービスの改善",
+             "法令に基づく対応"],
+        ]),
+        ("3. 年齢について", [
+            "所属のお申し込みは、満18歳以上の方を対象としています。",
+        ]),
+        ("4. 第三者提供", [
+            "当社は、法令に定める場合を除き、あらかじめご本人の同意を得ることなく、個人情報を第三者に提供しません。",
+        ]),
+        ("5. 委託", [
+            "当社は、利用目的の達成に必要な範囲で、個人情報の取り扱いを外部の事業者に委託することがあります。その場合は、個人情報を適切に取り扱う事業者を選び、必要かつ適切な監督を行います。",
+        ]),
+        ("6. 外部サービスの利用", [
+            "本サイトでは、次の外部サービスを利用しています。これらのサービスにおける情報の取り扱いは、各事業者のプライバシーポリシーに従います。",
+            ["LINE公式アカウント（LINEヤフー株式会社）：所属に関するご相談の窓口として",
+             "Cloudflare（Cloudflare, Inc.）：本サイトの配信のため。配信の過程でアクセス情報が処理されます",
+             "Google Fonts（Google LLC）：本サイトの文字表示のため。表示の際に、閲覧者のIPアドレスなどがGoogleに送信されます"],
+            "これらの事業者は外国にサーバーを置いている場合があり、その場合は外国にある第三者のもとで情報が取り扱われることがあります。",
+        ]),
+        ("7. Cookie・アクセス解析", [
+            "本サイトでは、サービスの改善を目的として、Googleアナリティクス（Google LLC）等のアクセス解析ツールを使用することがあります。これらのツールはCookieを使用してアクセス情報を収集しますが、個人を特定する情報は含まれません。収集された情報は、各ツール提供事業者のプライバシーポリシーに従って管理されます。Cookieは、ブラウザの設定により無効にすることができます。",
+        ]),
+        ("8. 安全管理措置", [
+            "当社は、取得した個人情報の漏えい・滅失・毀損を防ぐため、次のような措置を講じます。",
+            ["個人情報を取り扱う者を必要な範囲に限定し、取り扱いのルールを定める",
+             "個人情報を取り扱う機器・アカウントへのアクセス制限と、認証の管理を行う",
+             "個人情報を取り扱う者に対し、適切な取り扱いについて周知する"],
+        ]),
+        ("9. 開示・訂正・利用停止等のご請求", [
+            "ご本人から、保有個人データの利用目的の通知、開示、内容の訂正・追加・削除、利用の停止・消去、第三者への提供の停止のご請求があった場合は、ご本人であることを確認したうえで、法令に従い遅滞なく対応します。ご請求は、下記のお問い合わせ窓口までご連絡ください。",
+        ]),
+        ("10. お問い合わせ窓口", [
+            "個人情報の取り扱いに関するご質問・ご相談、苦情のお申し出は、次の窓口までご連絡ください。",
+            "<br>".join(contact_lines),
+        ]),
+        ("11. 改定", [
+            "当社は、法令の変更やサービス内容の変更に応じて、本ポリシーを改定することがあります。改定後のポリシーは、本ページに掲載した時点から効力を生じます。",
+        ]),
+    ]
+    body = []
+    for h, parts in sec:
+        inner = []
+        for x in parts:
+            if isinstance(x, list):
+                inner.append("<ul>" + "".join(f"<li>{E(i)}</li>" for i in x) + "</ul>")
+            elif x.startswith("事業者名"):
+                inner.append(f'<p class="pp-contact">{x}</p>')
+            else:
+                inner.append(f"<p>{E(x)}</p>")
+        body.append(f"<section class=\"pp-sec\"><h2>{E(h)}</h2>{''.join(inner)}</section>")
+    page = head("プライバシーポリシー｜Invent on the way", "Invent on the way（CoEmbody株式会社）のプライバシーポリシー。")
+    page += header("", False, False)
+    page += f'''
+
+<main>
+<section class="subpage-head" style="border-top:0">
+  <div class="wrap">
+    <p class="crumb"><a href="/">トップ</a> ／ プライバシーポリシー</p>
+    <h1>プライバシーポリシー</h1>
+    <p class="lead">{E(c["company"])}（以下「当社」）は、当社が運営するライバー事務所「Invent on the way」のウェブサイト（以下「本サイト」）において、ご利用者の個人情報を適切に取り扱うため、以下のとおりプライバシーポリシーを定めます。</p>
+  </div>
+</section>
+<section style="border-top:0;padding-top:16px">
+  <div class="wrap pp">
+    {"".join(body)}
+    <p class="pp-date">制定日：2026年11月30日<br>{E(c["company"])}</p>
+  </div>
+</section>
+</main>
+
+{footer("")}
+</body>
+</html>
+'''
+    return page
+
+
 def liver_list_page(livers, r, photos_dir, preview):
     page = head(("【デザイン確認用】" if preview else "") + "所属ライバー｜Invent on the way", "Invent on the way の所属ライバー一覧。", noindex=preview)
     page += preview_banner() if preview else ""
@@ -647,8 +757,9 @@ def sync_join():
     s = re.sub(r"<header>.*?</header>", header("", bool(load("news.json")["news"]),
                                                any(l.get("pickup") for l in load("livers.json")["livers"])), s, count=1, flags=re.S)
     s = re.sub(r"<footer>.*?</footer>", footer(""), s, count=1, flags=re.S)
+    fonts = re.search(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?', head("", "")).group(0)
     s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
-               lambda m: head("", "").split("<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n")[1].split("\n<link rel=\"stylesheet\" href=\"/assets/style.css\">")[0], s, count=1)
+               lambda m: fonts, s, count=1)
     p.write_text(s, encoding="utf-8")
 
 
@@ -656,6 +767,7 @@ if __name__ == "__main__":
     prod_l, prod_n = load("livers.json")["livers"], load("news.json")["news"]
     build(prod_l, prod_n, PUB, "", "/assets/livers", preview=False)
     write(PUB / "conditions" / "index.html", build_conditions())
+    write(PUB / "privacy" / "index.html", build_privacy())
     sync_join()
     pv_l, pv_n = load("livers.preview.json")["livers"], load("news.preview.json")["news"]
     build(pv_l, pv_n, PUB / "preview", "/preview", "/preview/photos", preview=True)
