@@ -124,6 +124,17 @@ def line_btn(label="LINEで相談する", cls="btn line"):
 
 
 # ---------------------------------------------------------------- トップ
+def tiktok_btn(l):
+    """カードの右下に置く TikTok のアイコンリンク（プロフィールへのリンクとは別のリンク）"""
+    t = next((x for x in l.get("links", []) if x.get("label", "").lower() == "tiktok" and filled(x.get("url"))), None)
+    if not t:
+        return ""
+    bg, svg = SNS_ICONS["tiktok"]
+    return (f'<a class="lcard-tt" href="{E(t["url"])}" target="_blank" rel="noopener" '
+            f'aria-label="{E(l["name"])}のTikTokを見る"><span class="sns-ico" style="background:{bg}">{svg}</span>'
+            f'<span class="lcard-tt-label">TikTok</span></a>')
+
+
 def liver_card(l, r, photos_dir):
     badge = '<span class="badge">NEW</span>' if l.get("is_new") else ""
     return f'''      <li>
@@ -136,6 +147,7 @@ def liver_card(l, r, photos_dir):
             <span class="lcard-more">プロフィールを見る <span aria-hidden="true">→</span></span>
           </div>
         </a>
+        {tiktok_btn(l)}
       </li>'''
 
 

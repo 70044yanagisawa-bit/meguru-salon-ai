@@ -831,3 +831,14 @@ main > .lab-fv{height:calc(100svh - 68px)}
 /* 所属について冒頭：文字のある左側は点と線をかなり薄く、右側はしっかり見せる */
 .hero-particles .hero-bg{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 50%,rgba(0,0,0,.85) 78%,#000 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 50%,rgba(0,0,0,.85) 78%,#000 100%)}
 @media (max-width:760px){.hero-particles .hero-bg{-webkit-mask-image:none;mask-image:none;opacity:.25}}
+
+/* ライバーカード：TikTokのアイコンリンク（右下） */
+.liver-grid > li{position:relative}
+.lcard-tt{position:absolute;right:2px;bottom:-4px;display:inline-flex;align-items:center;gap:6px;padding:6px 4px;text-decoration:none;color:var(--ink-2);font-size:12px;font-weight:700}
+.lcard-tt .sns-ico{width:36px;height:36px}
+.lcard-tt .sns-ico svg{width:22px;height:22px}
+.lcard-tt:hover .sns-ico{transform:translateY(-2px)}
+.liver-grid .lcard-body{padding-right:0}
+.liver-grid .lcard-more{min-height:36px;display:inline-flex;align-items:center}
+@media (max-width:760px){.lcard-tt-label{display:none}.lcard-tt .sns-ico{width:32px;height:32px}.lcard-tt .sns-ico svg{width:19px;height:19px}}
+@media (max-width:760px){.lcard-tt{top:6px;right:6px;bottom:auto;padding:0}.lcard-tt .sns-ico{box-shadow:0 2px 8px rgba(0,0,0,.25)}}
