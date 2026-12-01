@@ -1,12 +1,13 @@
 # Invent on the way（お名前.com 用の設定）
 # このファイルは公開フォルダの一番上に「.htaccess」という名前で置く
 
-# ---- HTTPS への自動転送 ----
-# SSL（https）の設定が完了してから、下の3行の先頭の「#」を外して有効にする
-# （SSLが未設定のまま有効にすると、サイトが開けなくなります）
-# RewriteEngine On
-# RewriteCond %{HTTPS} off
-# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# ---- HTTPS への自動転送（SSL 設定済み：2026-12） ----
+# http で来たアクセスを https に転送する。
+# サーバーの前段で https を受けている場合（X-Forwarded-Proto）も考慮して、転送が繰り返されないようにしている。
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # ---- フォルダ名だけのURLで index.html を表示 ----
 DirectoryIndex index.html
