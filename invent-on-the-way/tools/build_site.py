@@ -61,7 +61,7 @@ def head(title, desc, noindex=False):
 <meta property="og:site_name" content="Invent on the way">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="https://invent.coembody.jp/assets/ogp.png">
+<meta property="og:image" content="https://invent.coembody.jp/assets/ogp.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
