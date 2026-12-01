@@ -8,6 +8,8 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lists = [].slice.call(document.querySelectorAll('[data-autoflow]'));
   if (!lists.length) return;
+  var T = document.documentElement.dataset.t; if (T === '1' || T === '4') return;   // 重さの切り分けテスト用（?t=1 / ?t=4）
+
 
   lists.forEach(function (el) {
     var speed = parseFloat(el.getAttribute('data-autoflow')) || 24;

@@ -997,3 +997,7 @@ header{background:var(--white);transform:translateZ(0)}
   .advisor,.staff,.liver-plate{box-shadow:none}
   .chat{box-shadow:0 10px 24px rgba(0,0,30,.18)}
 }
+
+/* 重さの切り分けテスト用（URLの最後に ?t=4 など。普段は何も変わらない） */
+html[data-t="4"] header{position:relative;transform:none}
+html[data-t="4"] .float-line,html[data-t="4"] .fixbar{display:none !important}
