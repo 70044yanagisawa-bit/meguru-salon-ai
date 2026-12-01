@@ -933,3 +933,26 @@ body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,
 .form-msg.ok{color:#0a7d3b;font-weight:700;font-size:15px}
 .form-msg.ng{color:#c0392b;font-weight:700;font-size:15px}
 .biz-form button[disabled]{opacity:.6;cursor:wait}
+
+/* 担当者・コーチ（3人）も、fuka と同じ青枠のカードに */
+.staffs{align-items:stretch}
+.staff{background:#fff;border:1.5px solid var(--blue);border-radius:16px;padding:20px;box-shadow:0 12px 28px rgba(16,16,239,.06)}
+.staff .staff-photo{margin-bottom:16px}
+@media (max-width:760px){.staff{padding:16px}.staff .staff-photo{margin-bottom:0}}
+@media (max-width:760px){
+  .staff{display:block}
+  .staff .staff-photo{float:left;width:96px;height:96px;margin:0 14px 8px 0}
+  .staff figcaption{display:block}
+  .staff figcaption::after{content:"";display:block;clear:both}
+  .staff .role{padding-top:10px}
+}
+@media (max-width:760px){
+  .staff{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-items:center}
+  .staff .staff-photo{float:none;margin:0;grid-row:1/span 2}
+  .staff figcaption{display:contents}
+  .staff figcaption::after{content:none}
+  .staff .role{grid-column:2;padding-top:0;align-self:end;font-size:12px;letter-spacing:.02em}
+  .staff b{grid-column:2;align-self:start;margin:2px 0 0}
+  .staff p,.staff .staff-sns{grid-column:1/-1;margin-top:14px}
+  .staff p+p{margin-top:10px}
+}
