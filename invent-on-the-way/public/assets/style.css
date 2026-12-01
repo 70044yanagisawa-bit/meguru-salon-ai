@@ -905,3 +905,4 @@ body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,
 .staffs{grid-template-columns:repeat(4,1fr);gap:28px}
 @media (max-width:1000px){.staffs{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.staffs{grid-template-columns:1fr}}
+.staff p+p{margin-top:10px}
