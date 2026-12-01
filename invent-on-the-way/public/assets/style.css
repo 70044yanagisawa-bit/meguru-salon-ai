@@ -928,3 +928,8 @@ body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,
   .advisor-photo img{max-width:320px}
 }
 .advisor-photo img{height:auto}
+/* お問い合わせフォーム：迷惑メール対策の欄は隠す／送信結果 */
+.biz-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-msg.ok{color:#0a7d3b;font-weight:700;font-size:15px}
+.form-msg.ng{color:#c0392b;font-weight:700;font-size:15px}
+.biz-form button[disabled]{opacity:.6;cursor:wait}

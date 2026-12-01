@@ -52,6 +52,12 @@ python3 tools/make_zip.py
 `data/site.json` の `ga4_id` に測定ID（`G-` から始まる）を入れて生成すると、本番の全ページに GA4 のタグが入る（/preview/ と /lab/ には入らない）。
 クリックは `assets/analytics.js` がイベントとして送る：`line_click`（LINEボタン）、`tiktok_click`（TikTok）、`contact_click`（お問い合わせへのリンク）、`outbound_click`（その他の外部リンク）、`business_inquiry`（企業向けフォームの送信、対象ライバー付き）。
 
+## お問い合わせフォーム（企業向け）
+
+`public/contact/send.php` が、お名前.com のサーバー上で info@coembody.jp にメールを送る（PHP の mb_send_mail）。
+送信元は info@coembody.jp、返信先（Reply-To）は入力されたメールアドレス。迷惑メール対策として、隠し入力欄・同じIPからの連続送信の制限（60秒）・他サイトからの送信の拒否を入れている。
+PHP が動かない場所（Cloudflare の仮サイト）では、自動でメールアプリを開く方法に切り替わる。
+
 ## 掲載しないもの
 
 確認できていない条件（報酬率・費用・違約金・ノルマ・受付時間・対応地域など）は載せない。確定したら `/join/` と `/conditions/` に追記する。

@@ -14,6 +14,6 @@
   var f = document.getElementById('biz-form');
   if (f) f.addEventListener('submit', function () {
     var l = f.liver ? f.liver.value : '';
-    send('business_inquiry', { liver: l || 'none' });
+    send('business_inquiry', { liver: l || 'none' });   // 送信ボタンが押された（届いたかは business_inquiry_sent）
   });
 })();

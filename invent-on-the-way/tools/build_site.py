@@ -545,14 +545,16 @@ def build_contact(livers, r, preview):
       <span class="ccard-k">企業・団体の方</span>
       <h2>お仕事のご依頼・ご相談</h2>
       <p>PR配信やイベント出演など、所属ライバーへのお仕事のご相談を受け付けています。</p>
-      <form class="biz-form" id="biz-form" data-email="{E(email)}">
+      <form class="biz-form" id="biz-form" action="/contact/send.php" method="post" data-email="{E(email)}">
+        <input type="hidden" name="liver_name" value="">
+        <div class="hp" aria-hidden="true"><label>ウェブサイト（入力しないでください）<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label><span class="lb">会社名・団体名<span class="req">必須</span></span><input name="company" required autocomplete="organization"></label>
         <label><span class="lb">ご担当者名<span class="req">必須</span></span><input name="person" required autocomplete="name"></label>
         <label><span class="lb">メールアドレス<span class="req">必須</span></span><input name="email" type="email" required autocomplete="email"></label>
         <label><span class="lb">ご相談したいライバー<span class="opt">任意</span></span><select name="liver"><option value="">未定・おまかせ</option>{opts}</select></label>
         <label><span class="lb">ご相談内容<span class="req">必須</span></span><textarea name="body" rows="6" required placeholder="内容、時期、ご予算の目安など"></textarea></label>
         <p class="note">送信前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
-        <button class="btn" type="submit">メールで送る</button>
+        <button class="btn" type="submit">送信する</button>
         <p class="note form-msg" role="status"></p>
       </form>
     </div>
@@ -562,17 +564,33 @@ def build_contact(livers, r, preview):
 
 {footer(r)}
 <script>
-// ?liver=slug で来たとき、対象ライバーを選んだ状態にする。送信はメールアプリで行う
+// ?liver=slug で来たとき、対象ライバーを選んだ状態にする。
+// 送信はサーバー（/contact/send.php）から info@coembody.jp にメールで届ける。
+// サーバーがPHPを動かせない場所（仮サイトなど）では、メールアプリを開く方法に切り替える。
 (function(){{
   var f=document.getElementById('biz-form'),q=new URLSearchParams(location.search).get('liver');
   if(q){{f.liver.value=q;}}
-  f.addEventListener('submit',function(e){{
-    e.preventDefault();
-    var to=f.dataset.email,msg=f.querySelector('.form-msg');
-    if(!to){{msg.textContent='送信先のメールアドレスを設定中のため、現在は送信できません。';return;}}
-    var liver=f.liver.options[f.liver.selectedIndex].text;
+  var msg=f.querySelector('.form-msg'),btn=f.querySelector('button[type=submit]');
+  function liverName(){{return f.liver.value?f.liver.options[f.liver.selectedIndex].text:'';}}
+  function viaMailApp(){{
+    var to=f.dataset.email,liver=liverName()||'未定・おまかせ';
     var body='会社名：'+f.company.value+'\\nご担当者：'+f.person.value+'\\nメール：'+f.email.value+'\\n対象ライバー：'+liver+'\\n\\n'+f.body.value;
     location.href='mailto:'+to+'?subject='+encodeURIComponent('【お仕事のご相談】'+liver)+'&body='+encodeURIComponent(body);
+  }}
+  f.addEventListener('submit',function(e){{
+    e.preventDefault();
+    f.liver_name.value=liverName();
+    btn.disabled=true;btn.textContent='送信中…';msg.className='note form-msg';msg.textContent='';
+    fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{'Accept':'application/json'}}}})
+      .then(function(r){{return r.json().then(function(j){{return {{status:r.status,j:j}};}},function(){{throw new Error('no-php');}});}})
+      .then(function(res){{
+        if(res.j.ok){{
+          msg.className='form-msg ok';msg.textContent=res.j.message;f.reset();
+          if(typeof gtag==='function')gtag('event','business_inquiry_sent',{{liver:f.liver_name.value||'none'}});
+        }}else{{msg.className='form-msg ng';msg.textContent=res.j.message;}}
+      }})
+      .catch(function(){{viaMailApp();}})
+      .then(function(){{btn.disabled=false;btn.textContent='送信する';}});
   }});
 }})();
 </script>
