@@ -71,7 +71,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css?v=20261201i">
+<link rel="stylesheet" href="/assets/style.css?v=20261201j">
 <script>document.documentElement.classList.add("js");(function(){{var r=document.documentElement,w=0;function f(){{if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh100",innerHeight+"px")}}f();addEventListener("resize",f)}})()</script>
 {"" if noindex else ga4_tag()}</head>
 <body>
@@ -289,7 +289,7 @@ def build_top(livers, news, r, photos_dir, preview):
 
     faq = [
         ("配信をしたことがなくても大丈夫ですか？", "大丈夫です。配信の準備やテーマ選びから、コーチや仲間と一緒に考えられます。"),
-        ("費用や報酬はどうなっていますか？", "費用や報酬の条件は、面談の際にご説明します。"),
+        ("費用や報酬はどうなっていますか？", "初期費用は0円です。登録料・運用費・研修費は、すべて無料です。報酬の条件は、面談の際にご説明します。"),
         ("活動の条件はありますか？", "TikTok LIVE の報酬制度やイベントには、配信日数や時間などの条件があります。事務所としての活動条件は、面談の際にご説明します。"),
         ("仕事や学校と両立できますか？", "生活のペースをお聞きしたうえで、続け方を一緒に考えます。"),
         ("顔出しは必須ですか？", "顔出しは自由です。顔を出さない配信も選べます。どんな見せ方がよいかは、一緒に考えます。"),
@@ -326,6 +326,7 @@ def build_top(livers, news, r, photos_dir, preview):
       <li><b>TikTok LIVE</b>専門</li>
       <li><b>コーチ</b>がつく</li>
       <li><b>顔出し</b>は自由</li>
+      <li><b>初期費用</b>0円</li>
     </ul>
   </div>
 </section>
@@ -400,9 +401,9 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/autoflow.js?v=20261201i"></script>
-<script src="/assets/lab-anim.js?v=20261201i"></script>
-<script src="/assets/lab-critters.js?v=20261201i"></script>
+<script src="/assets/autoflow.js?v=20261201j"></script>
+<script src="/assets/lab-anim.js?v=20261201j"></script>
+<script src="/assets/lab-critters.js?v=20261201j"></script>
 </body>
 </html>
 '''
@@ -615,7 +616,7 @@ def build_contact(livers, r, preview):
 
 # ---------------------------------------------------------------- 条件ページ（未確定のため項目のみ）
 def build_conditions():
-    items = [("報酬", "報酬の仕組みと、受け取り方"), ("費用", "登録や所属にかかる費用の有無"),
+    items = [("報酬", "報酬の仕組みと、受け取り方"), ("費用", "初期費用は0円。登録料・運用費・研修費は、すべて無料です"),
              ("活動条件", "配信日数や時間など、事務所としての活動条件（TikTok LIVE 側の条件も含めて）"),
              ("契約期間・手続き", "契約期間、途中で終了するときの手続き、更新について"),
              ("退所・その後の活動", "退所するときの手続きと、契約終了後の活動について")]

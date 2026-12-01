@@ -992,3 +992,5 @@ header{background:var(--white);transform:translateZ(0)}
 /* 画面の高さを使う部分（トップのFV）は、開いたときの高さで固定する（--vh100 は各ページの head の短いスクリプトで設定）。
    LINEなどアプリの中のブラウザは、スクロールでバーが出入りするたびに画面の高さが変わり、
    そのたびにページ全体を計算し直してカクつくため */
+/* 特長のバッジが4つになったので、スマホは2×2に並べる */
+@media (max-width:760px){.badges{grid-template-columns:repeat(2,1fr)}}
