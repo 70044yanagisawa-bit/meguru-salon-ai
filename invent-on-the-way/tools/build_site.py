@@ -71,7 +71,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css?v=20261201c">
+<link rel="stylesheet" href="/assets/style.css?v=20261201d">
 <script>document.documentElement.classList.add("js")</script>
 {"" if noindex else ga4_tag()}</head>
 <body>
@@ -190,6 +190,7 @@ def news_list(news, livers_by_slug, r, limit=None):
 
 WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(encoding="utf-8")
 FV = (Path(__file__).resolve().parent / "partials" / "fv.html").read_text(encoding="utf-8")
+STAFF = (Path(__file__).resolve().parent / "partials" / "staff.html").read_text(encoding="utf-8")
 
 SUPPORT = [
     ("コーチがつく", "所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。"),
@@ -336,7 +337,7 @@ def build_top(livers, news, r, photos_dir, preview):
       <h2>所属ライバー</h2>
       <p class="sec-copy">あなたらしさが、誰かの楽しみになる。</p>
     </div>
-    <ul class="liver-grid n{min(len(livers), 4)}">
+    <ul class="liver-grid n{min(len(livers), 4)}" data-autoflow>
 {cards}
     </ul>
   </div>
@@ -353,6 +354,8 @@ def build_top(livers, news, r, photos_dir, preview):
   </div>
 </section>
 
+<!-- 相談にのる担当者・コーチ（部品は tools/partials/staff.html） -->
+{STAFF}
 {news_sec}
 <!-- FLOW & FAQ -->
 <section id="join-faq">
@@ -397,8 +400,9 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/lab-anim.js?v=20261201c"></script>
-<script src="/assets/lab-critters.js?v=20261201c"></script>
+<script src="/assets/autoflow.js?v=20261201d"></script>
+<script src="/assets/lab-anim.js?v=20261201d"></script>
+<script src="/assets/lab-critters.js?v=20261201d"></script>
 </body>
 </html>
 '''
