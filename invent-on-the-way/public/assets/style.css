@@ -977,3 +977,14 @@ body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,
 }
 /* トップに移した担当者・コーチの欄 */
 #staff .advisor{margin-top:32px}
+
+/* スクロールを軽くする（特にiPhoneで下から上に戻すとき）
+   ・ヘッダーは不透明にして、下を流れる中身との重ね合わせ計算をなくす
+   ・固定ボタンとヘッダーは独立した層にして、ツールバーの出入りで描き直さない
+   ・スマホでは大きなぼかし影をやめる（枠線で十分見える） */
+header{background:var(--white);transform:translateZ(0)}
+.float-line,.fixbar{will-change:transform}
+@media (max-width:760px){
+  .advisor,.staff,.liver-plate{box-shadow:none}
+  .chat{box-shadow:0 10px 24px rgba(0,0,30,.18)}
+}
