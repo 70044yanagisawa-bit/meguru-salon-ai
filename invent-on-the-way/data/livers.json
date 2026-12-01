@@ -78,6 +78,38 @@
       ],
       "works": [],
       "pickup": null
+    },
+    {
+      "slug": "saya",
+      "name": "さや",
+      "catch": "古民家でアートを描く暮らし",
+      "intro": "長野の山の古民家で、アートを描いて暮らしています。あなたを想い出すアートと、古民家の日常と制作風景をLIVEでお届けします。",
+      "genres": [
+        "アート",
+        "古民家暮らし"
+      ],
+      "photo": "saya.webp",
+      "is_new": true,
+      "video": "",
+      "style": {
+        "content": "アートの制作風景、古民家の日常",
+        "audience": "",
+        "time": "",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@saya.artist0225"
+        }
+      ],
+      "works": [],
+      "pickup": null
     }
   ]
 }
