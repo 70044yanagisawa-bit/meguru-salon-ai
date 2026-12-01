@@ -539,7 +539,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
 .sns-icons a:hover .sns-ico{transform:translateY(-2px)}
 
 /* ============ FV（参考：写真を全面に、文字は3段だけ） ============ */
-.fv-full{position:relative;min-height:min(calc(100svh - 68px),860px);display:flex;align-items:center;overflow:hidden;border-top:0;padding:0;color:#fff;background:var(--ink)}
+.fv-full{position:relative;min-height:min(calc(var(--vh100,100svh) - 68px),860px);display:flex;align-items:center;overflow:hidden;border-top:0;padding:0;color:#fff;background:var(--ink)}
 .fv-bg{position:absolute;inset:0;display:grid}
 .fv-bg.n2{grid-template-columns:1fr 1fr}
 .fv-bg-ph,.fv-bg-img{width:100%;height:100%;overflow:hidden}
@@ -551,7 +551,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
 .fv-band{display:inline-block;margin-top:26px;font-size:clamp(15px,1.8vw,19px);font-weight:700;letter-spacing:.06em;background:var(--blue);color:#fff;padding:8px 22px;border-radius:999px;position:relative}
 .fv-band::after{content:"";position:absolute;right:-8px;top:-6px;width:28px;height:7px;background:var(--lime);border-radius:3px;transform:skewX(-35deg)}
 @media (max-width:760px){
-  .fv-full{min-height:calc(100svh - 110px);align-items:flex-end}
+  .fv-full{min-height:calc(var(--vh100,100svh) - 110px);align-items:flex-end}
   .fv-inner{padding-bottom:40px}
   .fv-pill{font-size:12px;margin-bottom:14px}
 }
@@ -591,7 +591,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:14px;colo
 .fv-particles .fv-inner a{pointer-events:auto}
 .fv-particles .fv-pill{background:#fff;border:1px solid var(--line);color:var(--ink-2)}
 .fv-particles h1{color:var(--ink);text-shadow:0 0 24px rgba(250,249,246,.9),0 0 8px rgba(250,249,246,.9)}
-@media (max-width:760px){.fv-full.fv-particles{align-items:center;min-height:calc(100svh - 160px)}}
+@media (max-width:760px){.fv-full.fv-particles{align-items:center;min-height:calc(var(--vh100,100svh) - 160px)}}
 
 /* 見出しの書体（参考：321の見出ゴMB31。Adobe Fontsのキットがあればそれを使い、なければ Zen Kaku Gothic New） */
 :root{--font-head:"a-otf-midashi-go-mb31-pr6n","Zen Kaku Gothic New","Noto Sans JP",sans-serif}
@@ -629,7 +629,7 @@ h2{letter-spacing:.08em}
 .hero-particles h1,.hero-particles .sub-copy,.hero-particles .lead{text-shadow:0 0 18px rgba(250,249,246,.95),0 0 6px rgba(250,249,246,.95)}
 
 /* ===== 試し：ロゴの線が描かれる＋見出しが1文字ずつ ===== */
-.lab-fv{border-top:0;min-height:min(calc(100svh - 110px),820px);display:flex;align-items:center;background:radial-gradient(ellipse at 50% 35%,#fff 0%,var(--white) 65%,#eef0fb 100%);text-align:center}
+.lab-fv{border-top:0;min-height:min(calc(var(--vh100,100svh) - 110px),820px);display:flex;align-items:center;background:radial-gradient(ellipse at 50% 35%,#fff 0%,var(--white) 65%,#eef0fb 100%);text-align:center}
 .lab-inner{padding-top:48px;padding-bottom:48px}
 .lab-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:36px}
 .lab-mark{width:clamp(84px,12vw,140px);height:auto;overflow:visible}
@@ -721,7 +721,7 @@ h2{letter-spacing:.08em}
 /* 試し：青い波が全体を覆ったあと下へ引き、下の方に残る（緑なし） */
 .lab-sweep .sw-lime{display:none}
 .lab-sweep{height:100%;z-index:0;transform:translateY(100%)}
-.lab-fv .lab-inner{z-index:1;padding-bottom:clamp(120px,20vh,190px)}
+.lab-fv .lab-inner{z-index:1;padding-bottom:clamp(120px,calc(var(--vh100,100vh) * .20),190px)}
 .lab-fv.sweep .lab-sweep{animation:sweepCover 2s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes sweepCover{
   0%{transform:translateY(100%)}
@@ -732,8 +732,8 @@ h2{letter-spacing:.08em}
 .lab-fv.static .lab-sweep{transform:translateY(80%)}
 @media (prefers-reduced-motion:reduce){.lab-sweep{display:block}}
 /* FVを画面の高さに収め、下に残る波が最初の画面で見えるように */
-.lab-fv{height:calc(100svh - 110px);min-height:560px;max-height:900px}
-.lab-fv .lab-inner{padding-top:16px;padding-bottom:18vh}
+.lab-fv{height:calc(var(--vh100,100svh) - 110px);min-height:560px;max-height:900px}
+.lab-fv .lab-inner{padding-top:16px;padding-bottom:calc(var(--vh100,100vh) * .18)}
 .lab-logo{margin-bottom:24px}
 .lab-replay{position:absolute;right:20px;top:16px;margin:0;z-index:2;background:rgba(255,255,255,.8)}
 .lab-fv.static .lab-sweep{transform:translateY(84%)}
@@ -743,7 +743,7 @@ h2{letter-spacing:.08em}
   48%{transform:translateY(-8%)}
   100%{transform:translateY(84%)}
 }
-@media (max-width:600px){.lab-fv{height:calc(100svh - 150px)}.lab-fv .lab-inner{padding-bottom:16vh}}
+@media (max-width:600px){.lab-fv{height:calc(var(--vh100,100svh) - 150px)}.lab-fv .lab-inner{padding-bottom:calc(var(--vh100,100vh) * .16)}}
 /* 覆ったときに波の下端が見えないよう、波の面を縦に長く（FVの1.6倍） */
 .lab-sweep{height:160%;transform:translateY(63%)}
 .lab-fv.static .lab-sweep{transform:translateY(52.5%)}
@@ -809,8 +809,8 @@ h2{letter-spacing:.08em}
 .critter.dog{width:clamp(100px,10vw,136px)}
 
 /* トップのFV（波の演出）：ヘッダーの高さに合わせる */
-main > .lab-fv{height:calc(100svh - 68px)}
-@media (max-width:860px){main > .lab-fv{height:calc(100svh - 110px)}}
+main > .lab-fv{height:calc(var(--vh100,100svh) - 68px)}
+@media (max-width:860px){main > .lab-fv{height:calc(var(--vh100,100svh) - 110px)}}
 
 /* 所属について：白とほんのりグレーを交互に（青い帯の「相談」と冒頭は除く） */
 :root{--tint:#f1f0ec}
@@ -860,7 +860,7 @@ main > .lab-fv{height:calc(100svh - 68px)}
   .menu-open .nav{display:flex}
   .nav a{padding:14px 4px;border-bottom:1px solid var(--line);border-radius:0;font-size:15px;color:var(--ink)}
   .nav .nav-cta{display:none}
-  main > .lab-fv{height:calc(100svh - 64px)}
+  main > .lab-fv{height:calc(var(--vh100,100svh) - 64px)}
 }
 
 /* ===== 2. トップの大見出し：狭い幅は文字を小さく・字間を詰め、意味のまとまりで改行 ===== */
@@ -988,3 +988,7 @@ header{background:var(--white);transform:translateZ(0)}
   .advisor,.staff,.liver-plate{box-shadow:none}
   .chat{box-shadow:0 10px 24px rgba(0,0,30,.18)}
 }
+
+/* 画面の高さを使う部分（トップのFV）は、開いたときの高さで固定する（--vh100 は各ページの head の短いスクリプトで設定）。
+   LINEなどアプリの中のブラウザは、スクロールでバーが出入りするたびに画面の高さが変わり、
+   そのたびにページ全体を計算し直してカクつくため */
