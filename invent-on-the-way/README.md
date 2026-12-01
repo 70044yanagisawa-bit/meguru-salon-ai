@@ -69,3 +69,10 @@ PHP が動かない場所（Cloudflare の仮サイト）では、自動でメ�
 - `logo-basic.png`（基本ロゴ）→ `public/assets/logo-basic.png`（トップのFV・フッター・リンクのプレビュー画像）
 - `logo-horizontal.png`（横組み）→ `public/assets/logo-horizontal.png`（ヘッダー）
 - `logo-sns-1024.png`（SNSプロフィール用）→ ブラウザのタブ・ホーム画面のアイコンの元
+
+## フォント（軽さのため）
+
+`tools/build_site.py` の `apply_fonts()` が、生成のたびに全ページのフォント読み込みを書き換える。
+- 見出し（Zen Kaku Gothic New）：サイトの見出しで使っている文字だけを集めた小さなファイル（Google Fonts の `text=`）。見出しの文言を変えても、生成し直せば自動で文字が追加される
+- 本文（Noto Sans JP）：PC（幅761px以上）だけ読み込む。スマホは端末の標準フォント（iPhoneはヒラギノ）
+- 理由：日本語Webフォント全体を読み込むと、iPhoneのSafariで縦スクロールがカクつくため（2026年12月に実機で確認）

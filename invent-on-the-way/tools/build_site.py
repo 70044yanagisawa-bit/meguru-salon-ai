@@ -73,7 +73,7 @@ def head(title, desc, noindex=False):
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
 <link rel="stylesheet" href="/assets/style.css?v=20261201h">
 <script>document.documentElement.classList.add("js")</script>
-<script>(function(){{var t=new URLSearchParams(location.search).get("t");if(!t)return;document.documentElement.dataset.t=t;if(t==="3"||t==="4"){{var l=document.querySelector('link[href*="fonts.googleapis.com/css2"]');if(l)l.remove();}}}})()</script>
+<script>(function(){{var t=new URLSearchParams(location.search).get("t");if(!t)return;document.documentElement.dataset.t=t;if(t==="3"||t==="4"){{document.querySelectorAll('link[href*="fonts.googleapis.com/css2"]').forEach(function(l){{l.remove()}});}}}})()</script>
 {"" if noindex else ga4_tag()}</head>
 <body>
 '''
@@ -817,6 +817,37 @@ def sync_join():
         lab.write_text(wrap_html(lab.read_text(encoding="utf-8")), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- フォントを軽くする
+# iPhoneのSafariは、何百個にも分かれた日本語Webフォントを使うとスクロールが重くなる。
+# ・見出し（Zen Kaku Gothic New）：サイトの見出しで実際に使っている文字だけを集めた小さな1ファイルにする（text= 指定）
+# ・本文（Noto Sans JP）：PC（幅761px以上）だけで読み込む。スマホは端末の標準フォント（iPhoneはヒラギノ）で表示
+HEAD_SEL = re.compile(r'<(h1|h2|h3)\b[^>]*>(.*?)</\1>|<[^>]+class="[^"]*\b(sec-copy|why-title|intro-lead|lp-catch|msg-lead|liver-name|lab-pill|lab-band|advisor-name|fv-pill|fv-band)\b[^"]*"[^>]*>(.*?)</', re.S)
+FONT_LINKS = re.compile(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet"[^>]*>(\n<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet"[^>]*>)?')
+
+
+def apply_fonts():
+    import html as _h
+    from urllib.parse import quote
+    pages = [x for x in PUB.rglob("*.html")]
+    chars = set(chr(c) for c in range(0x20, 0x7f))
+    for f in pages:
+        for m in HEAD_SEL.finditer(f.read_text(encoding="utf-8")):
+            t = m.group(2) if m.group(2) is not None else m.group(4)
+            t = _h.unescape(re.sub(r"<[^>]+>", "", t or ""))
+            chars.update(t)
+    chars.update("、。・「」（）！？ー×〜")
+    text = "".join(sorted(c for c in chars if not c.isspace()))
+    links = ('<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap&text='
+             + quote(text, safe="") + '" rel="stylesheet">\n'
+             '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="(min-width:761px)">')
+    for f in pages:
+        s = f.read_text(encoding="utf-8")
+        n = FONT_LINKS.sub(lambda m: links, s, count=1)
+        if n != s:
+            f.write_text(n, encoding="utf-8")
+    print("見出しフォントの文字数:", len(text))
+
+
 if __name__ == "__main__":
     prod_l, prod_n = load("livers.json")["livers"], load("news.json")["news"]
     build(prod_l, prod_n, PUB, "", "/assets/livers", preview=False)
@@ -825,4 +856,5 @@ if __name__ == "__main__":
     sync_join()
     pv_l, pv_n = load("livers.preview.json")["livers"], load("news.preview.json")["news"]
     build(pv_l, pv_n, PUB / "preview", "/preview", "/preview/photos", preview=True)
+    apply_fonts()
     print("本番:", len(prod_l), "人 / 確認用:", len(pv_l), "人 を出力しました")
