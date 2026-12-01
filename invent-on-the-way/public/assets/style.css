@@ -959,3 +959,9 @@ body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,
 /* 狭いスマホでヘッダーのロゴがつぶれないよう、縦横比を保ったまま縮める */
 @media (max-width:860px){.logo{flex:0 1 auto;min-width:0;display:block}.logo img{width:100%;max-width:150px;height:auto}}
 @media (max-width:360px){.logo img{max-width:126px}}
+
+/* FVロゴ：ガイドラインの原本画像（形は変えず、左から現れるだけ） */
+.lab-logo-img{display:block;width:clamp(260px,40vw,480px);height:auto}
+.js .lab-fv:not(.static) .lab-logo-img{clip-path:inset(0 100% 0 0)}
+.lab-fv.play .lab-logo-img{animation:logoWipe 1.3s cubic-bezier(.6,0,.3,1) .1s forwards}
+@keyframes logoWipe{to{clip-path:inset(0 0 0 0)}}
