@@ -1,6 +1,6 @@
 // 試し：①ロゴの線が描かれる ②見出しが1文字ずつ現れる
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /^(2|4)$/.test(document.documentElement.dataset.t || '');   // ?t=2 / ?t=4 は演出なし（重さの切り分けテスト用）
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 見出しを1文字ずつに分ける（<span class="ib"> の折り返しは保つ）
   document.querySelectorAll('[data-chars]').forEach(function (h) {
     var i = 0, base = parseFloat(h.dataset.chars) || 0;

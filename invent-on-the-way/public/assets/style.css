@@ -966,23 +966,14 @@ body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,
 .lab-fv.play .lab-logo-img{animation:logoWipe 1.3s cubic-bezier(.6,0,.3,1) .1s forwards}
 @keyframes logoWipe{to{clip-path:inset(0 0 0 0)}}
 
-/* スマホ：所属ライバー・担当者を、一定の速さでゆっくり横に流し続ける（assets/autoflow.js）。指での操作はなし */
+/* スマホ：所属ライバー・担当者を横並びにし、1枚ずつ止まりながら自動で横に送る（assets/autoflow.js） */
 @media (max-width:760px){
-  .af-view.on{overflow:hidden;margin-left:-20px;margin-right:-20px;padding:4px 0 8px}
-  .af{display:flex !important;flex-wrap:nowrap;gap:14px;width:max-content;padding-left:20px}
-  .af > *{flex:0 0 auto}
-  .af-run{animation:afSlide var(--af-dur,30s) linear infinite;will-change:transform}
-  .af-run.af-pause{animation-play-state:paused}
+  .af{display:flex !important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:4px 20px 8px}
+  .af::-webkit-scrollbar{display:none}
+  .af > *{flex:0 0 auto;scroll-snap-align:start}
   .liver-grid.af > li{width:min(68vw,280px)}
-  .staffs.af{align-items:stretch;margin-top:0}
-  .af-view.on:has(.staffs){margin-top:28px}
+  .staffs.af{align-items:stretch;margin-top:28px}
   .staffs.af > .staff{width:min(84vw,340px)}
-}
-@keyframes afSlide{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-1 * var(--af-dist,0px)),0,0)}}
-/* 「動きを減らす」設定の端末：流さずに指で横スクロール */
-@media (max-width:760px) and (prefers-reduced-motion:reduce){
-  .af-view.on{overflow-x:auto;scrollbar-width:none}
-  .af{padding-right:20px}
 }
 /* トップに移した担当者・コーチの欄 */
 #staff .advisor{margin-top:32px}
@@ -997,7 +988,3 @@ header{background:var(--white);transform:translateZ(0)}
   .advisor,.staff,.liver-plate{box-shadow:none}
   .chat{box-shadow:0 10px 24px rgba(0,0,30,.18)}
 }
-
-/* 重さの切り分けテスト用（URLの最後に ?t=4 など。普段は何も変わらない） */
-html[data-t="4"] header{position:relative;transform:none}
-html[data-t="4"] .float-line,html[data-t="4"] .fixbar{display:none !important}

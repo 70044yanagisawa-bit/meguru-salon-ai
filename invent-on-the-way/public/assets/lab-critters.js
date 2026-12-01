@@ -5,8 +5,6 @@
   var whale = document.querySelector('.critter.whale');
   var fv = document.querySelector('.lab-fv');
   if (!whale || !fv) return;
-  var T = document.documentElement.dataset.t; if (T === '2' || T === '4') return;   // 重さの切り分けテスト用
-
   var visible = true;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(fv);
