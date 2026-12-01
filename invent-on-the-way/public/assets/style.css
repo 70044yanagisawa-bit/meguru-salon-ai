@@ -956,3 +956,6 @@ body,h1,h2,h3,p,li,td,dt,dd,summary,blockquote,figcaption,.note,.lead,.sub-copy,
   .staff p,.staff .staff-sns{grid-column:1/-1;margin-top:14px}
   .staff p+p{margin-top:10px}
 }
+/* 狭いスマホでヘッダーのロゴがつぶれないよう、縦横比を保ったまま縮める */
+@media (max-width:860px){.logo{flex:0 1 auto;min-width:0;display:block}.logo img{width:100%;max-width:150px;height:auto}}
+@media (max-width:360px){.logo img{max-width:126px}}
