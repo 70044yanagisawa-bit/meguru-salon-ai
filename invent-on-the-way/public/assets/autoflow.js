@@ -1,7 +1,8 @@
-// スマホだけ：data-autoflow の並び（所属ライバー・担当者）を横スクロールにし、
-// 1枚ずつ止まりながら、なめらかに自動で次へ送る（data-autoflow="ミリ秒" で止まる時間）。
-// ・指で触ったら止まり、離して4秒後にまた送り始める ・最後まで行ったら最初へ戻る
-// ・画面の外では止める ・「動きを減らす」設定の端末では自動で送らない（指での横スクロールはできる）
+// スマホだけ：data-autoflow の並び（所属ライバー・担当者）を、一定の速さでゆっくり横に流し続ける。
+// 指での横スクロールはしない（流れるだけ）。カードのリンクはタップできる。
+// ・同じ並びを後ろに複製して、途切れずにつなげる ・動かすのはGPUのアニメーション（軽い）
+// ・画面の外では止める ・「動きを減らす」設定の端末では流さず、指で横にスクロールする形にする
+// data-autoflow="数字" は流れる速さ（1秒に進むpx）
 (function () {
   var mq = window.matchMedia('(max-width:760px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,31 +10,42 @@
   if (!lists.length) return;
 
   lists.forEach(function (el) {
-    var wait = parseInt(el.getAttribute('data-autoflow'), 10) || 4000;
-    var timer = 0, visible = false, held = false;
-    function apply() { el.classList.toggle('af', mq.matches); el.scrollLeft = 0; schedule(); }
-    function items() { return [].slice.call(el.children); }
-    function next() {
-      if (!mq.matches || held || !visible) return schedule();
-      var pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
-      var list = items(), x = el.scrollLeft + 2;
-      var max = el.scrollWidth - el.clientWidth;
-      var target = list.map(function (c) { return c.offsetLeft - list[0].offsetLeft; }).filter(function (l) { return l > x; })[0];
-      if (target === undefined || el.scrollLeft >= max - 2) target = 0;   // 最後まで来たら最初へ
-      el.scrollTo({ left: Math.min(target, max), behavior: 'smooth' });
-      schedule();
+    var speed = parseFloat(el.getAttribute('data-autoflow')) || 24;
+    var vp = document.createElement('div');            // 見える枠（はみ出しを隠す）
+    vp.className = 'af-view';
+    el.parentNode.insertBefore(vp, el);
+    vp.appendChild(el);
+
+    function measure() {
+      var first = el.querySelector('.af-clone');
+      if (!first) return;
+      var dist = first.offsetLeft - el.children[0].offsetLeft;
+      el.style.setProperty('--af-dist', dist + 'px');
+      el.style.setProperty('--af-dur', (dist / speed) + 's');
     }
-    function schedule() { clearTimeout(timer); if (!reduce && mq.matches) timer = setTimeout(next, wait); }
-    function hold() { held = true; clearTimeout(timer); }
-    function release() { held = false; clearTimeout(timer); if (!reduce && mq.matches) timer = setTimeout(next, 4000); }
-    el.addEventListener('touchstart', hold, { passive: true });
-    el.addEventListener('touchend', release, { passive: true });
-    el.addEventListener('pointerdown', hold);
-    el.addEventListener('pointerup', release);
+    function apply() {
+      el.querySelectorAll('.af-clone').forEach(function (k) { k.remove(); });
+      el.classList.remove('af', 'af-run');
+      vp.classList.remove('on');
+      if (!mq.matches) return;
+      vp.classList.add('on');
+      el.classList.add('af');
+      if (reduce) return;                               // 流さない（指で横スクロール）
+      [].slice.call(el.children).forEach(function (c) {
+        var k = c.cloneNode(true);
+        k.classList.add('af-clone');
+        k.setAttribute('aria-hidden', 'true');
+        k.querySelectorAll('a,button').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+        el.appendChild(k);
+      });
+      measure();
+      el.classList.add('af-run');
+    }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(el);
-    } else { visible = true; }
+      new IntersectionObserver(function (es) { el.classList.toggle('af-pause', !es[0].isIntersecting); }).observe(vp);
+    }
     if (mq.addEventListener) mq.addEventListener('change', apply);
+    window.addEventListener('load', measure);
     apply();
   });
 })();
