@@ -1,9 +1,16 @@
 // FV：下に残った波から、ときどきクジラが顔を出して潮を吹く
+// 画面の外（スクロールしてFVが見えない間）は出さない
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var whale = document.querySelector('.critter.whale');
-  if (!whale) return;
+  var fv = document.querySelector('.lab-fv');
+  if (!whale || !fv) return;
+  var visible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(fv);
+  }
   function show() {
+    if (!visible || document.hidden) { setTimeout(show, 1500); return; }
     // 真ん中の青い帯を避けて、左右どちらかに出す
     var x = Math.random() < 0.5 ? 6 + Math.random() * 18 : 66 + Math.random() * 18;
     whale.style.left = x + '%';
