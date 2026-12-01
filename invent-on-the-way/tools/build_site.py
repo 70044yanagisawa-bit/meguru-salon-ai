@@ -61,7 +61,7 @@ def head(title, desc, noindex=False):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
 <link rel="stylesheet" href="/assets/style.css?v=20261130">
 <script>document.documentElement.classList.add("js")</script>
 {"" if noindex else ga4_tag()}</head>
@@ -106,7 +106,7 @@ def footer(r):
     return f'''<footer>
   <div class="wrap ft">
     <div>
-      <img src="/assets/logo-basic.png" alt="Invent on the way" width="1428" height="433">
+      <img src="/assets/logo-basic.png" alt="Invent on the way" width="1428" height="433" loading="lazy" decoding="async">
       <div>ライバー事務所 × コーチング</div>
       <div class="company"><b>会社概要</b>{"".join(company)}</div>
       <div style="margin-top:8px">© 2026 {E(s["company"])}</div>
