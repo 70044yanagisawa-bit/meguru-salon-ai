@@ -994,3 +994,32 @@ header{background:var(--white);transform:translateZ(0)}
    そのたびにページ全体を計算し直してカクつくため */
 /* 特長のバッジが4つになったので、スマホは2×2に並べる */
 @media (max-width:760px){.badges{grid-template-columns:repeat(2,1fr)}}
+
+/* ニュース：見出し画像つきのカード（詳しいページへ） */
+.news-card{display:block;padding:20px 0}
+.news-card > a{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:28px;align-items:center;text-decoration:none;color:var(--ink)}
+.news-thumb{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.news-thumb img{display:block;width:100%;height:auto}
+.news-card .news-title{font-size:19px;font-weight:700;margin:8px 0 4px;line-height:1.6}
+.news-card > a:hover .news-title{color:var(--blue)}
+@media (max-width:760px){.news-card > a{grid-template-columns:1fr;gap:14px}.news-card .news-title{font-size:17px}}
+
+/* ニュースの詳しいページ */
+.news-detail .nd-wrap{max-width:820px}
+.nd-head{padding-top:40px}
+.nd-head .crumb{font-size:13px;color:var(--ink-3);margin-bottom:20px}
+.nd-head .crumb a{color:inherit}
+.nd-title{font-size:clamp(24px,3.6vw,34px);line-height:1.5;margin:10px 0 24px}
+.nd-img{margin:0 0 24px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.nd-img img{display:block;width:100%;height:auto}
+.nd-lead{font-size:16px;color:var(--ink-2)}
+.nd-sec h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:18px}
+.nd-schedule{list-style:none;display:grid;gap:10px}
+.nd-schedule li{background:#fff;border:1.5px solid var(--blue);border-radius:12px;padding:14px 20px;font-weight:700;font-size:17px}
+.nd-topics{list-style:none;display:grid;gap:14px}
+.nd-topics li{display:grid;grid-template-columns:auto 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.nd-topics .s-num{font-family:var(--font-head);font-weight:700;color:var(--blue);font-size:22px;line-height:1.4}
+.nd-topics h3{font-size:17px;line-height:1.6;margin:0 0 6px}
+.nd-topics p{font-size:15px;color:var(--ink-2)}
+.nd-apply .btns{margin:18px 0 10px}
+@media (max-width:760px){.nd-topics li{padding:16px;gap:12px}.nd-schedule li{font-size:16px}}

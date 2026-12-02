@@ -71,7 +71,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css?v=20261201k">
+<link rel="stylesheet" href="/assets/style.css?v=20261202a">
 <script>document.documentElement.classList.add("js");(function(){{var r=document.documentElement,w=0;function f(){{if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh100",innerHeight+"px")}}f();addEventListener("resize",f)}})()</script>
 {"" if noindex else ga4_tag()}</head>
 <body>
@@ -181,11 +181,80 @@ def news_list(news, livers_by_slug, r, limit=None):
         chips = "".join(f'<a class="chip-link" href="{r}/livers/{s}/">{E(livers_by_slug[s]["name"])}</a>'
                         for s in n.get("livers", []) if s in livers_by_slug)
         body = f'<p>{E(n["body"])}</p>' if filled(n.get("body")) else ""
+        meta = f'<div class="news-meta"><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><span class="news-cat">{E(n["category"])}</span></div>'
+        if filled(n.get("slug")):
+            # 詳しいページがあるニュース：見出し画像つきのカードにして、詳しいページへリンク
+            img = (f'<div class="news-thumb"><img src="{E(n["image"])}" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>'
+                   if filled(n.get("image")) else "")
+            out.append(f'''      <li class="news-item news-card">
+        <a href="{r}/news/{n["slug"]}/">{img}<div class="news-card-body">{meta}<p class="news-title">{E(n["title"])}</p><span class="lcard-more">詳しく見る <span aria-hidden="true">→</span></span></div></a>
+      </li>''')
+            continue
         out.append(f'''      <li class="news-item">
-        <div class="news-meta"><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><span class="news-cat">{E(n["category"])}</span></div>
+        {meta}
         <div><p class="news-title">{E(n["title"])}</p>{body}{f'<div class="news-livers">{chips}</div>' if chips else ""}</div>
       </li>''')
     return '<ul class="news">\n' + "\n".join(out) + "\n    </ul>"
+
+
+def build_news(n, livers, news, r):
+    """ニュースの詳しいページ（/news/<slug>/）"""
+    title = n["title"]
+    desc = n.get("lead") or title
+    page = head(f"{title}｜Invent on the way", desc)
+    if filled(n.get("image")):
+        page = page.replace('content="https://invent.coembody.jp/assets/ogp.png?v=2"',
+                            f'content="https://invent.coembody.jp{E(n["image"])}"')
+    page += header(r, True, any(x.get("pickup") for x in livers))
+    sched = "".join(f"<li>{E(d)}</li>" for d in n.get("schedule", []))
+    topics = "".join(f'<li><span class="s-num">{i+1:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></li>'
+                     for i, (t, d) in enumerate(n.get("topics", [])))
+    # 見出しは「TikTok LIVE」と、その後ろの言葉を、それぞれ途中で切れないかたまりにする
+    if "LIVE " in title:
+        a, b = title.split("LIVE ", 1)
+        title_html = f'<span class="ib">{E(a)}LIVE</span> <span class="ib">{E(b)}</span>'
+    else:
+        title_html = E(title)
+    img = (f'<figure class="nd-img"><img src="{E(n["image"])}" alt="{E(title)}" width="1200" height="630"></figure>'
+           if filled(n.get("image")) else "")
+    page += f'''<main class="news-detail">
+<section class="nd-head">
+  <div class="wrap nd-wrap">
+    <p class="crumb"><a href="{r}/">トップ</a> ／ <a href="{r}/#news">ニュース・イベント</a></p>
+    <div class="news-meta"><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><span class="news-cat">{E(n["category"])}</span></div>
+    <h1 class="nd-title">{title_html}</h1>
+    {img}
+    {f'<p class="nd-lead">{E(n["lead"])}</p>' if filled(n.get("lead")) else ""}
+  </div>
+</section>
+{f'''<section class="nd-sec">
+  <div class="wrap nd-wrap">
+    <h2>日程</h2>
+    <ul class="nd-schedule">{sched}</ul>
+  </div>
+</section>''' if sched else ""}
+{f'''<section class="nd-sec">
+  <div class="wrap nd-wrap">
+    <h2>説明会でお話しすること</h2>
+    <ol class="nd-topics">{topics}</ol>
+  </div>
+</section>''' if topics else ""}
+{f'''<section class="nd-sec nd-apply">
+  <div class="wrap nd-wrap">
+    <h2>参加のお申し込み</h2>
+    <p>{E(n["apply"])}</p>
+    <div class="btns">{line_btn("LINEで申し込む")}</div>
+    <p class="note pp-link">お申し込みの前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
+  </div>
+</section>''' if filled(n.get("apply")) else ""}
+</main>
+
+{footer(r)}
+<a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
+</body>
+</html>
+'''
+    return page
 
 
 WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(encoding="utf-8")
@@ -401,9 +470,9 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/autoflow.js?v=20261201k"></script>
-<script src="/assets/lab-anim.js?v=20261201k"></script>
-<script src="/assets/lab-critters.js?v=20261201k"></script>
+<script src="/assets/autoflow.js?v=20261202a"></script>
+<script src="/assets/lab-anim.js?v=20261202a"></script>
+<script src="/assets/lab-critters.js?v=20261202a"></script>
 </body>
 </html>
 '''
@@ -797,6 +866,9 @@ def build(livers, news, out, r, photos_dir, preview):
     for l in livers:
         write(out / "livers" / l["slug"] / "index.html", build_liver(l, livers, news, r, photos_dir, preview))
     write(out / "contact" / "index.html", build_contact(livers, r, preview))
+    for n in news:
+        if filled(n.get("slug")):
+            write(out / "news" / n["slug"] / "index.html", build_news(n, livers, news, r))
 
 
 def sync_join():
