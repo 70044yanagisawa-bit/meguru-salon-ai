@@ -1023,3 +1023,6 @@ header{background:var(--white);transform:translateZ(0)}
 .nd-topics p{font-size:15px;color:var(--ink-2)}
 .nd-apply .btns{margin:18px 0 10px}
 @media (max-width:760px){.nd-topics li{padding:16px;gap:12px}.nd-schedule li{font-size:16px}}
+.nd-h2-2{margin-top:36px}
+.nd-method{background:var(--blue-soft);border-radius:12px;padding:16px 20px;font-weight:700}
+.nd-method p+p{margin-top:4px;font-weight:500;color:var(--ink-2)}
