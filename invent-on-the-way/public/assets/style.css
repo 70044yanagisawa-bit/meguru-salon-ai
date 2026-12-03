@@ -1026,3 +1026,13 @@ header{background:var(--white);transform:translateZ(0)}
 .nd-h2-2{margin-top:36px}
 .nd-method{background:var(--blue-soft);border-radius:12px;padding:16px 20px;font-weight:700}
 .nd-method p+p{margin-top:4px;font-weight:500;color:var(--ink-2)}
+/* 説明会：配信するアカウント */
+.nd-stream{margin-top:14px}
+.nd-stream-k{font-size:14px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.nd-stream-a{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--blue);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.nd-stream-a .sns-ico{width:44px;height:44px;flex:0 0 44px}
+.nd-stream-a .sns-ico svg{width:24px;height:24px}
+.nd-stream-a b{display:block;font-size:17px;line-height:1.4}
+.nd-handle{font-size:14px;color:var(--ink-3)}
+.nd-stream-go{margin-left:auto;font-size:14px;font-weight:700;color:var(--blue);white-space:nowrap}
+@media (max-width:420px){.nd-stream-a{flex-wrap:wrap}.nd-stream-go{margin-left:58px}}

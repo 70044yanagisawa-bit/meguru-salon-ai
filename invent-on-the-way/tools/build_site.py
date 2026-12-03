@@ -71,7 +71,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css?v=20261202b">
+<link rel="stylesheet" href="/assets/style.css?v=20261203a">
 <script>document.documentElement.classList.add("js");(function(){{var r=document.documentElement,w=0;function f(){{if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh100",innerHeight+"px")}}f();addEventListener("resize",f)}})()</script>
 {"" if noindex else ga4_tag()}</head>
 <body>
@@ -210,6 +210,14 @@ def build_news(n, livers, news, r):
     method = ""
     if n.get("method"):
         method = '<h2 class="nd-h2-2">開催方法</h2><div class="nd-method">' + "".join(f"<p>{E(x)}</p>" for x in n["method"]) + "</div>"
+    st = n.get("stream")
+    if st and filled(st.get("url")):
+        # 配信するアカウント：TikTokのアイコンつきで、アカウントへのリンクにする
+        method += (f'<div class="nd-stream"><p class="nd-stream-k">{E(st.get("label") or "配信アカウント")}</p>'
+                   f'<a class="nd-stream-a" href="{E(st["url"])}" target="_blank" rel="noopener">'
+                   f'<span class="sns-ico" style="background:#000">{SNS_ICONS["tiktok"][1]}</span>'
+                   f'<span><b>{E(st.get("name") or "")}</b><span class="nd-handle">{E(st.get("handle") or "")}</span></span>'
+                   f'<span class="nd-stream-go">TikTokで見る →</span></a></div>')
     topics = "".join(f'<li><span class="s-num">{i+1:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></li>'
                      for i, (t, d) in enumerate(n.get("topics", [])))
     # 見出しは「TikTok LIVE」と、その後ろの言葉を、それぞれ途中で切れないかたまりにする
@@ -474,9 +482,9 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/autoflow.js?v=20261202b"></script>
-<script src="/assets/lab-anim.js?v=20261202b"></script>
-<script src="/assets/lab-critters.js?v=20261202b"></script>
+<script src="/assets/autoflow.js?v=20261203a"></script>
+<script src="/assets/lab-anim.js?v=20261203a"></script>
+<script src="/assets/lab-critters.js?v=20261203a"></script>
 </body>
 </html>
 '''
