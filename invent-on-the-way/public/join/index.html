@@ -301,14 +301,18 @@
 </script>
 <script>
 // LINEの中のブラウザで外のサイト（data-ext のリンク）を開くと、前のページのスクロール位置のまま
-// 途中から表示されることがある。LINEのときだけ、Safariなど端末のブラウザで開く（LINE公式の openExternalBrowser=1）。
+// 途中から表示されることがある。LINEのときだけ、押した瞬間にこのページを一番上に戻してから、
+// LINEの中のまま開く（引き継がれる位置が一番上になる）。
 (function () {
   if (!/ Line\//i.test(navigator.userAgent)) return;
   document.querySelectorAll('a[data-ext]').forEach(function (a) {
-    var u = new URL(a.href);
-    u.searchParams.set('openExternalBrowser', '1');
-    a.href = u.toString();
-    a.removeAttribute('target');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = a.href;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      setTimeout(function () { location.href = url; }, 60);
+    });
   });
 })();
 </script>
