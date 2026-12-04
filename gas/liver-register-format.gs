@@ -88,8 +88,8 @@ function exportNewFriends() {
       const text = buildText_({
         name: name,
         birthday: formatBirthday_(col.birthday >= 0 ? v[col.birthday] : '', cell_(d, col.birthday)),
-        agency: cell_(d, col.agency) || 'なし',
-        exp: cell_(d, col.exp) || 'なし',
+        agency: yesNo_(cell_(d, col.agency)),
+        exp: yesNo_(cell_(d, col.exp)),
         phone: phone,
         tiktok: formatTiktok_(cell_(d, col.tiktok)),
         invite: cell_(d, col.invite),
@@ -156,6 +156,13 @@ function formatPhone_(s) {
   if (digits.length === 10 && /^[789]0/.test(digits)) digits = '0' + digits; // 先頭0が消えた携帯番号
   if (digits.length === 11) return digits.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1-$2-$3');
   return String(s).trim();
+}
+
+// フォームの「いいえ／はい」を FMT の「なし／あり」に揃える（それ以外の回答はそのまま）
+function yesNo_(s) {
+  if (!s || s === 'いいえ') return 'なし';
+  if (s === 'はい') return 'あり';
+  return s;
 }
 
 function formatTiktok_(s) {
