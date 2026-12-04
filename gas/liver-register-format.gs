@@ -29,6 +29,10 @@ const LIVER_CONFIG = {
   TRIGGER_MINUTES: 10,      // 自動実行の間隔（1, 5, 10, 15, 30 のどれか）
   IMAGE_ROOT_FOLDER: 'ライバー登録画像', // マイドライブに作る親フォルダ名
   IMAGE_BATCH: 15,          // 1回の実行で画像を処理する最大人数（時間切れ防止）
+  // 登録用テキストの最後に画像フォルダのリンクを付ける（フォルダは「リンクを知っている全員が閲覧可」になる）
+  // 付けたくない場合は false に
+  APPEND_FOLDER_LINK: true,
+  FOLDER_LINK_LABEL: '10.スクリーンショット',
 
   // 友だち一覧の見出しに、ここの言葉が「含まれる」列を使います（上から順に探す）。
   COLUMNS: {
@@ -147,10 +151,20 @@ function liverAttachImages_(out, srcDisplay, col) {
   const byKey = {};
   srcDisplay.forEach(function (d) { byKey[liverKey_(d, col)] = d; });
 
-  const meta = out.getRange(2, 3, n, 2).getDisplayValues();               // C キー, D 本名
-  const folders = out.getRange(2, LIVER_COL_FOLDER, n, 1).getDisplayValues(); // H
+  const meta = out.getRange(2, 3, n, 3).getDisplayValues();               // C キー, D 本名, E テキスト
+  const hRange = out.getRange(2, LIVER_COL_FOLDER, n, 1);
+  const folders = hRange.getDisplayValues();                              // H（表示）
+  const formulas = hRange.getFormulas();                                  // H（リンクの中身）
   let root = null;
   let count = 0;
+
+  // 画像フォルダは作ってあるのに、テキストにリンクが付いていない行（前の版で作った行など）
+  if (LIVER_CONFIG.APPEND_FOLDER_LINK) {
+    for (let i = 0; i < n; i++) {
+      const m = String(formulas[i][0]).match(/HYPERLINK\("([^"]+)"/);
+      if (m) liverAppendFolderLink_(out, i + 2, meta[i][2], m[1]);
+    }
+  }
 
   for (let i = 0; i < n && count < LIVER_CONFIG.IMAGE_BATCH; i++) {
     if (folders[i][0] !== '') continue;
@@ -182,9 +196,24 @@ function liverAttachImages_(out, srcDisplay, col) {
 
     out.getRange(row, LIVER_COL_FOLDER)
       .setFormula('=HYPERLINK("' + folder.getUrl() + '","画像フォルダを開く")');
+    if (LIVER_CONFIG.APPEND_FOLDER_LINK) liverAppendFolderLink_(out, row, meta[i][2], folder.getUrl());
     count++;
   }
   return count;
+}
+
+// 画像フォルダを「リンクを知っている全員が閲覧可」にして、登録用テキストの最後にリンクを付ける
+function liverAppendFolderLink_(out, row, text, url) {
+  if (!text || text.indexOf(url) >= 0) return; // 付け済み
+  const id = (url.match(/folders\/([\w-]+)/) || [])[1];
+  if (!id) return;
+  try {
+    DriveApp.getFolderById(id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (err) {
+    console.error('フォルダの共有設定に失敗: ' + err);
+    return; // 共有できないリンクは貼らない
+  }
+  out.getRange(row, 5).setValue(text + '\n\n' + LIVER_CONFIG.FOLDER_LINK_LABEL + '\n' + url);
 }
 
 // セルの中にプレビュー画像を入れる（Driveのサムネイルを使うので大きな画像でもOK）
