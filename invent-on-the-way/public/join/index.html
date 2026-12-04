@@ -146,7 +146,7 @@
         <p>自分の道は、<wbr>仲間とともに<wbr>歩きながら<wbr>創っていく。</p>
         <p>一人ではいけない<wbr>未来へ。<br>ここから、<wbr>一緒に<wbr>始めましょう。</p>
       </div>
-      <div class="rep-note"><a class="btn ghost" href="https://note.com/taocareer" target="_blank" rel="noopener">代表のnoteを<wbr>読む <span aria-hidden="true">→</span></a></div>
+      <div class="rep-note"><a class="btn ghost" href="https://note.com/taocareer" target="_blank" rel="noopener" data-ext>代表のnoteを<wbr>読む <span aria-hidden="true">→</span></a></div>
       <h3 class="rep-h">経歴</h3>
       <p class="body">スタートアップの<wbr>CXO、<wbr>上場企業の取締役と<wbr>して、<wbr>事業を<wbr>グロースさせてきました。<wbr>複数社での<wbr>COO・CMO・取締役を<wbr>経験し、<wbr>資金調達・IPO準備までの<wbr>実務に<wbr>携わっています。<wbr>経営参謀・エグゼクティブメンタリングを<wbr>行う<wbr>CoEmbody株式会社を<wbr>2024年2月に<wbr>設立しました。</p>
       <h3 class="rep-h">資格</h3>
@@ -297,6 +297,19 @@
   function update(){bar.classList.toggle('is-show',!heroVisible&&!talkVisible);}
   new IntersectionObserver(function(e){heroVisible=e[0].isIntersecting;update();}).observe(hero);
   new IntersectionObserver(function(e){talkVisible=e[0].isIntersecting;update();}).observe(talk);
+})();
+</script>
+<script>
+// LINEの中のブラウザで外のサイト（data-ext のリンク）を開くと、前のページのスクロール位置のまま
+// 途中から表示されることがある。LINEのときだけ、Safariなど端末のブラウザで開く（LINE公式の openExternalBrowser=1）。
+(function () {
+  if (!/ Line\//i.test(navigator.userAgent)) return;
+  document.querySelectorAll('a[data-ext]').forEach(function (a) {
+    var u = new URL(a.href);
+    u.searchParams.set('openExternalBrowser', '1');
+    a.href = u.toString();
+    a.removeAttribute('target');
+  });
 })();
 </script>
 </body>
