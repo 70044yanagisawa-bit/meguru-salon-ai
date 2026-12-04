@@ -71,7 +71,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css?v=20261203a">
+<link rel="stylesheet" href="/assets/style.css?v=20261204a">
 <script>document.documentElement.classList.add("js");(function(){{var r=document.documentElement,w=0;function f(){{if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh100",innerHeight+"px")}}f();addEventListener("resize",f)}})()</script>
 {"" if noindex else ga4_tag()}</head>
 <body>
@@ -482,9 +482,9 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/autoflow.js?v=20261203a"></script>
-<script src="/assets/lab-anim.js?v=20261203a"></script>
-<script src="/assets/lab-critters.js?v=20261203a"></script>
+<script src="/assets/autoflow.js?v=20261204a"></script>
+<script src="/assets/lab-anim.js?v=20261204a"></script>
+<script src="/assets/lab-critters.js?v=20261204a"></script>
 </body>
 </html>
 '''
