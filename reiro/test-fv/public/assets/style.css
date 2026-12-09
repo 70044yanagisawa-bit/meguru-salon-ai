@@ -1163,7 +1163,7 @@ a:focus-visible, .btn:focus-visible {
 
 /* 紐に下がる作品。位置（せんたくばさみの位置）はJSが毎フレーム動かす */
 .hang {
-  --w: clamp(72px, 10vw, 150px);
+  --w: clamp(72px, 9vw, 136px);
   position: absolute;
   left: 0;
   top: 0;
@@ -1209,20 +1209,8 @@ a:focus-visible, .btn:focus-visible {
 }
 .hang__art .art__ph { font-size: clamp(9px, .8vw, 11px); letter-spacing: .04em; padding: 6px; }
 
-/* 紐をすべり降りる、さやちゃん（ときどき） */
-.zip {
-  --w: clamp(64px, 7vw, 108px);
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  width: var(--w);
-  opacity: 0;
-  transition: opacity .5s ease;
-  will-change: transform;
-  perspective: 600px;
-}
-.zip.is-on { opacity: 1; }
+/* 作品と一緒に紐に下がって流れる、さやちゃん */
+.hang--saya { --w: clamp(56px, 6.4vw, 98px); z-index: 3; }
 .zip__body {
   position: relative;
   margin-top: 8px;
@@ -1241,7 +1229,7 @@ a:focus-visible, .btn:focus-visible {
   border-radius: 50% 50% 4px 4px;
 }
 /* 切り抜きに厚みをつけて、立体のフィギュアのように */
-.zip img,
+.hang--saya img,
 .buddy img {
   display: block;
   width: 100%;
@@ -1287,10 +1275,9 @@ a:focus-visible, .btn:focus-visible {
   .rope__line { stroke-dashoffset: 0; animation: none !important; }
   .hang__drop, .hang.is-on .hang__drop { opacity: 1; transform: none; animation: none; }
   .hang__swing, .zip__body { animation: none; }
-  .zip { display: none; }
   .js .fv__sig-img { opacity: 1; animation: none !important; }
   .buddy, .buddy.is-moving .buddy__hop { transition: none; animation: none; }
 }
 /* 紐の作品とロゴがかさならないように、文字を少し下げる */
 .fv--line .fv__inner { margin-top: clamp(80px, 16vh, 170px); }
-@media (max-width: 600px) { .fv--line .fv__inner { margin-top: 22vh; padding: 0 16px 0 40px; } .fv--line .fv__logo-img { width: 74vw; } .hang { --w: clamp(62px, 19vw, 96px); } }
+@media (max-width: 600px) { .fv--line .fv__inner { margin-top: 22vh; padding: 0 36px; } .fv--line .fv__logo-img { width: 70vw; } .hang { --w: clamp(62px, 19vw, 96px); } }

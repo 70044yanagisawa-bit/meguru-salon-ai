@@ -55,88 +55,85 @@
       });
     });
 
-    // テスト版：紐がのびる → 作品が紐を伝って上から下へ流れていく → 文字。ときどき、さやちゃんが紐をすべり降りる
+    // テスト版：紐が2本のびる → 作品（とさやちゃん）が紐を伝って上から下へ流れていく → 文字
     const ROPE_AT = 200;     // 紐がのびはじめる（ms）
     const HANG_AT = 1600;    // 作品が出はじめる
-    const HANG_GAP = 350;    // 次の1枚まで
+    const HANG_GAP = 260;    // 次の1枚まで
     const TEXT_AT = 1800;    // 文字（本番と同じ出方）
-    const ZIP_FIRST = 7000;  // さやちゃんが最初にすべり降りてくるまで
-    const SPEED = 26;        // 作品が流れる速さ（px／秒）。小さいほどゆっくり
+    const SPEED = 26;        // 流れる速さ（px／秒）。作品もさやちゃんも同じ。小さいほどゆっくり
 
     const svg = fv.querySelector('.rope');
-    const rope = fv.querySelector('.rope__line');
-    const hangs = [...fv.querySelectorAll('.hang')];
-    const zip = fv.querySelector('.zip');
+    // 紐の形（3次ベジェの4点）。まんなかの文字にかからないように、上と左右のはしに寄せている。
+    // a：右上の外から、上をたるみながら左へ、左のはしを下の外まで
+    // b：左上の外から、右へ少しのぼって、右のはしを下の外まで（a と左右対称にはしない）
+    const shapes = {
+      a: (w, h, sp) => sp
+        ? [[w + 90, 0], [0.4 * w, 0.14 * h], [-0.14 * w, 0.06 * h], [0.02 * w, h + 160]]
+        : [[w + 120, 0.02 * h], [0.55 * w, 0.13 * h], [0.04 * w, -0.08 * h], [0.08 * w, h + 220]],
+      b: (w, h, sp) => sp
+        ? [[-90, 0.06 * h], [0.5 * w, -0.02 * h], [1.16 * w, 0.12 * h], [0.97 * w, h + 160]]
+        : [[-120, 0.16 * h], [0.42 * w, -0.04 * h], [1.02 * w, 0.02 * h], [0.92 * w, h + 220]],
+    };
+    const ropes = Object.keys(shapes).map((key) => ({
+      key,
+      path: svg.querySelector(`[data-rope="${key}"]`),
+      items: [...fv.querySelectorAll(`.hang[data-rope="${key}"]`)],
+      pts: [], lens: [], total: 1,
+    }));
 
-    // 紐の形：右上の外から、上のほうをゆるくたるみながら左へ、左のはしを下の外まで（3次ベジェ）。
-    // まんなかの文字にかからないように、上と左に寄せている
-    let pts = []; let lens = []; let total = 0;
     const layout = () => {
       const w = fv.clientWidth; const h = fv.clientHeight;
       const sp = w < 600;
-      const P = sp
-        ? [[w + 90, 0], [0.4 * w, 0.14 * h], [-0.14 * w, 0.06 * h], [0.02 * w, h + 160]]
-        : [[w + 120, 0.02 * h], [0.55 * w, 0.13 * h], [0.04 * w, -0.08 * h], [0.08 * w, h + 220]];
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      rope.setAttribute('d', `M${P[0]} C${P[1]} ${P[2]} ${P[3]}`);
-      // 長さで等間隔に動かせるように、線の上の点を細かく取っておく
-      pts = []; lens = [0]; total = 0;
-      for (let i = 0; i <= 400; i++) {
-        const t = i / 400; const u = 1 - t;
-        const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-        const x = k[0] * P[0][0] + k[1] * P[1][0] + k[2] * P[2][0] + k[3] * P[3][0];
-        const y = k[0] * P[0][1] + k[1] * P[1][1] + k[2] * P[2][1] + k[3] * P[3][1];
-        if (i) { const [px, py] = pts[i - 1]; total += Math.hypot(x - px, y - py); lens.push(total); }
-        pts.push([x, y]);
-      }
+      ropes.forEach((r) => {
+        const P = shapes[r.key](w, h, sp);
+        r.path.setAttribute('d', `M${P[0]} C${P[1]} ${P[2]} ${P[3]}`);
+        // 長さで等間隔に動かせるように、線の上の点を細かく取っておく
+        r.pts = []; r.lens = [0]; r.total = 0;
+        for (let i = 0; i <= 400; i++) {
+          const t = i / 400; const u = 1 - t;
+          const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+          const x = k[0] * P[0][0] + k[1] * P[1][0] + k[2] * P[2][0] + k[3] * P[3][0];
+          const y = k[0] * P[0][1] + k[1] * P[1][1] + k[2] * P[2][1] + k[3] * P[3][1];
+          if (i) { const [px, py] = r.pts[i - 1]; r.total += Math.hypot(x - px, y - py); r.lens.push(r.total); }
+          r.pts.push([x, y]);
+        }
+      });
     };
     // 紐の上、はしから d（px）のところの座標
-    const pointAt = (d) => {
-      d = ((d % total) + total) % total;
-      let lo = 0; let hi = lens.length - 1;
-      while (lo < hi - 1) { const m = (lo + hi) >> 1; if (lens[m] < d) lo = m; else hi = m; }
-      const f = (d - lens[lo]) / ((lens[hi] - lens[lo]) || 1);
-      return [pts[lo][0] + (pts[hi][0] - pts[lo][0]) * f, pts[lo][1] + (pts[hi][1] - pts[lo][1]) * f];
+    const pointAt = (r, d) => {
+      d = ((d % r.total) + r.total) % r.total;
+      let lo = 0; let hi = r.lens.length - 1;
+      while (lo < hi - 1) { const m = (lo + hi) >> 1; if (r.lens[m] < d) lo = m; else hi = m; }
+      const f = (d - r.lens[lo]) / ((r.lens[hi] - r.lens[lo]) || 1);
+      return [r.pts[lo][0] + (r.pts[hi][0] - r.pts[lo][0]) * f, r.pts[lo][1] + (r.pts[hi][1] - r.pts[lo][1]) * f];
     };
-    const place = (el, d) => {
-      const [x, y] = pointAt(d);
-      el.style.transform = `translate(${(x - el.offsetWidth / 2).toFixed(1)}px, ${y.toFixed(1)}px)`;
-    };
-    layout();
-    window.addEventListener('resize', layout);
 
-    // 作品は紐の上に等間隔。最初の1枚は画面に入ったあたりから
+    // 同じ紐の上では等間隔。ぜんぶ同じ速さで流れるので、追いこしたりはしない
     let dist = 0;
-    const startAt = (i) => total * (0.12 + i / hangs.length);
-    const placeAll = () => hangs.forEach((el, i) => place(el, startAt(i) + dist));
+    const OFFSET = { a: 0.1, b: 0.02 }; // 2本で出てくるタイミングを少しずらす
+    const placeAll = () => ropes.forEach((r) => {
+      const n = r.items.length;
+      r.items.forEach((el) => {
+        const [x, y] = pointAt(r, r.total * (OFFSET[r.key] + Number(el.dataset.slot) / n) + dist);
+        el.style.transform = `translate(${(x - el.offsetWidth / 2).toFixed(1)}px, ${y.toFixed(1)}px)`;
+      });
+    });
+    layout();
     placeAll();
+    window.addEventListener('resize', () => { layout(); placeAll(); });
 
     const at = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
     at(ROPE_AT).then(() => fv.classList.add('is-rope'));
-    hangs.forEach((el, i) => at(HANG_AT + i * HANG_GAP).then(() => el.classList.add('is-on')));
+    fv.querySelectorAll('.hang').forEach((el, i) => at(HANG_AT + i * HANG_GAP).then(() => el.classList.add('is-on')));
     at(TEXT_AT).then(() => fv.classList.add('is-text'));
 
     if (!reduceMotion) {
-      // さやちゃん：ときどき、紐の右上から左下まで、すーっとすべり降りてくる
-      let zipStart = null; const ZIP_TIME = 9000;
-      const nextZip = (ms) => setTimeout(() => { zipStart = performance.now(); zip.classList.add('is-on'); }, ms);
-      if (zip) nextZip(ZIP_FIRST);
-
       let last = performance.now();
       const loop = (now) => {
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
         dist += SPEED * dt;
         placeAll();
-        if (zip && zipStart !== null) {
-          const p = (now - zipStart) / ZIP_TIME;
-          if (p >= 1) {
-            zip.classList.remove('is-on'); zipStart = null;
-            nextZip(12000 + Math.random() * 8000); // 次は12〜20秒後
-          } else {
-            const e = p * p * (3 - 2 * p); // はじめはそっと、途中は速く、最後はゆっくり
-            place(zip, e * (total - 1));
-          }
-        }
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);

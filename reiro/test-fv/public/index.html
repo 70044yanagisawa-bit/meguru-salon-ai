@@ -45,51 +45,78 @@
   -->
 
   <!-- ========== FV（テスト） ==========
-       背景・文字は本番と同じ。右上から左下へ茶色い紐が1本のびて、作品がその紐を伝って上から下へゆっくり流れていく。
-       ときどき、noteのさやのイラストを切り抜いた「さやちゃん」が紐をすべり降りてくる。
+       背景・文字は本番と同じ。右上から左下・左上から右下へ茶色い紐が2本のびて、作品がその紐を伝って上から下へゆっくり流れていく。
+       noteのさやのイラストを切り抜いた「さやちゃん」も、作品と同じ間隔・同じ速さで紐に下がって流れてくる。
        作品写真は data-img のパスに置くと表示されます（ないあいだは仮の枠）。 -->
   <section class="fv fv--line" aria-label="Re:iro">
+    <!-- 紐は2本。a＝右上から左下へ、b＝左上から右下へ（形は左右対称にしていない） -->
     <svg class="rope" aria-hidden="true">
-      <path class="rope__line" pathLength="1" />
+      <path class="rope__line" data-rope="b" pathLength="1" />
+      <path class="rope__line" data-rope="a" pathLength="1" />
     </svg>
 
+    <!-- data-rope：どちらの紐か ／ data-slot：その紐の上で何番目か（同じ間隔・同じ速さで流れる） -->
     <div class="hangs" aria-hidden="true">
-        <div class="hang" style="--n:0">
-          <div class="hang__drop"><div class="hang__swing">
-            <span class="hang__pin"></span>
-            <figure class="art hang__art" data-img="assets/img/art/fv-01.jpg" data-label="作品写真 FV-01"></figure>
-          </div></div>
-        </div>
-        <div class="hang" style="--n:1">
-          <div class="hang__drop"><div class="hang__swing">
-            <span class="hang__pin"></span>
-            <figure class="art hang__art" data-img="assets/img/art/fv-02.jpg" data-label="作品写真 FV-02"></figure>
-          </div></div>
-        </div>
-        <div class="hang" style="--n:2">
-          <div class="hang__drop"><div class="hang__swing">
-            <span class="hang__pin"></span>
-            <figure class="art hang__art" data-img="assets/img/art/fv-03.jpg" data-label="作品写真 FV-03"></figure>
-          </div></div>
-        </div>
-        <div class="hang" style="--n:3">
-          <div class="hang__drop"><div class="hang__swing">
-            <span class="hang__pin"></span>
-            <figure class="art hang__art" data-img="assets/img/art/fv-04.jpg" data-label="作品写真 FV-04"></figure>
-          </div></div>
-        </div>
-        <div class="hang" style="--n:4">
-          <div class="hang__drop"><div class="hang__swing">
-            <span class="hang__pin"></span>
-            <figure class="art hang__art" data-img="assets/img/art/fv-05.jpg" data-label="作品写真 FV-05"></figure>
-          </div></div>
-        </div>
-      <!-- 紐をすべり降りる、さやちゃん -->
-      <div class="zip">
-        <div class="zip__body">
+      <div class="hang" data-rope="b" data-slot="0" style="--n:0">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-06.jpg" data-label="作品写真 FV-06"></figure>
+        </div></div>
+      </div>
+      <div class="hang" data-rope="b" data-slot="1" style="--n:1">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-07.jpg" data-label="作品写真 FV-07"></figure>
+        </div></div>
+      </div>
+      <div class="hang" data-rope="b" data-slot="2" style="--n:2">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-08.jpg" data-label="作品写真 FV-08"></figure>
+        </div></div>
+      </div>
+      <div class="hang" data-rope="b" data-slot="3" style="--n:3">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-09.jpg" data-label="作品写真 FV-09"></figure>
+        </div></div>
+      </div>
+      <div class="hang" data-rope="a" data-slot="0" style="--n:4">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-01.jpg" data-label="作品写真 FV-01"></figure>
+        </div></div>
+      </div>
+      <div class="hang" data-rope="a" data-slot="1" style="--n:5">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-02.jpg" data-label="作品写真 FV-02"></figure>
+        </div></div>
+      </div>
+      <div class="hang" data-rope="a" data-slot="2" style="--n:6">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-03.jpg" data-label="作品写真 FV-03"></figure>
+        </div></div>
+      </div>
+      <!-- さやちゃん：作品と同じ間隔で、紐 a の4番目に下がって一緒に流れる（追いこさない） -->
+      <div class="hang hang--saya" data-rope="a" data-slot="3" style="--n:99">
+        <div class="hang__drop"><div class="zip__body">
           <span class="zip__grip"></span>
           <img src="assets/img/saya-cut.webp" alt="" width="403" height="600">
-        </div>
+        </div></div>
+      </div>
+      <div class="hang" data-rope="a" data-slot="4" style="--n:7">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-04.jpg" data-label="作品写真 FV-04"></figure>
+        </div></div>
+      </div>
+      <div class="hang" data-rope="a" data-slot="5" style="--n:8">
+        <div class="hang__drop"><div class="hang__swing">
+          <span class="hang__pin"></span>
+          <figure class="art hang__art" data-img="assets/img/art/fv-05.jpg" data-label="作品写真 FV-05"></figure>
+        </div></div>
       </div>
     </div>
 
