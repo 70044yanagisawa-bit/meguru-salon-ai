@@ -121,9 +121,8 @@ a { color: inherit; }
 .fv__logo { margin: 0; line-height: 0; }
 
 /*
- * ロゴ：クライアント支給のロゴ（文字だけ・背景は透明）をそのまま表示する。
+ * ロゴ：支給ロゴを清書したSVG（文字だけ・背景は透明）。
  * filter・mix-blend-mode・色の変更・縦横比の変更は禁止。
- * 元の大きさより拡大しない（にじむため）。
  */
 .fv__logo-img {
   display: inline-block;
