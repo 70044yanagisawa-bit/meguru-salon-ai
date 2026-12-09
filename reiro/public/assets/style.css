@@ -8,7 +8,12 @@
   --gold-1: #c4a06a;
   --gold-2: #8a6a3c;
   --line: #e6dccd;
-  --font-en: "Cormorant Garamond", "Shippori Mincho", serif;
+  /* 作品とクライアントの資料の図から取った色（Art＝ピンク、Session＝黄土、House＝緑） */
+  --c-art: #a8506f;
+  --c-session: #9a7424;
+  --c-house: #4f7a62;
+  /* 英字はロゴの清書に使った書体にそろえる（斜体は使わない） */
+  --font-en: "Libre Caslon Text", "Shippori Mincho", serif;
   --font-ja: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --ease: cubic-bezier(.22,.61,.36,1);
 }
@@ -21,12 +26,14 @@ body {
   color: var(--ink);
   font-family: var(--font-ja);
   font-size: 16px;
-  line-height: 2;
-  letter-spacing: 0.06em;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 p, h1, h2, h3, figure { margin: 0; }
+/* 日本語を文節で折り返す（語の途中で折れない・最後の1文字だけが落ちない） */
+p, h1, h2, h3, li, dd, dt, b, q, small { word-break: auto-phrase; text-wrap: pretty; }
 img { max-width: 100%; }
 a { color: inherit; }
 
@@ -177,13 +184,13 @@ a { color: inherit; }
   margin-top: 1.2em;
   font-size: clamp(20px, 2.4vw, 30px);
   line-height: 1.6;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
 }
 .fv__sub {
   margin-top: 1.2em;
   font-size: clamp(13px, 1.25vw, 16px);
   line-height: 1.8;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   color: var(--ink-soft);
 }
 
@@ -239,13 +246,12 @@ a { color: inherit; }
 
 /* ---------- スクロールでじわっと出す ---------- */
 
+/* ぼかし・移動はかけず、うすく現れるだけ（ぼかしはFVの作品写真だけに使う） */
 .js .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  filter: blur(6px);
-  transition: opacity 1.6s var(--ease), transform 1.6s var(--ease), filter 1.6s var(--ease);
+  transition: opacity 1s var(--ease);
 }
-.js .reveal.is-in { opacity: 1; transform: none; filter: blur(0); }
+.js .reveal.is-in { opacity: 1; }
 
 /* ---------- 共通 ---------- */
 
@@ -254,29 +260,19 @@ a { color: inherit; }
 }
 .section--tint { background: var(--tint); }
 
-.head { text-align: center; margin-bottom: clamp(48px, 6vw, 80px); }
+.head { max-width: 1000px; margin: 0 auto clamp(40px, 5vw, 64px); }
 .head__en {
   font-family: var(--font-en);
-  font-style: italic;
   font-size: 18px;
   line-height: 1;
   letter-spacing: 0.12em;
   color: var(--gold-2);
 }
 .head__ja {
-  margin-top: 14px;
-  font-size: clamp(22px, 2.6vw, 30px);
+  font-size: clamp(21px, 2.4vw, 28px);
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0.16em;
-}
-.head__ja::after {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 1px;
-  margin: 22px auto 0;
-  background: var(--gold-1);
+  letter-spacing: 0.06em;
 }
 
 /* ---------- メッセージ ---------- */
@@ -286,10 +282,13 @@ a { color: inherit; }
   text-align: center;
 }
 .message__lead {
-  font-size: clamp(19px, 2.3vw, 27px);
-  line-height: 2.3;
-  letter-spacing: 0.16em;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 2;
+  letter-spacing: 0.1em;
 }
+.message__text { margin-top: 2em; font-size: clamp(15px, 1.5vw, 17px); }
+.message__name { margin-top: 2.4em; font-size: 14px; line-height: 2; color: var(--ink-soft); }
+.message__name span { font-family: var(--font-en); font-size: 1.15em; color: var(--ink); }
 .message__end {
   margin-top: 2.6em;
   font-size: clamp(15px, 1.5vw, 18px);
@@ -311,7 +310,6 @@ a { color: inherit; }
 .name__item--sum { flex-basis: 280px; }
 .name__word {
   font-family: var(--font-en);
-  font-style: italic;
   font-weight: 500;
   font-size: clamp(44px, 5.4vw, 68px);
   line-height: 1.2;
@@ -339,24 +337,10 @@ a { color: inherit; }
 /* ---------- 世界観と循環 ---------- */
 
 .words {
-  list-style: none;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px clamp(14px, 3vw, 36px);
-}
-.words li {
-  width: clamp(88px, 11vw, 128px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--bg);
-  font-size: clamp(17px, 1.8vw, 21px);
-  letter-spacing: 0.14em;
+  font-size: clamp(17px, 1.9vw, 21px);
+  letter-spacing: 0.08em;
 }
 .world__line {
   margin-top: 40px;
@@ -393,7 +377,6 @@ a { color: inherit; }
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--bg);
-  border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -402,22 +385,21 @@ a { color: inherit; }
   padding: 8px;
   line-height: 1.5;
 }
-.cycle__node--1 { left: 50%; top: 14%; }
-.cycle__node--2 { left: 86%; top: 50%; }
-.cycle__node--3 { left: 50%; top: 86%; }
-.cycle__node--4 { left: 14%; top: 50%; }
+.cycle__node--1 { left: 50%; top: 14%; --nc: var(--c-art); }
+.cycle__node--2 { left: 86%; top: 50%; --nc: var(--c-session); }
+.cycle__node--3 { left: 50%; top: 86%; --nc: var(--c-house); }
+.cycle__node--4 { left: 14%; top: 50%; --nc: var(--gold-2); }
 .cycle__no {
   font-family: var(--font-en);
-  font-style: italic;
   font-size: clamp(16px, 2vw, 22px);
   line-height: 1;
-  color: var(--gold-2);
+  color: var(--nc);
 }
 .cycle__node b {
   margin-top: 4px;
   font-weight: 500;
   font-size: clamp(15px, 1.9vw, 20px);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
 }
 .cycle__node small {
   margin-top: 4px;
@@ -449,60 +431,60 @@ a { color: inherit; }
 .cycle__node--2, .cycle__draw--2, .cycle__arrow--2 { --n: 1; }
 .cycle__node--3, .cycle__draw--3, .cycle__arrow--3 { --n: 2; }
 .cycle__node--4, .cycle__draw--4, .cycle__arrow--4 { --n: 3; }
-@keyframes cycNode { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+@keyframes cycNode { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cycDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes cycArrow { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 600px) {
-  .words { gap: 8px; flex-wrap: nowrap; }
-  .words li { width: 74px; font-size: 15px; letter-spacing: 0.08em; }
   .cycle { width: 94vw; }
   .cycle__node { width: 31%; padding: 4px; }
   .cycle__node--1 { top: 16%; }
-  .cycle__node--2 { left: 84%; }
+  .cycle__node--2 { left: 83%; }
   .cycle__node--3 { top: 84%; }
-  .cycle__node--4 { left: 16%; }
+  .cycle__node--4 { left: 17%; }
   .cycle__node small { font-size: 10px; letter-spacing: 0; }
   .cycle__center { font-size: 16px; letter-spacing: 0.12em; }
 }
 
 /* ---------- 3つの届け方 ---------- */
 
-.services {
+/* 3列のカードにせず、1つずつ横長に。写真の大きさと位置を少しずつ変える */
+.services { display: grid; gap: clamp(56px, 8vw, 110px); max-width: 1000px; margin: 0 auto; }
+.service {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 56px);
-  max-width: 1180px;
-  margin: 0 auto;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 0 clamp(28px, 5vw, 64px);
+  align-items: center;
 }
-.service { text-align: center; }
-.service:nth-child(2) { transition-delay: .2s; }
-.service:nth-child(3) { transition-delay: .4s; }
-.service__img { aspect-ratio: 4 / 5; border-radius: 2px; }
+.service > :not(.service__img) { grid-column: 2; }
+.service__img { grid-column: 1; grid-row: 1 / span 4; aspect-ratio: 4 / 5; border-radius: 2px; }
+.service:nth-child(2) { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); }
+.service:nth-child(2) .service__img { grid-column: 2; aspect-ratio: 3 / 2; }
+.service:nth-child(2) > :not(.service__img) { grid-column: 1; }
+.service:nth-child(1) { --c: var(--c-art); }
+.service:nth-child(2) { --c: var(--c-session); }
+.service:nth-child(3) { --c: var(--c-house); grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
 .service__name {
-  margin-top: 28px;
+  margin-top: 0;
   font-family: var(--font-en);
-  font-style: italic;
   font-weight: 500;
-  font-size: clamp(26px, 2.6vw, 34px);
+  font-size: clamp(22px, 2.3vw, 28px);
   line-height: 1.2;
-  letter-spacing: 0.04em;
-  color: var(--gold-2);
+  letter-spacing: 0.02em;
+  color: var(--c);
 }
 .service__tag {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 2px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 13px;
-  letter-spacing: 0.14em;
+  margin-top: 8px;
+  font-size: 15px;
+  letter-spacing: 0.06em;
 }
 .service__text { margin-top: 16px; font-size: 15px; }
 
 @media (max-width: 760px) {
-  .services { grid-template-columns: minmax(0, 1fr); max-width: 420px; gap: 64px; }
-  .service:nth-child(n) { transition-delay: 0s; }
+  .services { max-width: 460px; gap: 64px; }
+  .service, .service:nth-child(n) { grid-template-columns: minmax(0, 1fr); }
+  .service > *, .service:nth-child(n) > :not(.service__img) { grid-column: 1; }
+  .service__img, .service:nth-child(n) .service__img { grid-column: 1; grid-row: auto; margin-bottom: 20px; }
 }
 
 /* ---------- 主宰について ---------- */
@@ -568,7 +550,6 @@ a { color: inherit; }
 .page-hero__kana {
   margin-top: 6px;
   font-family: var(--font-en);
-  font-style: italic;
   font-size: 15px;
   letter-spacing: 0.1em;
   color: var(--ink-soft);
@@ -592,7 +573,6 @@ a { color: inherit; }
 .story__body { font-size: 15px; line-height: 2.1; }
 .story__no {
   font-family: var(--font-en);
-  font-style: italic;
   font-size: clamp(30px, 3.4vw, 40px);
   line-height: 1;
   color: var(--gold-1);
@@ -621,9 +601,7 @@ a { color: inherit; }
   border-radius: 2px;
   text-align: center;
 }
-.values li:nth-child(2) { transition-delay: .2s; }
-.values li:nth-child(3) { transition-delay: .4s; }
-.values__no { font-family: var(--font-en); font-style: italic; font-size: 22px; color: var(--gold-2); }
+.values__no { font-family: var(--font-en); font-size: 22px; color: var(--gold-2); }
 .values b { display: block; margin-top: 10px; font-weight: 500; font-size: 17px; letter-spacing: 0.12em; }
 .values p { margin-top: 14px; font-size: 14px; color: var(--ink-soft); }
 
@@ -647,22 +625,18 @@ a { color: inherit; }
   margin: 0 auto;
 }
 .gallery .art { aspect-ratio: 1; border-radius: 2px; }
-.gallery .art:nth-child(2) { transition-delay: .2s; }
-.gallery .art:nth-child(3) { transition-delay: .4s; }
 
 @media (max-width: 760px) {
   .page-hero__body { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
   .story__item { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin: 0 auto; }
   .story__item:nth-child(even) .story__img { order: 0; }
   .values { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
-  .values li:nth-child(n) { transition-delay: 0s; }
   .history > div { grid-template-columns: 5em minmax(0, 1fr); gap: 16px; }
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 }
 
 /* ---------- 3ページ目：3つの届け方（service.html） ---------- */
 /* 3つの色は、クライアントの資料の図（Art＝ピンク、Session＝黄、House＝緑）から */
-.page--service { --c-art: #a8506f; --c-session: #9a7424; --c-house: #4f7a62; }
 
 .page-hero--text { padding-bottom: clamp(72px, 9vw, 110px); }
 
@@ -820,67 +794,29 @@ a { color: inherit; }
 }
 
 /* ---------- note ---------- */
-
-.notes {
+/* 見出し画像は使わず、日付とタイトルだけの一覧 */
+.notes { list-style: none; max-width: 1000px; margin: 0 auto; padding: 0; border-top: 1px solid var(--line); }
+.notes li { border-bottom: 1px solid var(--line); }
+.notes a {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 40px);
-  max-width: 1180px;
-  margin: 0 auto;
+  grid-template-columns: 7.5em minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 22px 4px;
+  text-decoration: none;
+  transition: color .3s;
 }
-.note-card { display: block; color: inherit; text-decoration: none; }
-.note-card:nth-child(2) { transition-delay: .2s; }
-.note-card:nth-child(3) { transition-delay: .4s; }
-/* note の見出し画像と同じ比率（1280×670） */
-.note-card__img { aspect-ratio: 1280 / 670; border-radius: 2px; overflow: hidden; }
-.note-card__img > img { transition: transform 1.2s var(--ease); }
-.note-card:hover .note-card__img > img { transform: scale(1.04); }
-.note-card__theme {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 1px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--gold-2);
-}
-.note-card__title {
-  margin-top: 12px;
-  font-size: clamp(15px, 1.5vw, 17px);
-  font-weight: 500;
-  line-height: 1.8;
-  letter-spacing: 0.08em;
-}
-.note-card__more {
-  margin-top: 10px;
-  font-family: var(--font-en);
-  font-style: italic;
-  font-size: 15px;
-  color: var(--gold-2);
-}
-.note-card__more::after { content: " →"; font-style: normal; }
-.note-card:focus-visible { outline: 2px solid var(--gold-1); outline-offset: 6px; }
-.notes__all { margin-top: clamp(44px, 5vw, 64px); text-align: center; }
-
-/* スマホ：横並びのまま、指で横にすべらせて見る */
-@media (max-width: 760px) {
-  .notes {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 78%;
-    gap: 16px;
-    margin: 0 -24px;
-    padding: 0 24px 8px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 24px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .notes::-webkit-scrollbar { display: none; }
-  .note-card { scroll-snap-align: start; }
-  .note-card:nth-child(n) { transition-delay: 0s; }
+.notes a::after { content: "→"; color: var(--gold-1); }
+.notes a:hover { color: var(--gold-2); }
+.notes time { font-family: var(--font-en); font-size: 14px; color: var(--ink-soft); letter-spacing: 0.04em; }
+.notes span { font-size: clamp(15px, 1.6vw, 17px); }
+.notes a:focus-visible { outline: 2px solid var(--gold-1); outline-offset: 2px; }
+.notes__all { max-width: 1000px; margin: 32px auto 0; text-align: right; }
+@media (max-width: 600px) {
+  .notes a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 18px 0; }
+  .notes time { grid-column: 1; }
+  .notes span { grid-column: 1; }
+  .notes a::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 }
 
 /* ---------- 公式LINE（メインの導線） ---------- */
@@ -890,11 +826,10 @@ a { color: inherit; }
   text-align: center;
 }
 .contact__title {
-  margin-top: 16px;
-  font-size: clamp(22px, 2.8vw, 32px);
+  font-size: clamp(22px, 2.6vw, 30px);
   font-weight: 500;
   line-height: 1.6;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
 }
 .contact__text { margin-top: 24px; font-size: 15px; }
 .contact__btns {
@@ -911,7 +846,7 @@ a { color: inherit; }
   min-height: 52px;
   min-width: 240px;
   padding: 10px 28px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--gold-2);
   color: #fff;
   text-decoration: none;
@@ -934,7 +869,7 @@ a { color: inherit; }
   justify-content: center;
   min-height: 52px;
   padding: 0 26px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--gold-2);
   color: #fff;
   text-decoration: none;
@@ -950,8 +885,8 @@ a { color: inherit; }
 .line-float:hover { background: #6f5430; }
 .line-float:focus-visible { outline: 2px solid var(--gold-1); outline-offset: 3px; }
 @media (max-width: 600px) {
-  .line-float { left: 50%; right: auto; transform: translate(-50%, 12px); min-width: 220px; }
-  .line-float.is-show { transform: translate(-50%, 0); }
+  /* スマホは右下に小さく（本文に重ならないように） */
+  .line-float { right: 12px; bottom: 12px; min-height: 44px; padding: 0 16px; font-size: 13px; letter-spacing: 0.06em; }
 }
 .btn--line { background: transparent; color: var(--gold-2); border: 1px solid var(--gold-1); }
 .btn--line:hover { background: var(--tint); }
@@ -979,6 +914,27 @@ a { color: inherit; }
 .footer__nav a { text-decoration: none; padding: 8px 0; }
 .footer__nav a:hover { color: var(--gold-2); }
 .footer__copy { margin-top: 28px; color: var(--ink-soft); font-family: var(--font-en); letter-spacing: 0.1em; }
+
+/* ---------- 調整（AIっぽさのチェックを受けて） ---------- */
+
+/* 公式LINEの帯は、作品の緑の面にして目立たせる */
+#line { background: #2f5a4f; color: #f7f3ea; }
+#line .contact__note { color: rgba(247, 243, 234, .75); }
+#line .btn { background: #f7f3ea; color: #2f5a4f; }
+#line .btn:hover { background: #fff; }
+
+/* 主宰ページ：大切にしていることは箱にせず、番号つきの文章に */
+.values { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 0; }
+.values li { padding: 22px 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; text-align: left; }
+.values b { display: inline; margin: 0 0 0 12px; }
+.values p { margin-top: 8px; }
+/* 制作の風景：大1枚＋小2枚 */
+.gallery { grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; max-width: 1000px; }
+.gallery .art:first-child { grid-row: 1 / span 2; aspect-ratio: 4 / 3; }
+.gallery .art:not(:first-child) { aspect-ratio: auto; height: 100%; min-height: 120px; }
+
+/* 3ページ目の英字の見出しの大きさ（書体の変更に合わせて） */
+.svc__name { font-size: clamp(26px, 3.2vw, 38px); }
 
 /* ---------- 動きを減らす設定 ---------- */
 

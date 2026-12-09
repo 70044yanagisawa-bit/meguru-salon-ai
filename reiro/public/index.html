@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Re:iro（リイロ）｜もう一度、わたしの色で。</title>
-  <meta name="claude:search" content="Re:iro（リイロ）のホームページの試作。金色のサインが書かれ、ロゴの下へ小さく収まるオープニングのあと、白い背景に作品写真がひとつずつじわっとフェードインし、ロゴとキャッチコピーが浮かび上がるファーストビュー。下に、名前に込めた意味、世界観と循環フロー、3つの届け方（アート・セッション・古民家リトリート）、主宰紹介、お問い合わせが続く。">
-  <meta name="description" content="Re:iro（リイロ）は、誰かになるためではなく、自分を想い出すための場。アート・セッション・古民家リトリートを通して、自分の色で人生を描く。">
+  <meta name="claude:search" content="Re:iro（リイロ）のホームページの試作。金色のサインが書かれてロゴの下に収まるオープニング、作品写真のファーストビュー、名前の意味、循環の図、3つの届け方、主宰紹介、note、公式LINEへの導線。">
+  <meta name="description" content="Re:iro（リイロ）主宰・さや。厚塗りの絵「あなたを想い出すアート」、感性解放セッション、長野の古民家リトリートを行っています。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -52,57 +52,25 @@
       <p class="fv__sub">自分に還り、自分の色で人生を描く。</p>
     </div>
 
-    <a class="fv__scroll" href="#message" aria-label="下へスクロール"><span>Scroll</span></a>
   </section>
 
   <main>
 
-    <!-- ========== メッセージ ========== -->
+    <!-- ========== メッセージと名前 ==========
+         文章はクライアントの資料（あなたを想い出すアート／Re:iro の根）の言葉 -->
     <section id="message" class="message">
-      <p class="message__lead reveal">
-        Re:iro は、<br>
-        誰かになるためではなく、<br>
-        自分を想い出すための場。
-      </p>
-      <p class="message__end reveal">還ることは、はじまること。</p>
-    </section>
-
-    <!-- ========== 名前に込めた意味 ========== -->
-    <section id="name" class="section">
-      <header class="head reveal">
-        <p class="head__en">Name</p>
-        <h2 class="head__ja">名前に込めた意味</h2>
-      </header>
-
-      <div class="name reveal">
-        <div class="name__item">
-          <p class="name__word">Re</p>
-          <p class="name__mean">再び・還る</p>
-        </div>
-        <p class="name__op" aria-hidden="true">＋</p>
-        <div class="name__item">
-          <p class="name__word">iro</p>
-          <p class="name__mean">色・個性・感性</p>
-        </div>
-        <p class="name__op" aria-hidden="true">＝</p>
-        <div class="name__item name__item--sum">
-          <p class="name__word">Re:iro</p>
-          <p class="name__mean">自分の色を想い出し、<br>自分の色で生きること</p>
-        </div>
-      </div>
+      <p class="message__lead reveal">誰かになるためじゃなく、<br>自分を想い出すために。</p>
+      <p class="message__text reveal">Re:iro は、自分に還れる環境をつくる場所です。</p>
+      <p class="message__name reveal" id="name"><span lang="en">Re</span> は、再び・還る。<br class="sp"><span lang="en">iro</span> は、色・個性・感性。<br>自分の色を想い出し、自分の色で生きること。</p>
     </section>
 
     <!-- ========== 世界観と循環 ========== -->
     <section id="world" class="section section--tint">
       <header class="head reveal">
-        <p class="head__en">World</p>
         <h2 class="head__ja">Re:iro の世界観</h2>
       </header>
 
-      <ul class="words reveal">
-        <li>還る</li><li>ひらく</li><li>感じる</li><li>創る</li>
-      </ul>
-      <p class="world__line reveal">内側に還ることで、感性がひらき、<br class="sp">人生が動き出す。</p>
+      <p class="words reveal">還る、ひらく、感じる、創る。</p>
 
       <div class="cycle" role="img" aria-label="Re:iro の循環：1 還る、2 想い出す、3 ひらく、4 描く。中心に、わたしの色。">
         <!-- 1 → 矢印 → 2 → 矢印 … の順に出る。点線は、下の太い線（マスク）が伸びるのに合わせて見えていく -->
@@ -133,7 +101,6 @@
     <!-- ========== 3つの届け方 ========== -->
     <section id="service" class="section">
       <header class="head reveal">
-        <p class="head__en">Service</p>
         <h2 class="head__ja">3つの届け方</h2>
       </header>
 
@@ -142,19 +109,19 @@
           <figure class="art service__img" data-img="assets/img/art/service-art.jpg" data-label="写真：Re:iro Art"></figure>
           <h3 class="service__name">Re:iro Art</h3>
           <p class="service__tag">あなたを想い出すアート</p>
-          <p class="service__text">色やかたちを通して、<br>本来の自分を映し出す。</p>
+          <p class="service__text">言葉になる前の感覚や、まだ自分でも気づいていないもの。その人から感じるエネルギーを、色とかたちに。</p>
         </article>
         <article class="service reveal">
           <figure class="art service__img" data-img="assets/img/art/service-session.jpg" data-label="写真：Re:iro Session"></figure>
           <h3 class="service__name">Re:iro Session</h3>
           <p class="service__tag">感性解放セッション</p>
-          <p class="service__text">無意識の信念をほどき、<br>自分の感覚を取り戻す。</p>
+          <p class="service__text">本当はどうしたかった？ これからどう生きたい？<br>思い込みの奥にある願いと対話する、5つのプロセス。</p>
         </article>
         <article class="service reveal">
           <figure class="art service__img" data-img="assets/img/art/service-house.jpg" data-label="写真：Re:iro House"></figure>
           <h3 class="service__name">Re:iro House</h3>
           <p class="service__tag">古民家・リトリート</p>
-          <p class="service__text">自然と静けさの中で、<br>自分に還る時間。</p>
+          <p class="service__text">長野の古民家で過ごすリトリート。</p>
         </article>
       </div>
 
@@ -164,7 +131,6 @@
     <!-- ========== 主宰について ========== -->
     <section id="profile" class="section section--tint">
       <header class="head reveal">
-        <p class="head__en">Profile</p>
         <h2 class="head__ja">主宰について</h2>
       </header>
 
@@ -174,8 +140,8 @@
           <p class="profile__role">Re:iro 主宰</p>
           <!-- お名前は「さや」で統一（確定）。紹介文は note のプロフィールの言葉 -->
           <p class="profile__name">さや</p>
-          <p class="profile__text">自分に還る時間を届けています。<br>感性が人と違うことや、理解されないことに悩んできた過去から、<br class="pc">「そのままでいい」と思えるように。</p>
-          <p class="profile__text">「あなたを想いだすアート」、感性をひらくサポート、<br class="pc">長野の古民家リトリートを通して、ひとりひとりが自分の色に還る場をつくっています。</p>
+          <p class="profile__text">自分に還る時間を届けています。<br>感性が人と違うことや、理解されないことに悩んできた過去から、「そのままでいい」と思えるように。</p>
+          <p class="profile__text">自分のことを一番認めていなかったのは、自分自身でした。<br>自分の感性を尊重してくれる人と出会い、それを信じて表現し始めたことで、人生が動き出しました。</p>
           <p class="profile__more"><a class="btn btn--line" href="profile.html">主宰について、もっと詳しく</a></p>
         </div>
       </div>
@@ -184,31 +150,15 @@
     <!-- ========== note ========== -->
     <section id="note" class="section">
       <header class="head reveal">
-        <p class="head__en">note</p>
-        <h2 class="head__ja">言葉で綴る、わたしの色</h2>
+        <h2 class="head__ja">さやの note</h2>
       </header>
 
-      <!-- note（https://note.com/sayaartist）から3つ。見出し画像は note のものをそのまま assets/img/note/ に保存。テーマの言葉は仮なのでクライアントに確認 -->
-      <div class="notes">
-        <a class="note-card reveal" href="https://note.com/sayaartist/n/n1431c8953490" target="_blank" rel="noopener">
-          <figure class="art note-card__img" data-img="assets/img/note/note-01.jpg" data-label="note 記事 1"></figure>
-          <p class="note-card__theme">自分に還る</p>
-          <h3 class="note-card__title">「“大丈夫なふり”をして生きてきた私が、本当の自分に還るまで」</h3>
-          <p class="note-card__more">noteで読む</p>
-        </a>
-        <a class="note-card reveal" href="https://note.com/sayaartist/n/n831ec674f480" target="_blank" rel="noopener">
-          <figure class="art note-card__img" data-img="assets/img/note/note-02.jpg" data-label="note 記事 2"></figure>
-          <p class="note-card__theme">アート</p>
-          <h3 class="note-card__title">Hello To The World ― 私の世界がはじまった日。</h3>
-          <p class="note-card__more">noteで読む</p>
-        </a>
-        <a class="note-card reveal" href="https://note.com/sayaartist/n/n94ec66532ca7" target="_blank" rel="noopener">
-          <figure class="art note-card__img" data-img="assets/img/note/note-03.jpg" data-label="note 記事 3"></figure>
-          <p class="note-card__theme">安心できる場所</p>
-          <h3 class="note-card__title">「泣きやんだね」それだけで救われた日</h3>
-          <p class="note-card__more">noteで読む</p>
-        </a>
-      </div>
+      <!-- note（https://note.com/sayaartist）の記事。見出し画像はAIで作った絵に見えるため使わず、文字だけにしている -->
+      <ul class="notes reveal">
+        <li><a href="https://note.com/sayaartist/n/n831ec674f480" target="_blank" rel="noopener"><time>2026.12.04</time><span>Hello To The World ― 私の世界がはじまった日。</span></a></li>
+        <li><a href="https://note.com/sayaartist/n/n94ec66532ca7" target="_blank" rel="noopener"><time>2026.04.22</time><span>「泣きやんだね」それだけで救われた日</span></a></li>
+        <li><a href="https://note.com/sayaartist/n/n1431c8953490" target="_blank" rel="noopener"><time>2026.04.16</time><span>「“大丈夫なふり”をして生きてきた私が、本当の自分に還るまで」</span></a></li>
+      </ul>
 
       <p class="notes__all reveal"><a class="btn btn--line" href="https://note.com/sayaartist" target="_blank" rel="noopener">noteをもっと読む</a></p>
     </section>
@@ -216,9 +166,8 @@
     <!-- ========== 公式LINE（メインの導線） ========== -->
     <section id="line" class="contact">
       <div class="contact__inner reveal">
-        <p class="head__en">Official LINE</p>
-        <h2 class="contact__title">わたしの色に、還る時間を。</h2>
-        <p class="contact__text">作品のこと、セッションやリトリートのこと。<br>ご相談・ご予約は、<br class="sp">公式LINEから受け付けています。</p>
+        <h2 class="contact__title">まずは、LINEで<br class="sp">話しかけてください。</h2>
+        <p class="contact__text">アートのご依頼、セッション、リトリートのご相談は、<br class="pc">公式LINEから受け付けています。</p>
         <!-- TODO: 公式LINEのURL（友だち追加リンク）をクライアントに確認。下のボタンと、画面の端の .line-float は #line へ飛ぶだけなのでそのままでOK -->
         <div class="contact__btns">
           <a class="btn btn--main" href="#">公式LINEに登録する</a>
@@ -235,7 +184,6 @@
   <footer class="footer">
     <img class="footer__logo" src="assets/img/logo.svg" width="427" height="70" alt="Re:iro（リイロ）">
     <nav class="footer__nav" aria-label="ページ内">
-      <a href="#name">名前に込めた意味</a>
       <a href="#world">世界観</a>
       <a href="service.html">3つの届け方</a>
       <a href="profile.html">主宰について</a>
