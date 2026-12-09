@@ -4,20 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Re:iro（リイロ）｜もう一度、わたしの色で。</title>
-  <meta name="claude:search" content="Re:iro（リイロ）のホームページのファーストビューの試作。白い背景の四隅から、絵の具を厚く置いた筆のストロークが一枚ずつ重なって羽根のように広がり、ロゴとキャッチコピーがじわっと浮かび上がる。ヒーローアニメーション、トップページの演出案。">
-
+  <meta name="claude:search" content="Re:iro（リイロ）のホームページの試作。白い背景に作品写真がひとつずつじわっとフェードインし、ロゴとキャッチコピーが浮かび上がるファーストビュー。下に、名前に込めた意味、世界観と循環フロー、3つの届け方（アート・セッション・古民家リトリート）、主宰紹介、お問い合わせが続く。">
   <meta name="description" content="Re:iro（リイロ）は、誰かになるためではなく、自分を想い出すための場。アート・セッション・古民家リトリートを通して、自分の色で人生を描く。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
+  <!--
+    作品写真は data-img のパスにファイルを置くだけで表示されます（HTMLの書き換えは不要）。
+    ファイルがない間は、data-label の仮の枠が出ます。置く写真は ../写真リスト.md を参照。
+  -->
+
+  <!-- ========== FV ========== -->
   <section class="fv" aria-label="Re:iro">
-    <!-- 筆のストロークはJSでcanvasに描く（assets/fv.js） -->
-    <canvas class="fv__art" aria-hidden="true"></canvas>
+    <div class="fv__arts" aria-hidden="true">
+      <figure class="art fv__art fv__art--1" data-img="assets/img/art/fv-01.jpg" data-label="作品写真 FV-01"></figure>
+      <figure class="art fv__art fv__art--2" data-img="assets/img/art/fv-02.jpg" data-label="作品写真 FV-02"></figure>
+      <figure class="art fv__art fv__art--3" data-img="assets/img/art/fv-03.jpg" data-label="作品写真 FV-03"></figure>
+      <figure class="art fv__art fv__art--4" data-img="assets/img/art/fv-04.jpg" data-label="作品写真 FV-04"></figure>
+    </div>
 
     <div class="fv__inner">
       <!-- ロゴはクライアント支給のもの（文字だけ・背景は透明）。文字の形・色・比率は一切編集しない -->
@@ -28,17 +37,150 @@
       <p class="fv__sub">自分に還り、自分の色で人生を描く。</p>
     </div>
 
-    <a class="fv__scroll" href="#about" aria-label="下へスクロール">
-      <span>Scroll</span>
-    </a>
+    <a class="fv__scroll" href="#message" aria-label="下へスクロール"><span>Scroll</span></a>
   </section>
 
-  <!-- ここから下は仮の続き（FVの確認用） -->
-  <section id="about" class="next">
-    <p class="next__lead">Re:iro は、<br>誰かになるためではなく、<br>自分を想い出すための場。</p>
-    <p class="next__note">還ることは、はじまること。</p>
-  </section>
+  <main>
 
-  <script src="assets/fv.js" defer></script>
+    <!-- ========== メッセージ ========== -->
+    <section id="message" class="message">
+      <p class="message__lead reveal">
+        Re:iro は、<br>
+        誰かになるためではなく、<br>
+        自分を想い出すための場。
+      </p>
+      <p class="message__end reveal">還ることは、はじまること。</p>
+    </section>
+
+    <!-- ========== 名前に込めた意味 ========== -->
+    <section id="name" class="section">
+      <header class="head reveal">
+        <p class="head__en">Name</p>
+        <h2 class="head__ja">名前に込めた意味</h2>
+      </header>
+
+      <div class="name reveal">
+        <div class="name__item">
+          <p class="name__word">Re</p>
+          <p class="name__mean">再び・還る</p>
+        </div>
+        <p class="name__op" aria-hidden="true">＋</p>
+        <div class="name__item">
+          <p class="name__word">iro</p>
+          <p class="name__mean">色・個性・感性</p>
+        </div>
+        <p class="name__op" aria-hidden="true">＝</p>
+        <div class="name__item name__item--sum">
+          <p class="name__word">Re:iro</p>
+          <p class="name__mean">自分の色を想い出し、<br>自分の色で生きること</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 世界観と循環 ========== -->
+    <section id="world" class="section section--tint">
+      <header class="head reveal">
+        <p class="head__en">World</p>
+        <h2 class="head__ja">Re:iro の世界観</h2>
+      </header>
+
+      <ul class="words reveal">
+        <li>還る</li><li>ひらく</li><li>感じる</li><li>創る</li>
+      </ul>
+      <p class="world__line reveal">内側に還ることで、感性がひらき、<br class="sp">人生が動き出す。</p>
+
+      <div class="cycle reveal" role="img" aria-label="Re:iro の循環：1 還る、2 想い出す、3 ひらく、4 描く。中心に、わたしの色。">
+        <svg class="cycle__ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="36" />
+          <g class="cycle__arrow" transform="translate(75.46 24.54) rotate(45)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
+          <g class="cycle__arrow" transform="translate(75.46 75.46) rotate(135)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
+          <g class="cycle__arrow" transform="translate(24.54 75.46) rotate(225)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
+          <g class="cycle__arrow" transform="translate(24.54 24.54) rotate(315)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
+        </svg>
+        <p class="cycle__center">わたしの色</p>
+        <div class="cycle__node cycle__node--1"><span class="cycle__no">1</span><b>還る</b><small>本来の自分に戻る</small></div>
+        <div class="cycle__node cycle__node--2"><span class="cycle__no">2</span><b>想い出す</b><small>忘れていた<br>感覚に気づく</small></div>
+        <div class="cycle__node cycle__node--3"><span class="cycle__no">3</span><b>ひらく</b><small>感性・感情・欲求を<br>解放する</small></div>
+        <div class="cycle__node cycle__node--4"><span class="cycle__no">4</span><b>描く</b><small>自分の色で<br>現実を創っていく</small></div>
+      </div>
+    </section>
+
+    <!-- ========== 3つの届け方 ========== -->
+    <section id="service" class="section">
+      <header class="head reveal">
+        <p class="head__en">Service</p>
+        <h2 class="head__ja">3つの届け方</h2>
+      </header>
+
+      <div class="services">
+        <article class="service reveal">
+          <figure class="art service__img" data-img="assets/img/art/service-art.jpg" data-label="写真：Re:iro Art"></figure>
+          <h3 class="service__name">Re:iro Art</h3>
+          <p class="service__tag">あなたを想い出すアート</p>
+          <p class="service__text">色やかたちを通して、<br>本来の自分を映し出す。</p>
+        </article>
+        <article class="service reveal">
+          <figure class="art service__img" data-img="assets/img/art/service-session.jpg" data-label="写真：Re:iro Session"></figure>
+          <h3 class="service__name">Re:iro Session</h3>
+          <p class="service__tag">感性解放セッション</p>
+          <p class="service__text">無意識の信念をほどき、<br>自分の感覚を取り戻す。</p>
+        </article>
+        <article class="service reveal">
+          <figure class="art service__img" data-img="assets/img/art/service-house.jpg" data-label="写真：Re:iro House"></figure>
+          <h3 class="service__name">Re:iro House</h3>
+          <p class="service__tag">古民家・リトリート</p>
+          <p class="service__text">自然と静けさの中で、<br>自分に還る時間。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 主宰について ========== -->
+    <section id="profile" class="section section--tint">
+      <header class="head reveal">
+        <p class="head__en">Profile</p>
+        <h2 class="head__ja">主宰について</h2>
+      </header>
+
+      <div class="profile reveal">
+        <figure class="art profile__img" data-img="assets/img/profile.jpg" data-label="写真：主宰（制作中の様子など）"></figure>
+        <div class="profile__body">
+          <p class="profile__role">Re:iro 主宰</p>
+          <!-- TODO: お名前・肩書き・紹介文をクライアントに確認 -->
+          <p class="profile__name">〔お名前 記入待ち〕</p>
+          <p class="profile__text">〔紹介文 記入待ち〕<br>どんな想いで Re:iro をはじめたのか、作品やセッションで大切にしていることなど。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== お問い合わせ ========== -->
+    <section id="contact" class="contact">
+      <div class="contact__inner reveal">
+        <p class="head__en">Contact</p>
+        <h2 class="contact__title">わたしの色に、還る時間を。</h2>
+        <p class="contact__text">作品のこと、セッションやリトリートのこと、<br class="pc">お気軽にお問い合わせください。</p>
+        <!-- TODO: 各リンク先をクライアントに確認 -->
+        <div class="contact__btns">
+          <a class="btn" href="#">Instagram〔URL 記入待ち〕</a>
+          <a class="btn" href="#">公式LINE〔URL 記入待ち〕</a>
+          <a class="btn btn--line" href="#">お問い合わせフォーム〔記入待ち〕</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <img class="footer__logo" src="assets/img/logo.png" width="427" height="70" alt="Re:iro（リイロ）">
+    <nav class="footer__nav" aria-label="ページ内">
+      <a href="#name">名前に込めた意味</a>
+      <a href="#world">世界観</a>
+      <a href="#service">3つの届け方</a>
+      <a href="#profile">主宰について</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+    <p class="footer__copy"><small>&copy; Re:iro</small></p>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
 </body>
 </html>
