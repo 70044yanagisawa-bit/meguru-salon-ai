@@ -100,6 +100,35 @@ a { color: inherit; }
   .fv__art--4 { left: -4vw;  bottom: 16vh; width: 44vw; height: 18vh; }
 }
 
+/* ---------- オープニング：サイン ---------- */
+/* サインの画像は加工しない。書き順のなぞり線（マスク）を伸ばして、書いているように見せる */
+
+.fv__sig {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 1.6s var(--ease), filter 1.6s var(--ease);
+}
+.fv__sig svg { width: min(760px, 94vw); height: auto; overflow: visible; }
+.sig__stroke {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.fv.is-sig .sig__stroke--1 { animation: write 0.9s cubic-bezier(.45,.05,.55,.95) forwards; }
+.fv.is-sig .sig__stroke--2 { animation: write 2.1s cubic-bezier(.45,.05,.55,.95) 1.05s forwards; }
+@keyframes write { to { stroke-dashoffset: 0; } }
+/* 書き終わったら、ふわっと消えて作品とロゴへ */
+.fv.is-sig-out .fv__sig { opacity: 0; filter: blur(6px); }
+.no-js .fv__sig, html:not(.js) .fv__sig { display: none; }
+
 /* じわーっとフェードイン（1枚ずつ） */
 .js .fv__art {
   opacity: 0;
@@ -537,4 +566,5 @@ a { color: inherit; }
   .js .fv__sub,
   .js .fv__scroll { opacity: 1; animation: none !important; }
   .fv__scroll::after { animation: none; }
+  .fv__sig { display: none; }
 }

@@ -12,6 +12,8 @@ segs = json.load(open('segs.json'))
 COLOR = '#392305'   # 元のロゴの文字の内側の色を測ったもの
 import sys
 fonts = {'latin': TTFont(sys.argv[1]), 'jp': TTFont('fonts/notojp.font')}
+# 3つ目の引数：Rだけ別の書体にする場合
+R_FONT = TTFont(sys.argv[3]) if len(sys.argv) > 3 else None
 OUT = sys.argv[2]
 
 def glyph(font, ch):
@@ -37,7 +39,7 @@ for g, chars in groups.items():
         scales.append((oy1 - oy0) / (y1 - y0))
     s_med = float(np.median(scales))
     for ch in chars:
-        gs, name, (x0, y0, x1, y1) = glyph(f, ch)
+        gs, name, (x0, y0, x1, y1) = glyph(R_FONT if (ch == 'R' and R_FONT) else f, ch)
         ox0, oy0, ox1, oy1 = obox(*segs[ch])
         # 文字ごとに元の高さに合わせる
         s = (oy1 - oy0) / (y1 - y0)

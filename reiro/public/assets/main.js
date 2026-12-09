@@ -1,7 +1,7 @@
 /*
  * Re:iro
  * 1. 作品写真の読み込み（data-img に写真があれば表示、なければ仮の枠）
- * 2. FV：作品写真が1枚ずつ、じわーっとフェードイン → 文字が浮かぶ
+ * 2. FV：サインを書く → 作品写真が1枚ずつ、じわーっとフェードイン → 文字が浮かぶ
  * 3. スクロールで、各セクションがじわっと出る
  */
 (() => {
@@ -55,16 +55,31 @@
       });
     });
 
-    const START = 300;    // 1枚目が出はじめるまで（ms）
+    // オープニング：サインを書く（約3.2秒）→ ふわっと消える → 作品写真 → 文字
+    const SIG_OUT = 3900; // サインが消えはじめるタイミング（ms）
+    const START = 4300;   // 作品写真の1枚目が出はじめるまで（ms）
     const STAGGER = 1100; // 次の1枚までの間隔（ms）
-    const TEXT_AT = 1600; // 文字が出はじめるタイミング（ms）
+    const TEXT_AT = 5000; // 文字が出はじめるタイミング（ms）
+
+    // サインの画像を読み込んでから書きはじめる
+    const sigReady = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = img.onerror = resolve;
+      img.src = 'assets/img/signature.webp';
+      setTimeout(resolve, 2500); // 読み込みが遅いときも先へ進む
+    });
+    const at = (ms) => sigReady.then(() => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms)));
+    if (!reduceMotion) {
+      sigReady.then(() => requestAnimationFrame(() => fv.classList.add('is-sig')));
+      at(SIG_OUT).then(() => fv.classList.add('is-sig-out'));
+    }
 
     fv.querySelectorAll('.fv__art').forEach((fig, i) => {
-      const wait = new Promise((r) => setTimeout(r, reduceMotion ? 0 : START + i * STAGGER));
+      const wait = at(START + i * STAGGER);
       // 時間になって、写真の読み込みも終わったら出す
       Promise.all([wait, loaded.get(fig)]).then(() => fig.classList.add('is-on'));
     });
-    setTimeout(() => fv.classList.add('is-text'), reduceMotion ? 0 : TEXT_AT);
+    at(TEXT_AT).then(() => fv.classList.add('is-text'));
   }
 
   /* ---------- スクロールで出す ---------- */
