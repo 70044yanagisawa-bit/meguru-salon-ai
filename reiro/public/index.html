@@ -177,22 +177,56 @@
       </div>
     </section>
 
-    <!-- ========== お問い合わせ ========== -->
-    <section id="contact" class="contact">
+    <!-- ========== note ========== -->
+    <section id="note" class="section">
+      <header class="head reveal">
+        <p class="head__en">note</p>
+        <h2 class="head__ja">言葉で綴る、わたしの色</h2>
+      </header>
+
+      <!-- TODO: 記事のURL・タイトル・テーマ・写真、noteのURLをクライアントに確認（テーマは仮） -->
+      <div class="notes">
+        <a class="note-card reveal" href="#">
+          <figure class="art note-card__img" data-img="assets/img/note/note-01.jpg" data-label="写真：note 記事 1"></figure>
+          <p class="note-card__theme">感性をひらく</p>
+          <h3 class="note-card__title">〔記事タイトル 記入待ち〕</h3>
+          <p class="note-card__more">noteで読む</p>
+        </a>
+        <a class="note-card reveal" href="#">
+          <figure class="art note-card__img" data-img="assets/img/note/note-02.jpg" data-label="写真：note 記事 2"></figure>
+          <p class="note-card__theme">色とこころ</p>
+          <h3 class="note-card__title">〔記事タイトル 記入待ち〕</h3>
+          <p class="note-card__more">noteで読む</p>
+        </a>
+        <a class="note-card reveal" href="#">
+          <figure class="art note-card__img" data-img="assets/img/note/note-03.jpg" data-label="写真：note 記事 3"></figure>
+          <p class="note-card__theme">古民家の暮らし</p>
+          <h3 class="note-card__title">〔記事タイトル 記入待ち〕</h3>
+          <p class="note-card__more">noteで読む</p>
+        </a>
+      </div>
+
+      <p class="notes__all reveal"><a class="btn btn--line" href="#">noteをもっと読む</a></p>
+    </section>
+
+    <!-- ========== 公式LINE（メインの導線） ========== -->
+    <section id="line" class="contact">
       <div class="contact__inner reveal">
-        <p class="head__en">Contact</p>
+        <p class="head__en">Official LINE</p>
         <h2 class="contact__title">わたしの色に、還る時間を。</h2>
-        <p class="contact__text">作品のこと、セッションやリトリートのこと、<br class="pc">お気軽にお問い合わせください。</p>
-        <!-- TODO: 各リンク先をクライアントに確認 -->
+        <p class="contact__text">作品のこと、セッションやリトリートのこと。<br>ご相談・ご予約は、<br class="sp">公式LINEから受け付けています。</p>
+        <!-- TODO: 公式LINEのURL（友だち追加リンク）をクライアントに確認。下のボタンと、画面の端の .line-float は #line へ飛ぶだけなのでそのままでOK -->
         <div class="contact__btns">
-          <a class="btn" href="#">Instagram〔URL 記入待ち〕</a>
-          <a class="btn" href="#">公式LINE〔URL 記入待ち〕</a>
-          <a class="btn btn--line" href="#">お問い合わせフォーム〔記入待ち〕</a>
+          <a class="btn btn--main" href="#">公式LINEに登録する</a>
         </div>
+        <p class="contact__note">登録後、メッセージでお気軽にどうぞ。</p>
       </div>
     </section>
 
   </main>
+
+  <!-- 画面の端にいつもある公式LINEボタン（FVと最後のLINEセクションでは隠す） -->
+  <a class="line-float" href="#line" aria-label="公式LINEへ">公式LINE</a>
 
   <footer class="footer">
     <img class="footer__logo" src="assets/img/logo.svg" width="427" height="70" alt="Re:iro（リイロ）">
@@ -201,7 +235,8 @@
       <a href="#world">世界観</a>
       <a href="#service">3つの届け方</a>
       <a href="#profile">主宰について</a>
-      <a href="#contact">お問い合わせ</a>
+      <a href="#note">note</a>
+      <a href="#line">公式LINE</a>
     </nav>
     <p class="footer__copy"><small>&copy; Re:iro</small></p>
   </footer>

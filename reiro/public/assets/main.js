@@ -121,6 +121,18 @@
     targets.forEach((el) => io.observe(el));
   }
 
+  /* ---------- 公式LINEボタン：FVを過ぎたら出し、最後のLINEセクションでは隠す ---------- */
+  const lineBtn = document.querySelector('.line-float');
+  const lineSec = document.querySelector('#line');
+  if (lineBtn && fv && lineSec && 'IntersectionObserver' in window) {
+    let pastFv = false; let atLine = false;
+    const update = () => lineBtn.classList.toggle('is-show', pastFv && !atLine);
+    new IntersectionObserver(([e]) => { pastFv = !e.isIntersecting; update(); }, { threshold: 0.15 }).observe(fv);
+    new IntersectionObserver(([e]) => { atLine = e.isIntersecting; update(); }).observe(lineSec);
+  } else if (lineBtn) {
+    lineBtn.classList.add('is-show');
+  }
+
   /* ---------- 循環の図：ほぼ全体が見えてから、1 から順に出す ---------- */
   const cycle = document.querySelector('.cycle');
   if (cycle) {
