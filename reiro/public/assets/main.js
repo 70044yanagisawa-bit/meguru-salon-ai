@@ -124,10 +124,12 @@
   /* ---------- 公式LINEボタン：FVを過ぎたら出し、最後のLINEセクションでは隠す ---------- */
   const lineBtn = document.querySelector('.line-float');
   const lineSec = document.querySelector('#line');
-  if (lineBtn && fv && lineSec && 'IntersectionObserver' in window) {
+  // FVのないページ（主宰についての詳しいページなど）は、ページ上部の見出しを過ぎたら出す
+  const lineStart = fv || document.querySelector('.page-hero');
+  if (lineBtn && lineStart && lineSec && 'IntersectionObserver' in window) {
     let pastFv = false; let atLine = false;
     const update = () => lineBtn.classList.toggle('is-show', pastFv && !atLine);
-    new IntersectionObserver(([e]) => { pastFv = !e.isIntersecting; update(); }, { threshold: 0.15 }).observe(fv);
+    new IntersectionObserver(([e]) => { pastFv = !e.isIntersecting; update(); }, { threshold: 0.15 }).observe(lineStart);
     new IntersectionObserver(([e]) => { atLine = e.isIntersecting; update(); }).observe(lineSec);
   } else if (lineBtn) {
     lineBtn.classList.add('is-show');
