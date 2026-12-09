@@ -425,22 +425,22 @@ a { color: inherit; }
 
 /* 出方：1 → 矢印が伸びる → 2 → 矢印 → 3 → 矢印 → 4 → 矢印 → 中心の「わたしの色」
    1ステップの間隔は --cyc-step で調整 */
-.cycle { --cyc-step: 1.15s; }
+.cycle { --cyc-step: 1.8s; }
 .js .cycle .cycle__node,
 .js .cycle .cycle__center,
 .js .cycle .cycle__arrow { opacity: 0; }
 .js .cycle .cycle__draw { stroke-dashoffset: 1; }
 .js .cycle.is-in .cycle__node {
-  animation: cycNode 1s var(--ease) calc(var(--cyc-step) * var(--n)) both;
+  animation: cycNode 1.5s var(--ease) calc(var(--cyc-step) * var(--n)) both;
 }
 .js .cycle.is-in .cycle__draw {
-  animation: cycDraw 0.85s cubic-bezier(.45,.05,.55,.95) calc(var(--cyc-step) * var(--n) + 0.45s) both;
+  animation: cycDraw 1.3s cubic-bezier(.45,.05,.55,.95) calc(var(--cyc-step) * var(--n) + 0.7s) both;
 }
 .js .cycle.is-in .cycle__arrow {
-  animation: cycArrow 0.45s var(--ease) calc(var(--cyc-step) * var(--n) + 0.85s) both;
+  animation: cycArrow 0.8s var(--ease) calc(var(--cyc-step) * var(--n) + 1.3s) both;
 }
 .js .cycle.is-in .cycle__center {
-  animation: cycNode 1.4s var(--ease) calc(var(--cyc-step) * 4 + 0.2s) both;
+  animation: cycNode 2s var(--ease) calc(var(--cyc-step) * 4 + 0.3s) both;
 }
 .cycle__node--1, .cycle__draw--1, .cycle__arrow--1 { --n: 0; }
 .cycle__node--2, .cycle__draw--2, .cycle__arrow--2 { --n: 1; }
