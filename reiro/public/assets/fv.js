@@ -5,8 +5,8 @@
  * 画面の四隅から、一枚ずつ外へ外へと重ねていく。
  *
  * 1. ストローク1枚ずつの絵（メタリックの帯・筆の毛の筋・金の縁・つや）を最初に用意
- * 2. 角に近い列から順に、筆を引くように伸ばして置く
- *    新しい列は前の列の「下」に入るので、うろこ状に重なる
+ * 2. 角に近いものから順に、一枚ずつゆっくりフェードインして浮かび上がる
+ *    外側のものは内側の「下」に入るので、うろこ状に重なる
  * 3. 2つ目の扇が始まるころ、文字がじわっと浮かぶ
  *
  * 扇の位置・大きさ・色は FANS、タイミングは各扇の start / dur。
@@ -58,20 +58,20 @@
   const Q = Math.PI / 2;
   const FANS = {
     wide: [
-      { ox: 0, oy: 1, a0: -Q, a1: 0,     R: 0.60, colors: ['magenta', 'rose', 'coral', 'gold'],  start: 300,  dur: 2800 },
-      { ox: 1, oy: 0, a0: Q,  a1: 2 * Q, R: 0.56, colors: ['blue', 'teal', 'purple', 'pink'],   start: 1300, dur: 2600 },
-      { ox: 0, oy: 0, a0: 0,  a1: Q,     R: 0.24, colors: ['teal', 'gold', 'green'],            start: 2700, dur: 1300 },
-      { ox: 1, oy: 1, a0: 2 * Q, a1: 3 * Q, R: 0.27, colors: ['purple', 'blue', 'teal'],        start: 3100, dur: 1400 },
+      { ox: 0, oy: 1, a0: -Q, a1: 0,     R: 0.60, colors: ['magenta', 'rose', 'coral', 'gold'],  start: 300,  dur: 3400 },
+      { ox: 1, oy: 0, a0: Q,  a1: 2 * Q, R: 0.56, colors: ['blue', 'teal', 'purple', 'pink'],   start: 1300, dur: 3200 },
+      { ox: 0, oy: 0, a0: 0,  a1: Q,     R: 0.24, colors: ['teal', 'gold', 'green'],            start: 2600, dur: 2200 },
+      { ox: 1, oy: 1, a0: 2 * Q, a1: 3 * Q, R: 0.27, colors: ['purple', 'blue', 'teal'],        start: 3000, dur: 2200 },
     ],
     tall: [
-      { ox: 0, oy: 1, a0: -Q, a1: 0,     R: 0.84, colors: ['magenta', 'rose', 'coral', 'gold'],  start: 300,  dur: 2600 },
-      { ox: 1, oy: 0, a0: Q,  a1: 2 * Q, R: 0.72, colors: ['blue', 'teal', 'purple', 'pink'],   start: 1300, dur: 2400 },
-      { ox: 0, oy: 0, a0: 0,  a1: Q,     R: 0.36, colors: ['teal', 'gold', 'green'],            start: 2600, dur: 1200 },
-      { ox: 1, oy: 1, a0: 2 * Q, a1: 3 * Q, R: 0.42, colors: ['purple', 'blue', 'teal'],        start: 2900, dur: 1300 },
+      { ox: 0, oy: 1, a0: -Q, a1: 0,     R: 0.84, colors: ['magenta', 'rose', 'coral', 'gold'],  start: 300,  dur: 3200 },
+      { ox: 1, oy: 0, a0: Q,  a1: 2 * Q, R: 0.72, colors: ['blue', 'teal', 'purple', 'pink'],   start: 1300, dur: 3000 },
+      { ox: 0, oy: 0, a0: 0,  a1: Q,     R: 0.36, colors: ['teal', 'gold', 'green'],            start: 2600, dur: 2000 },
+      { ox: 1, oy: 1, a0: 2 * Q, a1: 3 * Q, R: 0.42, colors: ['purple', 'blue', 'teal'],        start: 2900, dur: 2000 },
     ],
   };
-  const GROW = 420;     // 1枚のストロークを引く時間（ms）
-  const TEXT_AT = 1500; // 文字が出はじめるタイミング（ms）
+  const FADE = 2600;    // 1枚のストロークが浮かび上がるまでの時間（ms）
+  const TEXT_AT = 1800; // 文字が出はじめるタイミング（ms）
 
   /* ---------- 乱数（毎回同じ絵になるよう固定の種） ---------- */
   function rng(seed) {
@@ -108,7 +108,7 @@
   function makeSprite(d, dpr, rand) {
     const { L, hw, color, second } = d;
     const rx = hw * (0.55 + rand() * 0.3);
-    const pad = 5;
+    const pad = Math.max(5, hw * 0.22);
     const sp = document.createElement('canvas');
     sp.width = Math.ceil((L + pad * 2) * dpr);
     sp.height = Math.ceil((hw * 2 + pad * 2) * dpr);
@@ -121,9 +121,9 @@
     // 絵の具の厚みの影
     c.save();
     c.shadowColor = 'rgba(60,40,30,0.28)';
-    c.shadowBlur = 3 * dpr;
-    c.shadowOffsetX = 0.6 * dpr;
-    c.shadowOffsetY = 1.4 * dpr;
+    c.shadowBlur = Math.max(3, hw * 0.12) * dpr;
+    c.shadowOffsetX = Math.max(0.6, hw * 0.02) * dpr;
+    c.shadowOffsetY = Math.max(1.4, hw * 0.05) * dpr;
     shape();
     c.fillStyle = rgba(color, 1);
     c.fill();
@@ -188,12 +188,12 @@
 
     // 頭のふちの盛り上がり（光る縁）
     c.strokeStyle = rgba(shade(mix(color, C.gold, 0.35), 0.35), 0.6);
-    c.lineWidth = 1.3;
+    c.lineWidth = Math.max(1.3, hw * 0.045);
     c.beginPath();
     c.ellipse(L - rx, 0, Math.max(0.5, rx - 0.9), hw - 0.9, 0, -Math.PI / 2 - 0.1, Math.PI / 2 + 0.1);
     c.stroke();
     c.strokeStyle = 'rgba(255,255,255,0.5)';
-    c.lineWidth = 0.9;
+    c.lineWidth = Math.max(0.9, hw * 0.03);
     c.beginPath();
     c.ellipse(L - rx, 0, Math.max(0.5, rx - 1.6), hw - 1.6, 0, -0.9 - rand() * 0.4, -0.3 - rand() * 0.3);
     c.stroke();
@@ -215,7 +215,7 @@
     const R = f.R * S;
     const len = base * 2.0;       // ストロークの長さ
     const wid = base * 1.6;       // ストロークの幅
-    const rowStep = len * 0.42;   // 列の間隔（短いほど重なる）
+    const rowStep = len * 0.5;    // 列の間隔（短いほど重なる）
     const stops = f.colors.map((k) => C[k]);
     const p1 = rand() * 6.28, p2 = rand() * 6.28, p3 = rand() * 6.28;
     // 外側のふちを波打たせる
@@ -225,7 +225,7 @@
     let row = 0;
     for (let r = base * 0.6; r < R * 1.05; r += rowStep, row++) {
       const span = f.a1 - f.a0;
-      const n = Math.max(1, Math.ceil((span * r) / (wid * 0.72)));
+      const n = Math.max(1, Math.ceil((span * r) / (wid * 0.8)));
       const shift = rand();
       for (let j = 0; j < n; j++) {
         const th = f.a0 + ((j + shift + (rand() - 0.5) * 0.35) / n) * span;
@@ -257,7 +257,7 @@
     // 角に近い列から。列の中は、筆が行き来するように向きを交互に。
     out.sort((a, b) => a.row - b.row || (a.row % 2 ? b.th - a.th : a.th - b.th));
     out.forEach((d, i) => {
-      d.start = f.start + Math.pow(i / out.length, 0.9) * f.dur + (rand() - 0.5) * 60;
+      d.start = f.start + Math.pow(i / out.length, 0.9) * f.dur + (rand() - 0.5) * 500;
     });
     return out;
   }
@@ -302,7 +302,7 @@
 
     const tall = W / H < 0.9;
     const fans = tall ? FANS.tall : FANS.wide;
-    const base = Math.max(15, Math.min(34, S * 0.034));
+    const base = Math.max(34, Math.min(92, S * 0.095)); // ストローク1枚の大きさ
     const rand = rng(20261209);
     strokes = fans.flatMap((f, i) => buildFan(f, i, W, H, S, base, rand));
     strokes.forEach((d) => { makeSprite(d, dpr, rand); d.done = false; });
@@ -324,7 +324,7 @@
     ctx.drawImage(baseLayer, 0, 0);
   }
 
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOut = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
 
   function animate() {
     let textShown = false;
@@ -344,17 +344,17 @@
         const d = strokes[i];
         if (d.start > el) break;
         if (d.done) continue;
-        const t = (el - d.start) / GROW;
+        const t = (el - d.start) / FADE;
         if (t >= 1) settle(d);
-        else active.push([d, easeOut(t)]);
+        else active.push([d, easeInOut(t)]);
       }
       while (first < strokes.length && strokes[first].done) first++;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = active.length - 1; i >= 0; i--) {
         const [d, p] = active[i];
-        ctx.globalAlpha = Math.min(1, p * 2.5);
-        drawStroke(ctx, d, p);
+        ctx.globalAlpha = p; // じわっと浮かび上がる
+        drawStroke(ctx, d, 1);
       }
       ctx.globalAlpha = 1;
       ctx.drawImage(baseLayer, 0, 0);

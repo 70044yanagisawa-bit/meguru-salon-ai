@@ -62,13 +62,13 @@ body {
 }
 
 /*
- * ロゴ：クライアント支給の画像をそのまま表示する。
- * filter・mix-blend-mode・色の変更・トリミング・縦横比の変更は禁止。
+ * ロゴ：クライアント支給のロゴ（文字だけ・背景は透明）をそのまま表示する。
+ * filter・mix-blend-mode・色の変更・縦横比の変更は禁止。
  * 元の大きさより拡大しない（にじむため）。
  */
 .fv__logo-img {
   display: inline-block;
-  width: min(516px, 86vw);
+  width: min(427px, 86vw);
   height: auto;
 }
 
