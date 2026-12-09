@@ -921,7 +921,31 @@ a { color: inherit; }
 #line { background: #2f5a4f; color: #f7f3ea; }
 #line .contact__note { color: rgba(247, 243, 234, .75); }
 #line .btn { background: #f7f3ea; color: #2f5a4f; }
-#line .btn:hover { background: #fff; }
+
+/* 「公式LINEに登録する」：カーソルを当てると、左から作品の3色が流れるように満ちる */
+.btn--main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color .4s var(--ease);
+}
+/* 文字は、色が満ちてから白に変える（途中で読めなくならないように） */
+.btn--main:hover, .btn--main:focus-visible { transition: color .4s var(--ease) .5s; }
+.btn--main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--c-art), var(--c-session) 50%, var(--c-house));
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .8s cubic-bezier(.65,0,.25,1);
+}
+.btn--main:hover,
+.btn--main:focus-visible { color: #fff; }
+#line .btn--main:hover,
+#line .btn--main:focus-visible { background: #f7f3ea; color: #fff; }
+.btn--main:hover::before,
+.btn--main:focus-visible::before { clip-path: inset(0 0 0 0); }
 
 /* 主宰ページ：大切にしていることは箱にせず、番号つきの文章に */
 .values { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 0; }
@@ -950,6 +974,7 @@ a { color: inherit; }
   .fv__scroll::after { animation: none; }
   .sig__stroke { stroke-dashoffset: 0; animation: none !important; }
   .line-float, .note-card__img > img { transition: none; }
+  .btn--main, .btn--main::before { transition: none; }
   .js .cycle .cycle__node,
   .js .cycle .cycle__center,
   .js .cycle .cycle__arrow { opacity: 1; animation: none !important; }
