@@ -71,7 +71,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css?v=20261204a">
+<link rel="stylesheet" href="/assets/style.css?v=20261209a">
 <script>document.documentElement.classList.add("js");(function(){{var r=document.documentElement,w=0;function f(){{if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh100",innerHeight+"px")}}f();addEventListener("resize",f)}})()</script>
 {"" if noindex else ga4_tag()}</head>
 <body>
@@ -173,6 +173,21 @@ def liver_card(l, r, photos_dir):
         </a>
         {tiktok_btn(l)}
       </li>'''
+
+
+def guide_faq_html():
+    """事務所提供のQ&A（data/faq_guide.json）を、よくある質問の形にする。トップと「所属について」で共通。"""
+    out = []
+    for it in load("faq_guide.json")["faq"]:
+        body = "".join(f"<p>{E(x)}</p>" for x in it["a"])
+        ck = it.get("check")
+        if ck:
+            body += (f'<div class="faq-check"><b>{E(ck["title"])}</b><ul>'
+                     + "".join(f"<li>{E(x)}</li>" for x in ck["items"]) + "</ul></div>")
+        if it.get("line"):
+            body += f'<div class="btns faq-btns">{line_btn("公式LINEで相談する")}</div>'
+        out.append(f'      <details><summary><span>{E(it["q"])}</span></summary><div class="d-body">{body}</div></details>')
+    return "\n".join(out)
 
 
 def news_list(news, livers_by_slug, r, limit=None):
@@ -377,6 +392,7 @@ def build_top(livers, news, r, photos_dir, preview):
         ("年齢の条件はありますか？", "所属のお申し込みは、満18歳以上の方が対象です。TikTok LIVEの利用条件も事前に確認します。"),
     ]
     faq_html = "\n".join(f'      <details><summary><span>{E(q)}</span></summary><div class="d-body">{E(a)}</div></details>' for q, a in faq)
+    faq_html += "\n" + guide_faq_html()
     flow = [("相談", "LINEで、知りたいことや今の配信状況をお送りください。"), ("ご連絡", "内容を確認し、担当者から面談の日程をご連絡します。"),
             ("面談", "配信の経験や目標、生活のペースをお聞きします。"), ("条件の確認", "支援内容・報酬・契約・退所の条件を一緒に確認します。"),
             ("活動スタート", "ご本人の意思で所属を決めてから、TikTok LIVE の準備を進めます。")]
@@ -482,9 +498,9 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/autoflow.js?v=20261204a"></script>
-<script src="/assets/lab-anim.js?v=20261204a"></script>
-<script src="/assets/lab-critters.js?v=20261204a"></script>
+<script src="/assets/autoflow.js?v=20261209a"></script>
+<script src="/assets/lab-anim.js?v=20261209a"></script>
+<script src="/assets/lab-critters.js?v=20261209a"></script>
 </body>
 </html>
 '''
@@ -890,6 +906,8 @@ def sync_join():
     s = re.sub(r"<header>.*?</header>", header("", bool(load("news.json")["news"]),
                                                any(l.get("pickup") for l in load("livers.json")["livers"])), s, count=1, flags=re.S)
     s = re.sub(r"<footer>.*?</footer>", footer(""), s, count=1, flags=re.S)
+    s = re.sub(r"<!-- FAQ-GUIDE -->.*?<!-- /FAQ-GUIDE -->",
+               lambda m: "<!-- FAQ-GUIDE -->\n" + guide_faq_html() + "\n      <!-- /FAQ-GUIDE -->", s, count=1, flags=re.S)
     fonts = re.search(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?', head("", "")).group(0)
     s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
                lambda m: fonts, s, count=1)
