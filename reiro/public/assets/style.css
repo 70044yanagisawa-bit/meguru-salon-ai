@@ -55,6 +55,9 @@ a { color: inherit; }
   display: block;
 }
 .art.is-loaded { background: none; }
+/* 主宰の写真（横長・人物が左寄り）を縦の枠に入れるとき、人物が真ん中に来るように */
+.profile__img > img,
+.page-hero__img > img { object-position: 38% 50%; }
 .art__ph {
   position: absolute;
   inset: 0;
