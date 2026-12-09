@@ -20,7 +20,7 @@
     };
     if (!src) return showPlaceholder();
     const img = new Image();
-    img.alt = '';
+    img.alt = fig.dataset.alt || ''; // 人物や作品の写真は data-alt に説明を入れる
     img.decoding = 'async';
     img.onload = () => {
       fig.appendChild(img);
