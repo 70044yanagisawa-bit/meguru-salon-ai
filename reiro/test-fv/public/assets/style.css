@@ -443,7 +443,7 @@ a { color: inherit; }
   .cycle__node--2 { left: 83%; }
   .cycle__node--3 { top: 84%; }
   .cycle__node--4 { left: 17%; }
-  .cycle__node small { font-size: 10px; letter-spacing: 0; }
+  .cycle__node small { font-size: 11px; line-height: 1.5; letter-spacing: 0; }
   .cycle__center { font-size: 16px; letter-spacing: 0.12em; }
 }
 
@@ -953,9 +953,15 @@ a:focus-visible, .btn:focus-visible {
   justify-content: center;
   color: #fff;
 }
-.btn--main:hover::before, .btn--main:focus-visible::before,
-.btn--main:hover::after, .btn--main:focus-visible::after { clip-path: inset(0 0 0 0); }
-#line .btn--main:hover, #line .btn--main:focus-visible { background: #f7f3ea; }
+.btn--main:focus-visible::before,
+.btn--main:focus-visible::after { clip-path: inset(0 0 0 0); }
+#line .btn--main:focus-visible { background: #f7f3ea; }
+/* スマホはタップのあと :hover が残るので、ホバーできる端末だけ色がつく */
+@media (hover: hover) {
+  .btn--main:hover::before,
+  .btn--main:hover::after { clip-path: inset(0 0 0 0); }
+  #line .btn--main:hover { background: #f7f3ea; }
+}
 
 /* 主宰ページ：大切にしていることは箱にせず、番号つきの文章に */
 .values { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 0; }
@@ -984,6 +990,11 @@ a:focus-visible, .btn:focus-visible {
 .page--service .head, .page--service .root, .page--service .beliefs, .page--service .beliefs__end { max-width: 860px; }
 .page--service .root { text-align: left; }
 .page--service .root__trunk::before, .page--service .root__base::before { left: 2em; }
+/* スマホは3本の枝が横いっぱいに並ぶので、幹の線と文字はまんなかにそろえる */
+@media (max-width: 600px) {
+  .page--service .root { text-align: center; }
+  .page--service .root__trunk::before, .page--service .root__base::before { left: 50%; }
+}
 .beliefs__end { text-align: left; }
 .svc .prose { max-width: 36em; }
 
@@ -1280,4 +1291,4 @@ a:focus-visible, .btn:focus-visible {
 }
 /* 紐の作品とロゴがかさならないように、文字を少し下げる */
 .fv--line .fv__inner { margin-top: clamp(80px, 16vh, 170px); }
-@media (max-width: 600px) { .fv--line .fv__inner { margin-top: 22vh; padding: 0 36px; } .fv--line .fv__logo-img { width: 70vw; } .hang { --w: clamp(62px, 19vw, 96px); } }
+@media (max-width: 600px) { .fv--line .fv__inner { margin-top: 22vh; padding: 0 36px; } .fv--line .fv__logo-img { width: 70vw; } .hang { --w: clamp(56px, 16vw, 88px); } .hang--saya { --w: clamp(50px, 14vw, 72px); } }
