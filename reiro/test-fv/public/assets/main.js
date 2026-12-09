@@ -55,57 +55,102 @@
       });
     });
 
-    // テスト：ポップ版。紐 → 作品が1枚ずつ降りてくる → 文字がぽんっと出る
-    const STRINGS_AT = 200; // 紐がのびはじめる（ms）
-    const CARD_AT = 1200;   // 1枚目が降りはじめる
-    const CARD_GAP = 450;   // 次の1枚まで
-    const TEXT_AT = 2400;   // 文字
+    // テスト版：紐がのびる → 作品が紐を伝って上から下へ流れていく → 文字。ときどき、さやちゃんが紐をすべり降りる
+    const ROPE_AT = 200;     // 紐がのびはじめる（ms）
+    const HANG_AT = 1600;    // 作品が出はじめる
+    const HANG_GAP = 350;    // 次の1枚まで
+    const TEXT_AT = 1800;    // 文字（本番と同じ出方）
+    const ZIP_FIRST = 7000;  // さやちゃんが最初にすべり降りてくるまで
+    const SPEED = 26;        // 作品が流れる速さ（px／秒）。小さいほどゆっくり
 
-    // 紐の形：画面の左上・右上の外から、まんなか上へ向かって、たるんだ線（2次ベジェ）
-    const svg = fv.querySelector('.pop-strings');
-    const curve = (side, w, h) => {
-      const sp = w < 600;
-      const p0 = { x: -0.04 * w, y: (sp ? 0.05 : 0.08) * h };
-      const p1 = { x: 0.24 * w, y: (sp ? 0.5 : 0.4) * h };
-      const p2 = { x: 0.5 * w, y: -0.03 * h };
-      if (side === 'r') [p0, p1, p2].forEach((p) => { p.x = w - p.x; });
-      return [p0, p1, p2];
-    };
-    const pointAt = ([p0, p1, p2], t) => {
-      const u = 1 - t;
-      return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y };
-    };
+    const svg = fv.querySelector('.rope');
+    const rope = fv.querySelector('.rope__line');
+    const hangs = [...fv.querySelectorAll('.hang')];
+    const zip = fv.querySelector('.zip');
+
+    // 紐の形：右上の外から、上のほうをゆるくたるみながら左へ、左のはしを下の外まで（3次ベジェ）。
+    // まんなかの文字にかからないように、上と左に寄せている
+    let pts = []; let lens = []; let total = 0;
     const layout = () => {
       const w = fv.clientWidth; const h = fv.clientHeight;
+      const sp = w < 600;
+      const P = sp
+        ? [[w + 90, 0], [0.4 * w, 0.14 * h], [-0.14 * w, 0.06 * h], [0.02 * w, h + 160]]
+        : [[w + 120, 0.02 * h], [0.55 * w, 0.13 * h], [0.04 * w, -0.08 * h], [0.08 * w, h + 220]];
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      ['l', 'r'].forEach((side) => {
-        const [p0, p1, p2] = curve(side, w, h);
-        fv.querySelectorAll(`.pop-string--${side}`).forEach((path) => {
-          path.setAttribute('d', `M${p0.x} ${p0.y} Q${p1.x} ${p1.y} ${p2.x} ${p2.y}`);
-        });
-      });
-      fv.querySelectorAll('.pop-card').forEach((card) => {
-        const pt = pointAt(curve(card.dataset.side, w, h), Number(card.dataset.t));
-        card.style.left = `${pt.x}px`;
-        card.style.top = `${pt.y + 4}px`; // せんたくばさみが紐にかかる位置
-      });
+      rope.setAttribute('d', `M${P[0]} C${P[1]} ${P[2]} ${P[3]}`);
+      // 長さで等間隔に動かせるように、線の上の点を細かく取っておく
+      pts = []; lens = [0]; total = 0;
+      for (let i = 0; i <= 400; i++) {
+        const t = i / 400; const u = 1 - t;
+        const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+        const x = k[0] * P[0][0] + k[1] * P[1][0] + k[2] * P[2][0] + k[3] * P[3][0];
+        const y = k[0] * P[0][1] + k[1] * P[1][1] + k[2] * P[2][1] + k[3] * P[3][1];
+        if (i) { const [px, py] = pts[i - 1]; total += Math.hypot(x - px, y - py); lens.push(total); }
+        pts.push([x, y]);
+      }
+    };
+    // 紐の上、はしから d（px）のところの座標
+    const pointAt = (d) => {
+      d = ((d % total) + total) % total;
+      let lo = 0; let hi = lens.length - 1;
+      while (lo < hi - 1) { const m = (lo + hi) >> 1; if (lens[m] < d) lo = m; else hi = m; }
+      const f = (d - lens[lo]) / ((lens[hi] - lens[lo]) || 1);
+      return [pts[lo][0] + (pts[hi][0] - pts[lo][0]) * f, pts[lo][1] + (pts[hi][1] - pts[lo][1]) * f];
+    };
+    const place = (el, d) => {
+      const [x, y] = pointAt(d);
+      el.style.transform = `translate(${(x - el.offsetWidth / 2).toFixed(1)}px, ${y.toFixed(1)}px)`;
     };
     layout();
     window.addEventListener('resize', layout);
 
+    // 作品は紐の上に等間隔。最初の1枚は画面に入ったあたりから
+    let dist = 0;
+    const startAt = (i) => total * (0.12 + i / hangs.length);
+    const placeAll = () => hangs.forEach((el, i) => place(el, startAt(i) + dist));
+    placeAll();
+
     const at = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
-    at(STRINGS_AT).then(() => fv.classList.add('is-strings'));
-    fv.querySelectorAll('.pop-card').forEach((card, i) => {
-      at(CARD_AT + i * CARD_GAP).then(() => card.classList.add('is-on'));
-    });
+    at(ROPE_AT).then(() => fv.classList.add('is-rope'));
+    hangs.forEach((el, i) => at(HANG_AT + i * HANG_GAP).then(() => el.classList.add('is-on')));
     at(TEXT_AT).then(() => fv.classList.add('is-text'));
 
-    /* ---------- スクロールすると、あとからついてくる、さや ---------- */
+    if (!reduceMotion) {
+      // さやちゃん：ときどき、紐の右上から左下まで、すーっとすべり降りてくる
+      let zipStart = null; const ZIP_TIME = 9000;
+      const nextZip = (ms) => setTimeout(() => { zipStart = performance.now(); zip.classList.add('is-on'); }, ms);
+      if (zip) nextZip(ZIP_FIRST);
+
+      let last = performance.now();
+      const loop = (now) => {
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        dist += SPEED * dt;
+        placeAll();
+        if (zip && zipStart !== null) {
+          const p = (now - zipStart) / ZIP_TIME;
+          if (p >= 1) {
+            zip.classList.remove('is-on'); zipStart = null;
+            nextZip(12000 + Math.random() * 8000); // 次は12〜20秒後
+          } else {
+            const e = p * p * (3 - 2 * p); // はじめはそっと、途中は速く、最後はゆっくり
+            place(zip, e * (total - 1));
+          }
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    /* ---------- スクロールすると、あとからついてくる、さやちゃん ---------- */
     const buddy = document.querySelector('.buddy');
     if (buddy) {
-      at(TEXT_AT + 1200).then(() => buddy.classList.add('is-show'));
+      // FVを少しスクロールしてから出てくる（FVの紐の作品とかさならないように）
+      const showBuddy = () => buddy.classList.toggle('is-show', window.scrollY > window.innerHeight * 0.5);
+      window.addEventListener('scroll', showBuddy, { passive: true });
+      showBuddy();
       if (!reduceMotion) {
-        let shown = window.scrollY; // さやが「いる」と思っている位置（少し遅れて本当の位置を追う）
+        let shown = window.scrollY; // さやちゃんが「いる」と思っている位置（少し遅れて本当の位置を追う）
         const tick = () => {
           const y = window.scrollY;
           shown += (y - shown) * 0.06;
@@ -114,7 +159,6 @@
           const moving = Math.abs(off) > 3;
           buddy.style.transform = `translateY(${off.toFixed(1)}px)`;
           buddy.classList.toggle('is-moving', moving);
-          // 追いかける向きに、少しかたむく
           buddy.style.setProperty('--tilt', `${moving ? (off < 0 ? 8 : -8) : 0}deg`);
           requestAnimationFrame(tick);
         };

@@ -8,7 +8,7 @@
   <meta name="description" content="Re:iro（リイロ）主宰・さや。厚塗りの絵「あなたを想い出すアート」、感性解放セッション、長野の古民家リトリートを行っています。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400&family=Zen+Maru+Gothic:wght@500;700&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -44,44 +44,52 @@
     ファイルがない間は、data-label の仮の枠が出ます。置く写真は ../写真リスト.md を参照。
   -->
 
-  <!-- ========== FV（テスト：ポップ版） ==========
-       左上と右上から紐がのびて、さやの作品が上からゆっくり降りてきて紐に下がり、ぴょこぴょこ揺れる。
+  <!-- ========== FV（テスト） ==========
+       背景・文字は本番と同じ。右上から左下へ茶色い紐が1本のびて、作品がその紐を伝って上から下へゆっくり流れていく。
+       ときどき、noteのさやのイラストを切り抜いた「さやちゃん」が紐をすべり降りてくる。
        作品写真は data-img のパスに置くと表示されます（ないあいだは仮の枠）。 -->
-  <section class="fv fv--pop" aria-label="Re:iro">
-    <div class="pop-dots" aria-hidden="true"></div>
-
-    <svg class="pop-strings" aria-hidden="true">
-      <path class="pop-string pop-string--l" pathLength="1" />
-      <path class="pop-string pop-string--l pop-string--twist" pathLength="1" />
-      <path class="pop-string pop-string--r" pathLength="1" />
-      <path class="pop-string pop-string--r pop-string--twist" pathLength="1" />
+  <section class="fv fv--line" aria-label="Re:iro">
+    <svg class="rope" aria-hidden="true">
+      <path class="rope__line" pathLength="1" />
     </svg>
 
-    <!-- data-side：どちらの紐か ／ data-t：紐のどのあたりに下げるか（0＝端、1＝まんなか） -->
-    <div class="pop-cards" aria-hidden="true">
-      <div class="pop-card" data-side="l" data-t="0.3" style="--n:0;--c:var(--pop-pink)">
-        <div class="pop-card__drop"><div class="pop-card__swing">
-          <span class="pop-card__pin"></span>
-          <figure class="art pop-card__art" data-img="assets/img/art/fv-01.jpg" data-label="さやの作品 1"></figure>
-        </div></div>
-      </div>
-      <div class="pop-card" data-side="r" data-t="0.28" style="--n:1;--c:var(--pop-sky)">
-        <div class="pop-card__drop"><div class="pop-card__swing">
-          <span class="pop-card__pin"></span>
-          <figure class="art pop-card__art" data-img="assets/img/art/fv-02.jpg" data-label="さやの作品 2"></figure>
-        </div></div>
-      </div>
-      <div class="pop-card" data-side="l" data-t="0.68" style="--n:2;--c:var(--pop-yellow)">
-        <div class="pop-card__drop"><div class="pop-card__swing">
-          <span class="pop-card__pin"></span>
-          <figure class="art pop-card__art" data-img="assets/img/art/fv-03.jpg" data-label="さやの作品 3"></figure>
-        </div></div>
-      </div>
-      <div class="pop-card" data-side="r" data-t="0.66" style="--n:3;--c:var(--pop-mint)">
-        <div class="pop-card__drop"><div class="pop-card__swing">
-          <span class="pop-card__pin"></span>
-          <figure class="art pop-card__art" data-img="assets/img/art/fv-04.jpg" data-label="さやの作品 4"></figure>
-        </div></div>
+    <div class="hangs" aria-hidden="true">
+        <div class="hang" style="--n:0">
+          <div class="hang__drop"><div class="hang__swing">
+            <span class="hang__pin"></span>
+            <figure class="art hang__art" data-img="assets/img/art/fv-01.jpg" data-label="作品写真 FV-01"></figure>
+          </div></div>
+        </div>
+        <div class="hang" style="--n:1">
+          <div class="hang__drop"><div class="hang__swing">
+            <span class="hang__pin"></span>
+            <figure class="art hang__art" data-img="assets/img/art/fv-02.jpg" data-label="作品写真 FV-02"></figure>
+          </div></div>
+        </div>
+        <div class="hang" style="--n:2">
+          <div class="hang__drop"><div class="hang__swing">
+            <span class="hang__pin"></span>
+            <figure class="art hang__art" data-img="assets/img/art/fv-03.jpg" data-label="作品写真 FV-03"></figure>
+          </div></div>
+        </div>
+        <div class="hang" style="--n:3">
+          <div class="hang__drop"><div class="hang__swing">
+            <span class="hang__pin"></span>
+            <figure class="art hang__art" data-img="assets/img/art/fv-04.jpg" data-label="作品写真 FV-04"></figure>
+          </div></div>
+        </div>
+        <div class="hang" style="--n:4">
+          <div class="hang__drop"><div class="hang__swing">
+            <span class="hang__pin"></span>
+            <figure class="art hang__art" data-img="assets/img/art/fv-05.jpg" data-label="作品写真 FV-05"></figure>
+          </div></div>
+        </div>
+      <!-- 紐をすべり降りる、さやちゃん -->
+      <div class="zip">
+        <div class="zip__body">
+          <span class="zip__grip"></span>
+          <img src="assets/img/saya-cut.webp" alt="" width="403" height="600">
+        </div>
       </div>
     </div>
 
@@ -90,15 +98,15 @@
       <h1 class="fv__logo">
         <img class="fv__logo-img" src="assets/img/logo.svg" width="427" height="70" alt="Re:iro（リイロ）">
       </h1>
-      <img class="pop-sig" src="assets/img/signature.webp" alt="" width="300" height="100">
+      <img class="fv__sig-img" src="assets/img/signature.webp" alt="" width="300" height="100">
       <p class="fv__copy" data-split>もう一度、わたしの色で。</p>
       <p class="fv__sub">自分に還り、自分の色で人生を描く。</p>
     </div>
   </section>
 
-  <!-- スクロールすると、あとからついてくる、さや（noteのイラスト） -->
+  <!-- スクロールすると、あとからついてくる、さやちゃん -->
   <div class="buddy" aria-hidden="true">
-    <div class="buddy__hop"><img src="assets/img/saya-chara.webp" alt="" width="400" height="400"></div>
+    <div class="buddy__hop"><img src="assets/img/saya-cut.webp" alt="" width="403" height="600"></div>
   </div>
 
   <main>
