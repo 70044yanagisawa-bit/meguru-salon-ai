@@ -121,6 +121,43 @@
     targets.forEach((el) => io.observe(el));
   }
 
+  /* ---------- メニュー（ハンバーガー） ---------- */
+  const menuBtn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('menu');
+  if (menuBtn && menu) {
+    const root = document.documentElement;
+    const label = menuBtn.querySelector('.menu-btn__label');
+    const links = [...menu.querySelectorAll('a')];
+    // いまいるページに印をつける
+    const here = location.pathname.split('/').pop() || 'index.html';
+    links.forEach((a) => {
+      const href = a.getAttribute('href');
+      if (href === here) a.setAttribute('aria-current', 'page');
+    });
+    const setOpen = (open) => {
+      root.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      label.textContent = open ? 'とじる' : 'メニュー';
+      if (open) links[0].focus({ preventScroll: true });
+    };
+    setOpen(false);
+    menuBtn.addEventListener('click', () => setOpen(!root.classList.contains('menu-open')));
+    // リンクを押したら閉じる（同じページ内の移動も含む）
+    links.forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (!root.classList.contains('menu-open')) return;
+      if (e.key === 'Escape') { setOpen(false); menuBtn.focus(); }
+      // Tab でメニューの外へ出ないように
+      if (e.key === 'Tab') {
+        const items = [menuBtn, ...links];
+        const i = items.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+      }
+    });
+  }
+
   /* ---------- 公式LINEボタン：FVを過ぎたら出し、最後のLINEセクションでは隠す ---------- */
   const lineBtn = document.querySelector('.line-float');
   const lineSec = document.querySelector('#line');

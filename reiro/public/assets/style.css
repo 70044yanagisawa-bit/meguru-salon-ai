@@ -1022,6 +1022,92 @@ a:focus-visible, .btn:focus-visible {
 .flow .is-key::before { margin-top: -6px; }
 .flow .is-key { margin-top: 10px; }
 
+/* ---------- メニュー（ハンバーガー） ---------- */
+
+.menu-btn {
+  position: fixed;
+  top: clamp(12px, 2vw, 22px);
+  right: clamp(12px, 2vw, 28px);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgba(255, 254, 251, .92);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background .3s, border-color .3s;
+}
+.menu-btn:hover { border-color: var(--gold-1); }
+.menu-btn__bars,
+.menu-btn__bars::before,
+.menu-btn__bars::after {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  transition: transform .4s var(--ease), background .2s;
+}
+.menu-btn__bars { position: relative; margin-top: 8px; }
+.menu-btn__bars::before, .menu-btn__bars::after { content: ""; position: absolute; left: 0; }
+.menu-btn__bars::before { top: -6px; }
+.menu-btn__bars::after { top: 6px; }
+.menu-btn__label { font-size: 10px; line-height: 1; letter-spacing: 0.04em; }
+/* 開いているときは × に */
+.menu-open .menu-btn__bars { background: transparent; }
+.menu-open .menu-btn__bars::before { transform: translateY(6px) rotate(45deg); }
+.menu-open .menu-btn__bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* トップページは、オープニングの間はボタンを控えめに出す */
+.js .page-home .menu-btn { animation: fadeIn 1.6s var(--ease) 4.6s both; }
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 96px 24px 40px;
+  overflow-y: auto;
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s var(--ease), visibility 0s linear .5s;
+}
+.menu-open .menu { opacity: 1; visibility: visible; transition: opacity .5s var(--ease), visibility 0s; }
+.menu-open, .menu-open body { overflow: hidden; }
+.menu__inner { width: min(420px, 100%); }
+.menu__list { list-style: none; margin: 0; padding: 0; }
+.menu__list > li { border-bottom: 1px solid var(--line); }
+.menu__list > li > a {
+  display: block;
+  padding: 16px 4px;
+  font-size: clamp(18px, 2.2vw, 21px);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.menu__list a:hover { color: var(--gold-2); }
+.menu__list a[aria-current="page"] { color: var(--gold-2); }
+.menu__list a[aria-current="page"]::after { content: "　いまのページ"; font-size: 12px; color: var(--ink-soft); }
+.menu__list small { margin-left: .6em; font-size: 12px; color: var(--ink-soft); }
+.menu__sub { list-style: none; display: flex; gap: 20px; margin: -6px 0 0; padding: 0 4px 16px; font-size: 14px; }
+.menu__sub a { text-decoration: none; }
+.menu__sub .is-art { color: var(--c-art); }
+.menu__sub .is-session { color: var(--c-session); }
+.menu__sub .is-house { color: var(--c-house); }
+.menu__line { width: 100%; margin-top: 32px; background: var(--line-green); color: #f7f3ea; }
+.menu__line:hover { background: #24463d; }
+
+/* メニューのボタンと、2・3ページ目のロゴの帯が重ならないように */
+.page-bar { padding-right: 96px; }
+
 /* ---------- 動きを減らす設定 ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1037,6 +1123,8 @@ a:focus-visible, .btn:focus-visible {
   .sig__stroke { stroke-dashoffset: 0; animation: none !important; }
   .line-float, .note-card__img > img { transition: none; }
   .btn--main, .btn--main::before { transition: none; }
+  .js .page-home .menu-btn { animation: none; }
+  .menu, .menu-btn__bars, .menu-btn__bars::before, .menu-btn__bars::after { transition: none; }
   .js .cycle .cycle__node,
   .js .cycle .cycle__center,
   .js .cycle .cycle__arrow { opacity: 1; animation: none !important; }

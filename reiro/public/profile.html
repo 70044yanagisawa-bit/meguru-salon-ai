@@ -13,6 +13,31 @@
 </head>
 <body class="page">
 
+  <!-- ========== メニュー（3ページ共通。いつでも右上から開ける） ========== -->
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-btn__bars" aria-hidden="true"></span>
+    <span class="menu-btn__label">メニュー</span>
+  </button>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="メニュー">
+    <nav class="menu__inner" aria-label="サイト内">
+      <ul class="menu__list">
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="index.html#world">Re:iro の世界観</a></li>
+        <li>
+          <a href="service.html">3つの届け方</a>
+          <ul class="menu__sub">
+            <li><a href="service.html#art" class="is-art">アート</a></li>
+            <li><a href="service.html#session" class="is-session">セッション</a></li>
+            <li><a href="service.html#house" class="is-house">古民家</a></li>
+          </ul>
+        </li>
+        <li><a href="profile.html">主宰について</a></li>
+        <li><a href="https://note.com/sayaartist" target="_blank" rel="noopener">note<small>（別のサイトが開きます）</small></a></li>
+      </ul>
+      <a class="btn menu__line" href="#line">公式LINEに登録する</a>
+    </nav>
+  </div>
+
   <!--
     主宰についての詳しいページ（2ページ目）。
     〔記入待ち〕のところを、クライアントからいただいた文章に差し替えます。
@@ -21,7 +46,6 @@
 
   <header class="page-bar">
     <a class="page-bar__logo" href="index.html"><img src="assets/img/logo.svg" width="427" height="70" alt="Re:iro（リイロ） トップへ"></a>
-    <a class="page-bar__back" href="index.html">トップへ戻る</a>
   </header>
 
   <main>
