@@ -120,4 +120,19 @@
     }, { rootMargin: '0px 0px -12% 0px' });
     targets.forEach((el) => io.observe(el));
   }
+
+  /* ---------- 循環の図：ほぼ全体が見えてから、1 から順に出す ---------- */
+  const cycle = document.querySelector('.cycle');
+  if (cycle) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      cycle.classList.add('is-in');
+    } else {
+      const cio = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { cycle.classList.add('is-in'); cio.disconnect(); }
+        });
+      }, { threshold: 0.55 });
+      cio.observe(cycle);
+    }
+  }
 })();

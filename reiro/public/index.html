@@ -104,13 +104,23 @@
       </ul>
       <p class="world__line reveal">内側に還ることで、感性がひらき、<br class="sp">人生が動き出す。</p>
 
-      <div class="cycle reveal" role="img" aria-label="Re:iro の循環：1 還る、2 想い出す、3 ひらく、4 描く。中心に、わたしの色。">
+      <div class="cycle" role="img" aria-label="Re:iro の循環：1 還る、2 想い出す、3 ひらく、4 描く。中心に、わたしの色。">
+        <!-- 1 → 矢印 → 2 → 矢印 … の順に出る。点線は、下の太い線（マスク）が伸びるのに合わせて見えていく -->
         <svg class="cycle__ring" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="36" />
-          <g class="cycle__arrow" transform="translate(75.46 24.54) rotate(45)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
-          <g class="cycle__arrow" transform="translate(75.46 75.46) rotate(135)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
-          <g class="cycle__arrow" transform="translate(24.54 75.46) rotate(225)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
-          <g class="cycle__arrow" transform="translate(24.54 24.54) rotate(315)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
+          <defs>
+            <mask id="cycArc1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path class="cycle__draw cycle__draw--1" pathLength="1" d="M65.78 17.64 A36 36 0 0 1 82.36 34.22" /></mask>
+            <mask id="cycArc2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path class="cycle__draw cycle__draw--2" pathLength="1" d="M82.36 65.78 A36 36 0 0 1 65.78 82.36" /></mask>
+            <mask id="cycArc3" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path class="cycle__draw cycle__draw--3" pathLength="1" d="M34.22 82.36 A36 36 0 0 1 17.64 65.78" /></mask>
+            <mask id="cycArc4" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path class="cycle__draw cycle__draw--4" pathLength="1" d="M17.64 34.22 A36 36 0 0 1 34.22 17.64" /></mask>
+          </defs>
+          <path class="cycle__arc" d="M65.78 17.64 A36 36 0 0 1 82.36 34.22" mask="url(#cycArc1)" />
+          <g class="cycle__arrow cycle__arrow--1" transform="translate(75.46 24.54) rotate(45)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
+          <path class="cycle__arc" d="M82.36 65.78 A36 36 0 0 1 65.78 82.36" mask="url(#cycArc2)" />
+          <g class="cycle__arrow cycle__arrow--2" transform="translate(75.46 75.46) rotate(135)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
+          <path class="cycle__arc" d="M34.22 82.36 A36 36 0 0 1 17.64 65.78" mask="url(#cycArc3)" />
+          <g class="cycle__arrow cycle__arrow--3" transform="translate(24.54 75.46) rotate(225)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
+          <path class="cycle__arc" d="M17.64 34.22 A36 36 0 0 1 34.22 17.64" mask="url(#cycArc4)" />
+          <g class="cycle__arrow cycle__arrow--4" transform="translate(24.54 24.54) rotate(315)"><path d="M-1.5 -1.1 L0 0 L-1.5 1.1" /></g>
         </svg>
         <p class="cycle__center">わたしの色</p>
         <div class="cycle__node cycle__node--1"><span class="cycle__no">1</span><b>還る</b><small>本来の自分に戻る</small></div>

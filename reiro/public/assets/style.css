@@ -369,7 +369,8 @@ a { color: inherit; }
   margin: clamp(56px, 8vw, 96px) auto 0;
 }
 .cycle__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cycle__ring circle { fill: none; stroke: var(--gold-1); stroke-width: 0.25; stroke-dasharray: 0.8 1.2; }
+.cycle__arc { fill: none; stroke: var(--gold-1); stroke-width: 0.25; stroke-dasharray: 0.8 1.2; }
+.cycle__draw { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .cycle__arrow path { fill: none; stroke: var(--gold-2); stroke-width: 0.35; stroke-linecap: round; stroke-linejoin: round; }
 
 .cycle__center {
@@ -421,6 +422,33 @@ a { color: inherit; }
   letter-spacing: 0.04em;
   color: var(--ink-soft);
 }
+
+/* 出方：1 → 矢印が伸びる → 2 → 矢印 → 3 → 矢印 → 4 → 矢印 → 中心の「わたしの色」
+   1ステップの間隔は --cyc-step で調整 */
+.cycle { --cyc-step: 1.15s; }
+.js .cycle .cycle__node,
+.js .cycle .cycle__center,
+.js .cycle .cycle__arrow { opacity: 0; }
+.js .cycle .cycle__draw { stroke-dashoffset: 1; }
+.js .cycle.is-in .cycle__node {
+  animation: cycNode 1s var(--ease) calc(var(--cyc-step) * var(--n)) both;
+}
+.js .cycle.is-in .cycle__draw {
+  animation: cycDraw 0.85s cubic-bezier(.45,.05,.55,.95) calc(var(--cyc-step) * var(--n) + 0.45s) both;
+}
+.js .cycle.is-in .cycle__arrow {
+  animation: cycArrow 0.45s var(--ease) calc(var(--cyc-step) * var(--n) + 0.85s) both;
+}
+.js .cycle.is-in .cycle__center {
+  animation: cycNode 1.4s var(--ease) calc(var(--cyc-step) * 4 + 0.2s) both;
+}
+.cycle__node--1, .cycle__draw--1, .cycle__arrow--1 { --n: 0; }
+.cycle__node--2, .cycle__draw--2, .cycle__arrow--2 { --n: 1; }
+.cycle__node--3, .cycle__draw--3, .cycle__arrow--3 { --n: 2; }
+.cycle__node--4, .cycle__draw--4, .cycle__arrow--4 { --n: 3; }
+@keyframes cycNode { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+@keyframes cycDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cycArrow { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 600px) {
   .words { gap: 8px; flex-wrap: nowrap; }
@@ -578,4 +606,8 @@ a { color: inherit; }
   .js .fv__scroll { opacity: 1; animation: none !important; }
   .fv__scroll::after { animation: none; }
   .sig__stroke { stroke-dashoffset: 0; animation: none !important; }
+  .js .cycle .cycle__node,
+  .js .cycle .cycle__center,
+  .js .cycle .cycle__arrow { opacity: 1; animation: none !important; }
+  .js .cycle .cycle__draw { stroke-dashoffset: 0; animation: none !important; }
 }
