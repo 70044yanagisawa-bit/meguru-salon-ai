@@ -112,7 +112,20 @@ a { color: inherit; }
   pointer-events: none;
   transition: opacity 1.6s var(--ease), filter 1.6s var(--ease);
 }
-.fv__sig svg { width: min(760px, 94vw); height: auto; overflow: visible; }
+.fv__sig svg {
+  width: min(760px, 94vw);
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 50%;
+}
+/* 書き終えたら、ロゴの下の枠（.fv__sig-slot）へ小さくなって移る。位置はJSが計算 */
+.fv.is-sig-move .fv__sig svg { transition: transform 2s cubic-bezier(.65,0,.25,1); }
+
+.fv__sig-slot {
+  width: min(300px, 64vw);
+  aspect-ratio: 1560 / 400;
+  margin: 14px auto 0;
+}
 .sig__stroke {
   fill: none;
   stroke: #fff;
@@ -125,8 +138,6 @@ a { color: inherit; }
 .fv.is-sig .sig__stroke--1 { animation: write 0.9s cubic-bezier(.45,.05,.55,.95) forwards; }
 .fv.is-sig .sig__stroke--2 { animation: write 2.1s cubic-bezier(.45,.05,.55,.95) 1.05s forwards; }
 @keyframes write { to { stroke-dashoffset: 0; } }
-/* 書き終わったら、ふわっと消えて作品とロゴへ */
-.fv.is-sig-out .fv__sig { opacity: 0; filter: blur(6px); }
 .no-js .fv__sig, html:not(.js) .fv__sig { display: none; }
 
 /* じわーっとフェードイン（1枚ずつ） */
@@ -160,7 +171,7 @@ a { color: inherit; }
 }
 
 .fv__copy {
-  margin-top: 2.2em;
+  margin-top: 1.2em;
   font-size: clamp(20px, 2.4vw, 30px);
   line-height: 1.6;
   letter-spacing: 0.22em;
@@ -566,5 +577,5 @@ a { color: inherit; }
   .js .fv__sub,
   .js .fv__scroll { opacity: 1; animation: none !important; }
   .fv__scroll::after { animation: none; }
-  .fv__sig { display: none; }
+  .sig__stroke { stroke-dashoffset: 0; animation: none !important; }
 }

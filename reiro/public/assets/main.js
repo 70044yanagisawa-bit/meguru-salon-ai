@@ -1,7 +1,7 @@
 /*
  * Re:iro
  * 1. 作品写真の読み込み（data-img に写真があれば表示、なければ仮の枠）
- * 2. FV：サインを書く → 作品写真が1枚ずつ、じわーっとフェードイン → 文字が浮かぶ
+ * 2. FV：サインを書く → ロゴの下へ小さく収まる → 作品写真が1枚ずつ、じわーっとフェードイン → 文字が浮かぶ
  * 3. スクロールで、各セクションがじわっと出る
  */
 (() => {
@@ -55,11 +55,26 @@
       });
     });
 
-    // オープニング：サインを書く（約3.2秒）→ ふわっと消える → 作品写真 → 文字
-    const SIG_OUT = 3900; // サインが消えはじめるタイミング（ms）
-    const START = 4300;   // 作品写真の1枚目が出はじめるまで（ms）
-    const STAGGER = 1100; // 次の1枚までの間隔（ms）
-    const TEXT_AT = 5000; // 文字が出はじめるタイミング（ms）
+    // オープニング：サインを書く（約3.2秒）→ ロゴの下へ小さく収まる → 作品写真 → 文字
+    const SIG_MOVE = 3500; // サインがロゴの下へ動きはじめるタイミング（ms）
+    const START = 4300;    // 作品写真の1枚目が出はじめるまで（ms）
+    const STAGGER = 1100;  // 次の1枚までの間隔（ms）
+    const TEXT_AT = 4600;  // 文字が出はじめるタイミング（ms）
+
+    const sigSvg = fv.querySelector('.fv__sig svg');
+    const slot = fv.querySelector('.fv__sig-slot');
+    // サインを、ロゴの下の枠にぴったり重なる位置・大きさへ
+    const placeSig = () => {
+      if (!sigSvg || !slot) return;
+      sigSvg.style.transform = 'none';
+      const a = sigSvg.getBoundingClientRect();
+      const b = slot.getBoundingClientRect();
+      const k = b.width / a.width;
+      const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+      const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      sigSvg.style.transform = `translate(${dx}px, ${dy}px) scale(${k})`;
+    };
+    let sigPlaced = false;
 
     // サインの画像を読み込んでから書きはじめる
     const sigReady = new Promise((resolve) => {
@@ -69,10 +84,18 @@
       setTimeout(resolve, 2500); // 読み込みが遅いときも先へ進む
     });
     const at = (ms) => sigReady.then(() => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms)));
-    if (!reduceMotion) {
+    if (reduceMotion) {
+      placeSig(); sigPlaced = true;
+    } else {
       sigReady.then(() => requestAnimationFrame(() => fv.classList.add('is-sig')));
-      at(SIG_OUT).then(() => fv.classList.add('is-sig-out'));
+      at(SIG_MOVE).then(() => {
+        fv.classList.add('is-sig-move');
+        placeSig(); sigPlaced = true;
+        // 動き終わったら、画面サイズが変わってもすぐ追従するようにアニメーションを外す
+        setTimeout(() => fv.classList.remove('is-sig-move'), 2100);
+      });
     }
+    window.addEventListener('resize', () => { if (sigPlaced) placeSig(); });
 
     fv.querySelectorAll('.fv__art').forEach((fig, i) => {
       const wait = at(START + i * STAGGER);
