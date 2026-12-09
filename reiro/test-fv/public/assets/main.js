@@ -55,54 +55,72 @@
       });
     });
 
-    // オープニング：サインを書く（約3.2秒）→ ロゴの下へ小さく収まる → 作品写真 → 文字
-    const SIG_MOVE = 3500; // サインがロゴの下へ動きはじめるタイミング（ms）
-    const START = 4300;    // 作品写真の1枚目が出はじめるまで（ms）
-    const STAGGER = 1100;  // 次の1枚までの間隔（ms）
-    const TEXT_AT = 4600;  // 文字が出はじめるタイミング（ms）
+    // テスト：ポップ版。紐 → 作品が1枚ずつ降りてくる → 文字がぽんっと出る
+    const STRINGS_AT = 200; // 紐がのびはじめる（ms）
+    const CARD_AT = 1200;   // 1枚目が降りはじめる
+    const CARD_GAP = 450;   // 次の1枚まで
+    const TEXT_AT = 2400;   // 文字
 
-    const sigSvg = fv.querySelector('.fv__sig svg');
-    const slot = fv.querySelector('.fv__sig-slot');
-    // サインを、ロゴの下の枠にぴったり重なる位置・大きさへ
-    const placeSig = () => {
-      if (!sigSvg || !slot) return;
-      sigSvg.style.transform = 'none';
-      const a = sigSvg.getBoundingClientRect();
-      const b = slot.getBoundingClientRect();
-      const k = b.width / a.width;
-      const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
-      const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
-      sigSvg.style.transform = `translate(${dx}px, ${dy}px) scale(${k})`;
+    // 紐の形：画面の左上・右上の外から、まんなか上へ向かって、たるんだ線（2次ベジェ）
+    const svg = fv.querySelector('.pop-strings');
+    const curve = (side, w, h) => {
+      const sp = w < 600;
+      const p0 = { x: -0.04 * w, y: (sp ? 0.05 : 0.08) * h };
+      const p1 = { x: 0.24 * w, y: (sp ? 0.5 : 0.4) * h };
+      const p2 = { x: 0.5 * w, y: -0.03 * h };
+      if (side === 'r') [p0, p1, p2].forEach((p) => { p.x = w - p.x; });
+      return [p0, p1, p2];
     };
-    let sigPlaced = false;
-
-    // サインの画像を読み込んでから書きはじめる
-    const sigReady = new Promise((resolve) => {
-      const img = new Image();
-      img.onload = img.onerror = resolve;
-      img.src = 'assets/img/signature.webp';
-      setTimeout(resolve, 2500); // 読み込みが遅いときも先へ進む
-    });
-    const at = (ms) => sigReady.then(() => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms)));
-    if (reduceMotion) {
-      placeSig(); sigPlaced = true;
-    } else {
-      sigReady.then(() => requestAnimationFrame(() => fv.classList.add('is-sig')));
-      at(SIG_MOVE).then(() => {
-        fv.classList.add('is-sig-move');
-        placeSig(); sigPlaced = true;
-        // 動き終わったら、画面サイズが変わってもすぐ追従するようにアニメーションを外す
-        setTimeout(() => fv.classList.remove('is-sig-move'), 2100);
+    const pointAt = ([p0, p1, p2], t) => {
+      const u = 1 - t;
+      return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y };
+    };
+    const layout = () => {
+      const w = fv.clientWidth; const h = fv.clientHeight;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      ['l', 'r'].forEach((side) => {
+        const [p0, p1, p2] = curve(side, w, h);
+        fv.querySelectorAll(`.pop-string--${side}`).forEach((path) => {
+          path.setAttribute('d', `M${p0.x} ${p0.y} Q${p1.x} ${p1.y} ${p2.x} ${p2.y}`);
+        });
       });
-    }
-    window.addEventListener('resize', () => { if (sigPlaced) placeSig(); });
+      fv.querySelectorAll('.pop-card').forEach((card) => {
+        const pt = pointAt(curve(card.dataset.side, w, h), Number(card.dataset.t));
+        card.style.left = `${pt.x}px`;
+        card.style.top = `${pt.y + 4}px`; // せんたくばさみが紐にかかる位置
+      });
+    };
+    layout();
+    window.addEventListener('resize', layout);
 
-    fv.querySelectorAll('.fv__art').forEach((fig, i) => {
-      const wait = at(START + i * STAGGER);
-      // 時間になって、写真の読み込みも終わったら出す
-      Promise.all([wait, loaded.get(fig)]).then(() => fig.classList.add('is-on'));
+    const at = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+    at(STRINGS_AT).then(() => fv.classList.add('is-strings'));
+    fv.querySelectorAll('.pop-card').forEach((card, i) => {
+      at(CARD_AT + i * CARD_GAP).then(() => card.classList.add('is-on'));
     });
     at(TEXT_AT).then(() => fv.classList.add('is-text'));
+
+    /* ---------- スクロールすると、あとからついてくる、さや ---------- */
+    const buddy = document.querySelector('.buddy');
+    if (buddy) {
+      at(TEXT_AT + 1200).then(() => buddy.classList.add('is-show'));
+      if (!reduceMotion) {
+        let shown = window.scrollY; // さやが「いる」と思っている位置（少し遅れて本当の位置を追う）
+        const tick = () => {
+          const y = window.scrollY;
+          shown += (y - shown) * 0.06;
+          const max = window.innerHeight * 0.4;
+          const off = Math.max(-max, Math.min(max, shown - y));
+          const moving = Math.abs(off) > 3;
+          buddy.style.transform = `translateY(${off.toFixed(1)}px)`;
+          buddy.classList.toggle('is-moving', moving);
+          // 追いかける向きに、少しかたむく
+          buddy.style.setProperty('--tilt', `${moving ? (off < 0 ? 8 : -8) : 0}deg`);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
   }
 
   /* ---------- スクロールで出す ---------- */

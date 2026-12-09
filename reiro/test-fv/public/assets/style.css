@@ -1130,3 +1130,216 @@ a:focus-visible, .btn:focus-visible {
   .js .cycle .cycle__arrow { opacity: 1; animation: none !important; }
   .js .cycle .cycle__draw { stroke-dashoffset: 0; animation: none !important; }
 }
+
+/* =========================================================
+   テスト：ポップ版FV（このテスト用コピーだけ。本番には入れない）
+   ・左上と右上から紐がのびる
+   ・さやの作品が上からゆっくり降りてきて、紐に下がる → ぴょこぴょこ揺れる
+   ・スクロールすると、noteのさやのイラストがあとからついてくる
+   ========================================================= */
+:root {
+  --pop-ink: #3a2e5f;     /* ふちどりの濃い紫紺 */
+  --pop-pink: #ff6b9a;
+  --pop-yellow: #ffc83d;
+  --pop-sky: #4fb3ff;
+  --pop-mint: #3ccf9e;
+  --pop-bg: #fff6df;
+  --font-pop: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+}
+
+.fv--pop {
+  background:
+    radial-gradient(circle at 50% 62%, #fffaf0 0 30%, transparent 60%),
+    var(--pop-bg);
+  color: var(--pop-ink);
+}
+/* 紙ふぶきのような水玉 */
+.pop-dots {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, var(--pop-pink) 0 5px, transparent 6px),
+    radial-gradient(circle, var(--pop-sky) 0 4px, transparent 5px),
+    radial-gradient(circle, var(--pop-yellow) 0 6px, transparent 7px),
+    radial-gradient(circle, var(--pop-mint) 0 4px, transparent 5px);
+  background-size: 230px 210px, 170px 250px, 290px 270px, 200px 190px;
+  background-position: 20px 40px, 110px 140px, 60px 200px, 160px 20px;
+  opacity: .32;
+}
+
+/* 紐：2本を少しずらして重ねて、よった紐のように */
+.pop-strings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pop-string {
+  fill: none;
+  stroke: var(--pop-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.pop-string--twist {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: .012 .018;
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+.pop-string--l:not(.pop-string--twist) { stroke: var(--pop-pink); }
+.pop-string--r:not(.pop-string--twist) { stroke: var(--pop-sky); }
+.fv--pop.is-strings .pop-string { animation: stringIn 1.6s cubic-bezier(.5,0,.2,1) forwards; }
+.fv--pop.is-strings .pop-string--r { animation-delay: .25s; }
+.fv--pop.is-strings .pop-string--twist { animation: fadeIn .6s ease 1.5s forwards; }
+@keyframes stringIn { to { stroke-dashoffset: 0; } }
+
+/* 作品カード：位置（left/top）はJSが紐の上で計算する */
+.pop-cards { position: absolute; inset: 0; pointer-events: none; }
+.pop-card {
+  position: absolute;
+  width: var(--card-w, clamp(84px, 11.5vw, 175px));
+  margin-left: calc(var(--card-w, clamp(84px, 11.5vw, 175px)) / -2);
+}
+.pop-card__drop { transform: translateY(-120vh); }
+.pop-card.is-on .pop-card__drop {
+  animation: cardFall 2.8s cubic-bezier(.3,.7,.4,1) forwards;
+}
+/* 上からゆっくり降りてきて、紐にかかったところで、ぽよんと弾む */
+@keyframes cardFall {
+  0%   { transform: translateY(-120vh) rotate(-10deg); }
+  62%  { transform: translateY(14px) rotate(5deg); }
+  76%  { transform: translateY(-10px) rotate(-3deg); }
+  88%  { transform: translateY(4px) rotate(1deg); }
+  100% { transform: none; }
+}
+/* 下がったあとは、ずっとぴょこぴょこ揺れる */
+.pop-card__swing {
+  position: relative;
+  transform-origin: 50% 0;
+  animation: bob 2.6s ease-in-out calc(var(--n) * -0.7s) infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  25%      { transform: rotate(0deg) translateY(-7px); }
+  50%      { transform: rotate(5deg) translateY(0); }
+  75%      { transform: rotate(0deg) translateY(-7px); }
+}
+/* せんたくばさみ */
+.pop-card__pin {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  z-index: 2;
+  width: 14px;
+  height: 30px;
+  margin-left: -7px;
+  border: 3px solid var(--pop-ink);
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--c) 0 46%, var(--pop-ink) 46% 54%, var(--c) 54%);
+}
+.pop-card__art {
+  aspect-ratio: 4 / 5;
+  border: 3px solid var(--pop-ink);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 7px #fff, 6px 7px 0 rgba(58, 46, 95, .9);
+  background:
+    radial-gradient(circle at 30% 30%, #fff 0 8%, transparent 9%),
+    radial-gradient(circle at 70% 64%, rgba(255,255,255,.55) 0 18%, transparent 19%),
+    var(--c);
+}
+.pop-card__art > img { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); border-radius: 8px; }
+.pop-card__art.is-loaded { background: #fff; }
+.pop-card__art .art__ph {
+  inset: 7px;
+  border-radius: 8px;
+  color: #fff;
+  font-family: var(--font-pop);
+  font-weight: 700;
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: .06em;
+  text-shadow: 0 1px 0 rgba(58,46,95,.5);
+}
+
+/* 文字：ぽんっと弾んで出る */
+.fv--pop .fv__inner { margin-top: clamp(170px, 27vh, 270px); }
+.fv--pop .fv__logo-img { width: min(400px, 78vw); }
+.pop-sig { display: block; width: min(200px, 46vw); height: auto; margin: 4px auto 0; }
+.fv--pop .fv__copy {
+  font-family: var(--font-pop);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 34px);
+  letter-spacing: .1em;
+  color: var(--pop-ink);
+}
+.fv--pop .fv__copy .ch:nth-of-type(4n+1) { color: var(--pop-pink); }
+.fv--pop .fv__copy .ch:nth-of-type(4n+3) { color: #1f8fe0; }
+.fv--pop .fv__sub {
+  display: inline-block;
+  padding: .3em 1.1em;
+  border: 2.5px solid var(--pop-ink);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-pop);
+  font-weight: 500;
+  color: var(--pop-ink);
+  box-shadow: 3px 4px 0 var(--pop-ink);
+}
+.js .pop-sig { opacity: 0; }
+.fv--pop.is-text .fv__logo-img { animation: popIn .9s cubic-bezier(.3,1.6,.5,1) forwards; }
+.fv--pop.is-text .pop-sig      { animation: fadeIn 1s ease .5s forwards; }
+.fv--pop.is-text .fv__copy .ch { animation: popIn .7s cubic-bezier(.3,1.8,.5,1) calc(.7s + var(--i) * .07s) forwards; }
+.fv--pop.is-text .fv__sub      { animation: popIn .8s cubic-bezier(.3,1.6,.5,1) 1.8s forwards; }
+@keyframes popIn {
+  0%   { opacity: 0; transform: translateY(18px) scale(.6); }
+  100% { opacity: 1; transform: none; }
+}
+.js .page-home .menu-btn { animation-delay: 2.4s; }
+
+/* ついてくる、さや */
+.buddy {
+  position: fixed;
+  left: clamp(10px, 2vw, 28px);
+  bottom: clamp(14px, 3vh, 32px);
+  z-index: 40;
+  width: clamp(68px, 7vw, 104px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+  will-change: transform;
+}
+.buddy.is-show { opacity: 1; }
+.buddy__hop { transform-origin: 50% 100%; }
+.buddy img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 3px solid var(--pop-ink);
+  box-shadow: 0 0 0 4px #fff, 4px 6px 0 4px rgba(58, 46, 95, .85);
+  background: #fff;
+}
+/* 追いかけているあいだは、ぴょこぴょこ跳ねる */
+.buddy.is-moving .buddy__hop { animation: hop .42s ease-in-out infinite; }
+@keyframes hop {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1, 1); }
+  50%      { transform: translateY(-12px) rotate(var(--tilt, 0deg)) scale(.96, 1.04); }
+}
+@media (max-width: 600px) {
+  .pop-card { --card-w: clamp(66px, 20vw, 120px); }
+  .pop-card__art .art__ph { font-size: 9px; word-break: keep-all; letter-spacing: 0; }
+  .fv--pop .fv__inner { margin-top: 36vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-string { stroke-dashoffset: 0; animation: none !important; }
+  .pop-string--twist { opacity: 1; }
+  .pop-card__drop, .pop-card.is-on .pop-card__drop { transform: none; animation: none; }
+  .pop-card__swing { animation: none; }
+  .js .pop-sig { opacity: 1; animation: none !important; }
+  .buddy, .buddy.is-moving .buddy__hop { transition: none; animation: none; }
+}
