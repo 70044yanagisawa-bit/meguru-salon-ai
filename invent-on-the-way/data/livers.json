@@ -207,6 +207,35 @@
       ],
       "works": [],
       "pickup": null
+    },
+    {
+      "slug": "moon",
+      "name": "裕",
+      "catch": "",
+      "intro": "",
+      "genres": [],
+      "photo": "moon.webp",
+      "is_new": true,
+      "video": "",
+      "style": {
+        "content": "",
+        "audience": "",
+        "time": "",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@_moon_271"
+        }
+      ],
+      "works": [],
+      "pickup": null
     }
   ]
 }
