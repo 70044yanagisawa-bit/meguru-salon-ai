@@ -236,6 +236,37 @@
       ],
       "works": [],
       "pickup": null
+    },
+    {
+      "slug": "ena",
+      "name": "えな",
+      "catch": "220クラウン後期乗り",
+      "intro": "20歳。愛車は220クラウン後期です。",
+      "genres": [
+        "車"
+      ],
+      "photo": "ena.webp",
+      "is_new": true,
+      "video": "",
+      "style": {
+        "content": "",
+        "audience": "",
+        "time": "",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@enasuke29"
+        }
+      ],
+      "works": [],
+      "pickup": null
     }
   ]
 }
