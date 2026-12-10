@@ -110,6 +110,103 @@
       ],
       "works": [],
       "pickup": null
+    },
+    {
+      "slug": "yui",
+      "name": "yui_nurse",
+      "catch": "看護はまじめに、人生は自由に。",
+      "intro": "看護師9年目。2026年11月から訪問看護師として働いています。訪問看護師の気ままな日常と、ときどきナースの働き方やキャリアについて発信しています。",
+      "genres": [
+        "看護師",
+        "日常",
+        "キャリア"
+      ],
+      "photo": "yui.webp",
+      "is_new": true,
+      "video": "",
+      "style": {
+        "content": "",
+        "audience": "",
+        "time": "",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@yuitin_nurse"
+        }
+      ],
+      "works": [],
+      "pickup": null
+    },
+    {
+      "slug": "risa",
+      "name": "RISA",
+      "catch": "daily 非日常",
+      "intro": "日本と世界を行き来する、日常の中の非日常を発信しています。",
+      "genres": [
+        "日常",
+        "海外"
+      ],
+      "photo": "risa.webp",
+      "is_new": true,
+      "video": "",
+      "style": {
+        "content": "",
+        "audience": "",
+        "time": "",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@ram26222"
+        }
+      ],
+      "works": [],
+      "pickup": null
+    },
+    {
+      "slug": "ikupoyo",
+      "name": "いくぽよ",
+      "catch": "ギャルマインドアラサー",
+      "intro": "25歳で営業の最年少所長になり、年収1000万円。そのすべてを手放して、ベンチャーの人事・キャリアコーチへ。100名以上の採用に携わり、30歳でDJデビューしました。",
+      "genres": [
+        "キャリア",
+        "DJ"
+      ],
+      "photo": "ikupoyo.webp",
+      "is_new": true,
+      "video": "",
+      "style": {
+        "content": "",
+        "audience": "",
+        "time": "",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@iku_poyo"
+        }
+      ],
+      "works": [],
+      "pickup": null
     }
   ]
 }
