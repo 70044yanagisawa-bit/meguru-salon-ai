@@ -110,6 +110,38 @@
       ],
       "works": [],
       "pickup": null
+    },
+    {
+      "slug": "ikupoyo",
+      "name": "いくぽよ",
+      "catch": "ギャルマインドアラサー",
+      "intro": "25歳で営業の最年少所長になり、年収1000万円。そのすべてを手放して、ベンチャーの人事・キャリアコーチへ。100名以上の採用に携わり、30歳でDJデビューしました。",
+      "genres": [
+        "キャリア",
+        "DJ"
+      ],
+      "photo": "ikupoyo.webp",
+      "is_new": true,
+      "video": "",
+      "style": {
+        "content": "",
+        "audience": "",
+        "time": "",
+        "app": "TikTok LIVE",
+        "first": ""
+      },
+      "profile": [],
+      "interview": [],
+      "challenge": "",
+      "support_voice": "",
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@iku_poyo"
+        }
+      ],
+      "works": [],
+      "pickup": null
     }
   ]
 }
