@@ -78,3 +78,4 @@ PHP が動かない場所（Cloudflare の仮サイト）では、自動でメ�
 - 前回アップした内容をサーバーの `.ftp-deploy-sync-state.json` に記録し、変わったファイルだけ送る。サイトから消したファイルはサーバーからも消える（`.htaccess` でブラウザからは見えない）
 - クライアントが置いた `sitemap.xml`・`robots.txt`・`google*.html`・`error/` は一度もアップしていないので、消されない
 - 手で動かすとき：GitHub の Actions →「Deploy to onamae.com」→「Run workflow」
+- 自動アップの前にサーバーから消したいもの（仕組みができる前から入っていた古いページや写真）は、`deploy/remove.txt` に1行ずつ書く。安全のため `livers/` と `assets/` の中だけ消せる
