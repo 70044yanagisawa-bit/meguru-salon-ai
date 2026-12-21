@@ -1,0 +1,45 @@
+# Invent on the way のサイトを、お名前.com のサーバーへ自動でアップする。
+# main に invent-on-the-way/ の変更が入ったとき（または Actions 画面の「Run workflow」）に動く。
+# 接続情報は GitHub のシークレット（FTP_SERVER / FTP_USERNAME / FTP_PASSWORD）に保存し、ここには書かない。
+# 前回アップした内容を覚えていて、変わったファイルだけ送る。サイトから消したファイルはサーバーからも消す。
+# クライアントが置いた sitemap.xml・robots.txt・google*.html・error/ は、ここからは一度もアップしないので消さない。
+name: Deploy to onamae.com
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "invent-on-the-way/public/**"
+      - "invent-on-the-way/deploy/htaccess"
+      - ".github/workflows/deploy-onamae.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-onamae
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare upload folder
+        run: python3 invent-on-the-way/tools/prepare_upload.py
+
+      - name: Upload to onamae.com (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: invent-on-the-way/dist/upload/
+          server-dir: ./
+          timeout: 120000

@@ -5,6 +5,8 @@
 # http で来たアクセスを https に転送する。
 # サーバーの前段で https を受けている場合（X-Forwarded-Proto）も考慮して、転送が繰り返されないようにしている。
 RewriteEngine On
+# 自動アップ（GitHub Actions）が使う記録ファイルは、ブラウザからは見せない
+RewriteRule ^\.ftp-deploy-sync-state\.json$ - [F,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]

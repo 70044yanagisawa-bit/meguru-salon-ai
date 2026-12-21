@@ -69,3 +69,12 @@ PHP が動かない場所（Cloudflare の仮サイト）では、自動でメ�
 - `logo-basic.png`（基本ロゴ）→ `public/assets/logo-basic.png`（トップのFV・フッター・リンクのプレビュー画像）
 - `logo-horizontal.png`（横組み）→ `public/assets/logo-horizontal.png`（ヘッダー）
 - `logo-sns-1024.png`（SNSプロフィール用）→ ブラウザのタブ・ホーム画面のアイコンの元
+
+## 本番（お名前.com）への自動アップ
+
+`main` に `invent-on-the-way/public/` の変更が入ると、GitHub Actions（`.github/workflows/deploy-onamae.yml`）が FTPS でお名前.com にアップする。
+- 中身は `tools/prepare_upload.py` が作る（ZIPと同じ：preview・lab・_headers は除き、`deploy/htaccess` を `.htaccess` として入れる）
+- 接続情報は GitHub のシークレット `FTP_SERVER`・`FTP_USERNAME`・`FTP_PASSWORD` に保存（コードには書かない）
+- 前回アップした内容をサーバーの `.ftp-deploy-sync-state.json` に記録し、変わったファイルだけ送る。サイトから消したファイルはサーバーからも消える（`.htaccess` でブラウザからは見えない）
+- クライアントが置いた `sitemap.xml`・`robots.txt`・`google*.html`・`error/` は一度もアップしていないので、消されない
+- 手で動かすとき：GitHub の Actions →「Deploy to onamae.com」→「Run workflow」
