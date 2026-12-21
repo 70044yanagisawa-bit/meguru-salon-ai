@@ -3,10 +3,8 @@
 # 安全のため、livers/ と assets/ の中だけ消せる。消し終わっても、残しておいて問題ない（無いものは何もしない）。
 livers/yui
 livers/risa
-livers/ena
 assets/livers/yui.webp
 assets/livers/risa.webp
-assets/livers/ena.webp
 assets/logo-wordmark.png
 assets/logo-wordmark-nolime.png
 assets/logo-lime.png
