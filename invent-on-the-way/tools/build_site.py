@@ -262,7 +262,7 @@ def build_news(n, livers, news, r):
 </section>''' if sched else ""}
 {f'''<section class="nd-sec">
   <div class="wrap nd-wrap">
-    <h2>説明会でお話しすること</h2>
+    <h2>{E(n.get("topics_title") or "説明会でお話しすること")}</h2>
     <ol class="nd-topics">{topics}</ol>
   </div>
 </section>''' if topics else ""}
