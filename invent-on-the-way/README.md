@@ -47,6 +47,34 @@ python3 tools/make_zip.py
 
 `dist/invent-on-the-way-upload.zip` の中の `upload` フォルダの中身を、サーバーの `public_html/invent.coembody.jp` に入れる（`.htaccess` 含む）。
 
+## アクセス解析（GA4）
+
+`data/site.json` の `ga4_id` に測定ID（`G-` から始まる）を入れて生成すると、本番の全ページに GA4 のタグが入る（/preview/ と /lab/ には入らない）。
+クリックは `assets/analytics.js` がイベントとして送る：`line_click`（LINEボタン）、`tiktok_click`（TikTok）、`contact_click`（お問い合わせへのリンク）、`outbound_click`（その他の外部リンク）、`business_inquiry`（企業向けフォームの送信、対象ライバー付き）。
+
+## お問い合わせフォーム（企業向け）
+
+`public/contact/send.php` が、お名前.com のサーバー上で info@coembody.jp にメールを送る（PHP の mb_send_mail）。
+送信元は info@coembody.jp、返信先（Reply-To）は入力されたメールアドレス。迷惑メール対策として、隠し入力欄・同じIPからの連続送信の制限（60秒）・他サイトからの送信の拒否を入れている。
+PHP が動かない場所（Cloudflare の仮サイト）では、自動でメールアプリを開く方法に切り替わる。
+
 ## 掲載しないもの
 
-確認できていない条件（報酬率・費用・違約金・ノルマ・受付時間・対応地域など）は載せない。確定したら `/join/` と `/conditions/` に追記する。
+確認できていない条件（報酬率・違約金・ノルマ・受付時間・対応地域など）は載せない。費用は「初期費用0円（登録料・運用費・研修費すべて無料）」が代表から確定済み（2026年12月1日）。確定したら `/join/` と `/conditions/` に追記する。
+
+## ロゴ（原本）
+
+ロゴの原本は `brand/` に置いてある（`brand-guidelines.pdf` から取り出した画像そのもの）。
+サイトに出すロゴは、必ずこの原本の画像を使う。形を描き直したり、一部だけ切り出して動かしたりしない（ガイドライン：伸ばす・色を変える・影・切り取りは禁止）。
+- `logo-basic.png`（基本ロゴ）→ `public/assets/logo-basic.png`（トップのFV・フッター・リンクのプレビュー画像）
+- `logo-horizontal.png`（横組み）→ `public/assets/logo-horizontal.png`（ヘッダー）
+- `logo-sns-1024.png`（SNSプロフィール用）→ ブラウザのタブ・ホーム画面のアイコンの元
+
+## 本番（お名前.com）への自動アップ
+
+`main` に `invent-on-the-way/public/` の変更が入ると、GitHub Actions（`.github/workflows/deploy-onamae.yml`）が FTPS でお名前.com にアップする。
+- 中身は `tools/prepare_upload.py` が作る（ZIPと同じ：preview・lab・_headers は除き、`deploy/htaccess` を `.htaccess` として入れる）
+- 接続情報は GitHub のシークレット `FTP_SERVER`・`FTP_USERNAME`・`FTP_PASSWORD` に保存（コードには書かない）
+- 前回アップした内容をサーバーの `.ftp-deploy-sync-state.json` に記録し、変わったファイルだけ送る。サイトから消したファイルはサーバーからも消える（`.htaccess` でブラウザからは見えない）
+- クライアントが置いた `sitemap.xml`・`robots.txt`・`google*.html`・`error/` は一度もアップしていないので、消されない
+- 手で動かすとき：GitHub の Actions →「Deploy to onamae.com」→「Run workflow」

@@ -38,6 +38,15 @@ def filled(v):
 
 
 # ---------------------------------------------------------------- 共通パーツ
+def ga4_tag():
+    gid = SITE.get("ga4_id") or ""
+    if not re.fullmatch(r"G-[A-Z0-9]+", gid):
+        return ""
+    return (f'<!-- GA4 -->\n<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+            f"gtag('js',new Date());gtag('config','{gid}');</script>\n<script src=\"/assets/analytics.js\" defer></script>\n")
+
+
 def head(title, desc, noindex=False):
     TYPEKIT = (f'\n<link rel="stylesheet" href="https://use.typekit.net/{E(SITE["typekit_id"])}.css">' if filled(SITE.get("typekit_id")) else "")
     robots = '\n<meta name="robots" content="noindex,nofollow">' if noindex else ""
@@ -48,14 +57,23 @@ def head(title, desc, noindex=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">{robots}
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invent on the way">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="https://invent.coembody.jp/assets/ogp.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://invent.coembody.jp/assets/ogp.png?v=2">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css?v=20261130">
-<script>document.documentElement.classList.add("js")</script>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
+<link rel="stylesheet" href="/assets/style.css?v=20261209a">
+<script>document.documentElement.classList.add("js");(function(){{var r=document.documentElement,w=0;function f(){{if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh100",innerHeight+"px")}}f();addEventListener("resize",f)}})()</script>
+{"" if noindex else ga4_tag()}</head>
 <body>
 '''
 
@@ -97,7 +115,7 @@ def footer(r):
     return f'''<footer>
   <div class="wrap ft">
     <div>
-      <img src="/assets/logo-basic.png" alt="Invent on the way" width="1428" height="433">
+      <img src="/assets/logo-basic.png" alt="Invent on the way" width="1428" height="433" loading="lazy" decoding="async">
       <div>ライバー事務所 × コーチング</div>
       <div class="company"><b>会社概要</b>{"".join(company)}</div>
       <div style="margin-top:8px">© 2026 {E(s["company"])}</div>
@@ -115,7 +133,7 @@ def preview_banner():
 def photo(l, photos_dir, cls="", alt_suffix=""):
     if filled(l.get("photo")) and photos_dir:
         return (f'<img src="{photos_dir}/{E(l["photo"])}" alt="{E(l["name"])}{alt_suffix}" '
-                f'width="800" height="1000" loading="lazy" class="{cls}">')
+                f'width="800" height="1000" loading="lazy" decoding="async" class="{cls}">')
     return f'<div class="ph {cls}">{CAM}<span>写真：ライバー本人</span></div>'
 
 
@@ -157,21 +175,118 @@ def liver_card(l, r, photos_dir):
       </li>'''
 
 
+def guide_faq_html():
+    """事務所提供のQ&A（data/faq_guide.json）を、よくある質問の形にする。トップと「所属について」で共通。"""
+    out = []
+    for it in load("faq_guide.json")["faq"]:
+        body = "".join(f"<p>{E(x)}</p>" for x in it["a"])
+        ck = it.get("check")
+        if ck:
+            body += (f'<div class="faq-check"><b>{E(ck["title"])}</b><ul>'
+                     + "".join(f"<li>{E(x)}</li>" for x in ck["items"]) + "</ul></div>")
+        if it.get("line"):
+            body += f'<div class="btns faq-btns">{line_btn("公式LINEで相談する")}</div>'
+        out.append(f'      <details><summary><span>{E(it["q"])}</span></summary><div class="d-body">{body}</div></details>')
+    return "\n".join(out)
+
+
 def news_list(news, livers_by_slug, r, limit=None):
     out = []
     for n in sorted(news, key=lambda x: x["date"], reverse=True)[:limit]:
         chips = "".join(f'<a class="chip-link" href="{r}/livers/{s}/">{E(livers_by_slug[s]["name"])}</a>'
                         for s in n.get("livers", []) if s in livers_by_slug)
         body = f'<p>{E(n["body"])}</p>' if filled(n.get("body")) else ""
+        meta = f'<div class="news-meta"><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><span class="news-cat">{E(n["category"])}</span></div>'
+        if filled(n.get("slug")):
+            # 詳しいページがあるニュース：見出し画像つきのカードにして、詳しいページへリンク
+            img = (f'<div class="news-thumb"><img src="{E(n["image"])}" alt="" width="1200" height="630" loading="lazy" decoding="async"></div>'
+                   if filled(n.get("image")) else "")
+            out.append(f'''      <li class="news-item news-card">
+        <a href="{r}/news/{n["slug"]}/">{img}<div class="news-card-body">{meta}<p class="news-title">{E(n["title"])}</p><span class="lcard-more">詳しく見る <span aria-hidden="true">→</span></span></div></a>
+      </li>''')
+            continue
         out.append(f'''      <li class="news-item">
-        <div class="news-meta"><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><span class="news-cat">{E(n["category"])}</span></div>
+        {meta}
         <div><p class="news-title">{E(n["title"])}</p>{body}{f'<div class="news-livers">{chips}</div>' if chips else ""}</div>
       </li>''')
     return '<ul class="news">\n' + "\n".join(out) + "\n    </ul>"
 
 
+def build_news(n, livers, news, r):
+    """ニュースの詳しいページ（/news/<slug>/）"""
+    title = n["title"]
+    desc = n.get("lead") or title
+    page = head(f"{title}｜Invent on the way", desc)
+    if filled(n.get("image")):
+        page = page.replace('content="https://invent.coembody.jp/assets/ogp.png?v=2"',
+                            f'content="https://invent.coembody.jp{E(n["image"])}"')
+    page += header(r, True, any(x.get("pickup") for x in livers))
+    sched = "".join(f"<li>{E(d)}</li>" for d in n.get("schedule", []))
+    method = ""
+    if n.get("method"):
+        method = '<h2 class="nd-h2-2">開催方法</h2><div class="nd-method">' + "".join(f"<p>{E(x)}</p>" for x in n["method"]) + "</div>"
+    st = n.get("stream")
+    if st and filled(st.get("url")):
+        # 配信するアカウント：TikTokのアイコンつきで、アカウントへのリンクにする
+        method += (f'<div class="nd-stream"><p class="nd-stream-k">{E(st.get("label") or "配信アカウント")}</p>'
+                   f'<a class="nd-stream-a" href="{E(st["url"])}" target="_blank" rel="noopener">'
+                   f'<span class="sns-ico" style="background:#000">{SNS_ICONS["tiktok"][1]}</span>'
+                   f'<span><b>{E(st.get("name") or "")}</b><span class="nd-handle">{E(st.get("handle") or "")}</span></span>'
+                   f'<span class="nd-stream-go">TikTokで見る →</span></a></div>')
+    topics = "".join(f'<li><span class="s-num">{i+1:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></li>'
+                     for i, (t, d) in enumerate(n.get("topics", [])))
+    # 見出しは「TikTok LIVE」と、その後ろの言葉を、それぞれ途中で切れないかたまりにする
+    if "LIVE " in title:
+        a, b = title.split("LIVE ", 1)
+        title_html = f'<span class="ib">{E(a)}LIVE</span> <span class="ib">{E(b)}</span>'
+    else:
+        title_html = E(title)
+    img = (f'<figure class="nd-img"><img src="{E(n["image"])}" alt="{E(title)}" width="1200" height="630"></figure>'
+           if filled(n.get("image")) else "")
+    page += f'''<main class="news-detail">
+<section class="nd-head">
+  <div class="wrap nd-wrap">
+    <p class="crumb"><a href="{r}/">トップ</a> ／ <a href="{r}/#news">ニュース・イベント</a></p>
+    <div class="news-meta"><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><span class="news-cat">{E(n["category"])}</span></div>
+    <h1 class="nd-title">{title_html}</h1>
+    {img}
+    {f'<p class="nd-lead">{E(n["lead"])}</p>' if filled(n.get("lead")) else ""}
+  </div>
+</section>
+{f'''<section class="nd-sec">
+  <div class="wrap nd-wrap">
+    <h2>日程</h2>
+    <ul class="nd-schedule">{sched}</ul>
+    {method}
+  </div>
+</section>''' if sched else ""}
+{f'''<section class="nd-sec">
+  <div class="wrap nd-wrap">
+    <h2>説明会でお話しすること</h2>
+    <ol class="nd-topics">{topics}</ol>
+  </div>
+</section>''' if topics else ""}
+{f'''<section class="nd-sec nd-apply">
+  <div class="wrap nd-wrap">
+    <h2>参加のお申し込み</h2>
+    <p>{E(n["apply"])}</p>
+    <div class="btns">{line_btn(E(n.get("apply_label") or "LINEで申し込む"))}</div>
+    <p class="note pp-link">お申し込みの前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
+  </div>
+</section>''' if filled(n.get("apply")) else ""}
+</main>
+
+{footer(r)}
+<a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
+</body>
+</html>
+'''
+    return page
+
+
 WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(encoding="utf-8")
 FV = (Path(__file__).resolve().parent / "partials" / "fv.html").read_text(encoding="utf-8")
+STAFF = (Path(__file__).resolve().parent / "partials" / "staff.html").read_text(encoding="utf-8")
 
 SUPPORT = [
     ("コーチがつく", "所属するライバーにコーチがつき、配信の悩みや状態を一緒に整理します。"),
@@ -270,13 +385,14 @@ def build_top(livers, news, r, photos_dir, preview):
 
     faq = [
         ("配信をしたことがなくても大丈夫ですか？", "大丈夫です。配信の準備やテーマ選びから、コーチや仲間と一緒に考えられます。"),
-        ("費用や報酬はどうなっていますか？", "費用や報酬の条件は、面談の際にご説明します。"),
+        ("費用や報酬はどうなっていますか？", "初期費用は0円です。登録料・運用費・研修費は、すべて無料です。報酬の条件は、面談の際にご説明します。"),
         ("活動の条件はありますか？", "TikTok LIVE の報酬制度やイベントには、配信日数や時間などの条件があります。事務所としての活動条件は、面談の際にご説明します。"),
         ("仕事や学校と両立できますか？", "生活のペースをお聞きしたうえで、続け方を一緒に考えます。"),
         ("顔出しは必須ですか？", "顔出しは自由です。顔を出さない配信も選べます。どんな見せ方がよいかは、一緒に考えます。"),
         ("年齢の条件はありますか？", "所属のお申し込みは、満18歳以上の方が対象です。TikTok LIVEの利用条件も事前に確認します。"),
     ]
     faq_html = "\n".join(f'      <details><summary><span>{E(q)}</span></summary><div class="d-body">{E(a)}</div></details>' for q, a in faq)
+    faq_html += "\n" + guide_faq_html()
     flow = [("相談", "LINEで、知りたいことや今の配信状況をお送りください。"), ("ご連絡", "内容を確認し、担当者から面談の日程をご連絡します。"),
             ("面談", "配信の経験や目標、生活のペースをお聞きします。"), ("条件の確認", "支援内容・報酬・契約・退所の条件を一緒に確認します。"),
             ("活動スタート", "ご本人の意思で所属を決めてから、TikTok LIVE の準備を進めます。")]
@@ -307,6 +423,7 @@ def build_top(livers, news, r, photos_dir, preview):
       <li><b>TikTok LIVE</b>専門</li>
       <li><b>コーチ</b>がつく</li>
       <li><b>顔出し</b>は自由</li>
+      <li><b>初期費用</b>0円</li>
     </ul>
   </div>
 </section>
@@ -318,7 +435,7 @@ def build_top(livers, news, r, photos_dir, preview):
       <h2>所属ライバー</h2>
       <p class="sec-copy">あなたらしさが、誰かの楽しみになる。</p>
     </div>
-    <ul class="liver-grid n{min(len(livers), 4)}">
+    <ul class="liver-grid n{min(len(livers), 4)}" data-autoflow="3500">
 {cards}
     </ul>
   </div>
@@ -335,6 +452,8 @@ def build_top(livers, news, r, photos_dir, preview):
   </div>
 </section>
 
+<!-- 相談にのる担当者・コーチ（部品は tools/partials/staff.html） -->
+{STAFF}
 {news_sec}
 <!-- FLOW & FAQ -->
 <section id="join-faq">
@@ -379,8 +498,9 @@ def build_top(livers, news, r, photos_dir, preview):
 
 <a class="float-line" href="{E(SITE.get("line_url") or (r + "/contact/#join"))}" target="_blank" rel="noopener">LINEで相談</a>
 <script src="/assets/reveal.js"></script>
-<script src="/assets/lab-anim.js?v=20261130"></script>
-<script src="/assets/lab-critters.js?v=20261130"></script>
+<script src="/assets/autoflow.js?v=20261209a"></script>
+<script src="/assets/lab-anim.js?v=20261209a"></script>
+<script src="/assets/lab-critters.js?v=20261209a"></script>
 </body>
 </html>
 '''
@@ -536,14 +656,16 @@ def build_contact(livers, r, preview):
       <span class="ccard-k">企業・団体の方</span>
       <h2>お仕事のご依頼・ご相談</h2>
       <p>PR配信やイベント出演など、所属ライバーへのお仕事のご相談を受け付けています。</p>
-      <form class="biz-form" id="biz-form" data-email="{E(email)}">
+      <form class="biz-form" id="biz-form" action="/contact/send.php" method="post" data-email="{E(email)}">
+        <input type="hidden" name="liver_name" value="">
+        <div class="hp" aria-hidden="true"><label>ウェブサイト（入力しないでください）<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label><span class="lb">会社名・団体名<span class="req">必須</span></span><input name="company" required autocomplete="organization"></label>
         <label><span class="lb">ご担当者名<span class="req">必須</span></span><input name="person" required autocomplete="name"></label>
         <label><span class="lb">メールアドレス<span class="req">必須</span></span><input name="email" type="email" required autocomplete="email"></label>
         <label><span class="lb">ご相談したいライバー<span class="opt">任意</span></span><select name="liver"><option value="">未定・おまかせ</option>{opts}</select></label>
         <label><span class="lb">ご相談内容<span class="req">必須</span></span><textarea name="body" rows="6" required placeholder="内容、時期、ご予算の目安など"></textarea></label>
         <p class="note">送信前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
-        <button class="btn" type="submit">メールで送る</button>
+        <button class="btn" type="submit">送信する</button>
         <p class="note form-msg" role="status"></p>
       </form>
     </div>
@@ -553,17 +675,33 @@ def build_contact(livers, r, preview):
 
 {footer(r)}
 <script>
-// ?liver=slug で来たとき、対象ライバーを選んだ状態にする。送信はメールアプリで行う
+// ?liver=slug で来たとき、対象ライバーを選んだ状態にする。
+// 送信はサーバー（/contact/send.php）から info@coembody.jp にメールで届ける。
+// サーバーがPHPを動かせない場所（仮サイトなど）では、メールアプリを開く方法に切り替える。
 (function(){{
   var f=document.getElementById('biz-form'),q=new URLSearchParams(location.search).get('liver');
   if(q){{f.liver.value=q;}}
-  f.addEventListener('submit',function(e){{
-    e.preventDefault();
-    var to=f.dataset.email,msg=f.querySelector('.form-msg');
-    if(!to){{msg.textContent='送信先のメールアドレスを設定中のため、現在は送信できません。';return;}}
-    var liver=f.liver.options[f.liver.selectedIndex].text;
+  var msg=f.querySelector('.form-msg'),btn=f.querySelector('button[type=submit]');
+  function liverName(){{return f.liver.value?f.liver.options[f.liver.selectedIndex].text:'';}}
+  function viaMailApp(){{
+    var to=f.dataset.email,liver=liverName()||'未定・おまかせ';
     var body='会社名：'+f.company.value+'\\nご担当者：'+f.person.value+'\\nメール：'+f.email.value+'\\n対象ライバー：'+liver+'\\n\\n'+f.body.value;
     location.href='mailto:'+to+'?subject='+encodeURIComponent('【お仕事のご相談】'+liver)+'&body='+encodeURIComponent(body);
+  }}
+  f.addEventListener('submit',function(e){{
+    e.preventDefault();
+    f.liver_name.value=liverName();
+    btn.disabled=true;btn.textContent='送信中…';msg.className='note form-msg';msg.textContent='';
+    fetch(f.action,{{method:'POST',body:new FormData(f),headers:{{'Accept':'application/json'}}}})
+      .then(function(r){{return r.json().then(function(j){{return {{status:r.status,j:j}};}},function(){{throw new Error('no-php');}});}})
+      .then(function(res){{
+        if(res.j.ok){{
+          msg.className='form-msg ok';msg.textContent=res.j.message;f.reset();
+          if(typeof gtag==='function')gtag('event','business_inquiry_sent',{{liver:f.liver_name.value||'none'}});
+        }}else{{msg.className='form-msg ng';msg.textContent=res.j.message;}}
+      }})
+      .catch(function(){{viaMailApp();}})
+      .then(function(){{btn.disabled=false;btn.textContent='送信する';}});
   }});
 }})();
 </script>
@@ -575,7 +713,7 @@ def build_contact(livers, r, preview):
 
 # ---------------------------------------------------------------- 条件ページ（未確定のため項目のみ）
 def build_conditions():
-    items = [("報酬", "報酬の仕組みと、受け取り方"), ("費用", "登録や所属にかかる費用の有無"),
+    items = [("報酬", "報酬の仕組みと、受け取り方"), ("費用", "初期費用は0円。登録料・運用費・研修費は、すべて無料です"),
              ("活動条件", "配信日数や時間など、事務所としての活動条件（TikTok LIVE 側の条件も含めて）"),
              ("契約期間・手続き", "契約期間、途中で終了するときの手続き、更新について"),
              ("退所・その後の活動", "退所するときの手続きと、契約終了後の活動について")]
@@ -756,6 +894,9 @@ def build(livers, news, out, r, photos_dir, preview):
     for l in livers:
         write(out / "livers" / l["slug"] / "index.html", build_liver(l, livers, news, r, photos_dir, preview))
     write(out / "contact" / "index.html", build_contact(livers, r, preview))
+    for n in news:
+        if filled(n.get("slug")):
+            write(out / "news" / n["slug"] / "index.html", build_news(n, livers, news, r))
 
 
 def sync_join():
@@ -765,9 +906,13 @@ def sync_join():
     s = re.sub(r"<header>.*?</header>", header("", bool(load("news.json")["news"]),
                                                any(l.get("pickup") for l in load("livers.json")["livers"])), s, count=1, flags=re.S)
     s = re.sub(r"<footer>.*?</footer>", footer(""), s, count=1, flags=re.S)
+    s = re.sub(r"<!-- FAQ-GUIDE -->.*?<!-- /FAQ-GUIDE -->",
+               lambda m: "<!-- FAQ-GUIDE -->\n" + guide_faq_html() + "\n      <!-- /FAQ-GUIDE -->", s, count=1, flags=re.S)
     fonts = re.search(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?', head("", "")).group(0)
     s = re.sub(r'<link href="https://fonts.googleapis.com/css2\?[^"]*" rel="stylesheet">(\n<link rel="stylesheet" href="https://use.typekit.net/[^"]*">)?',
                lambda m: fonts, s, count=1)
+    s = re.sub(r"<!-- GA4 -->.*?analytics\.js\" defer></script>\n", "", s, flags=re.S)
+    s = s.replace("</head>", ga4_tag() + "</head>", 1)
     p.write_text(wrap_html(s), encoding="utf-8")
     lab = PUB / "lab" / "index.html"
     if lab.exists():

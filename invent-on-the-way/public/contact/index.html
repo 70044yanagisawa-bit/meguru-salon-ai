@@ -5,13 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>お問い合わせ｜Invent on the way</title>
 <meta name="description" content="所属の相談、企業からのお仕事のご依頼はこちら。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invent on the way">
+<meta property="og:title" content="お問い合わせ｜Invent on the way">
+<meta property="og:description" content="所属の相談、企業からのお仕事のご依頼はこちら。">
+<meta property="og:image" content="https://invent.coembody.jp/assets/ogp.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://invent.coembody.jp/assets/ogp.png?v=2">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261130">
-<script>document.documentElement.classList.add("js")</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261209a">
+<script>document.documentElement.classList.add("js");(function(){var r=document.documentElement,w=0;function f(){if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh100",innerHeight+"px")}f();addEventListener("resize",f)})()</script>
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MZSS04GRP7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MZSS04GRP7');</script>
+<script src="/assets/analytics.js" defer></script>
 </head>
 <body>
 <header>
@@ -51,14 +64,16 @@
       <span class="ccard-k">企業・団体の<wbr>方</span>
       <h2>お仕事の<wbr>ご依頼・ご相談</h2>
       <p>PR配信や<wbr>イベント出演など、<wbr>所属ライバーへの<wbr>お仕事のご相談を<wbr>受け付けています。</p>
-      <form class="biz-form" id="biz-form" data-email="info@coembody.jp">
+      <form class="biz-form" id="biz-form" action="/contact/send.php" method="post" data-email="info@coembody.jp">
+        <input type="hidden" name="liver_name" value="">
+        <div class="hp" aria-hidden="true"><label>ウェブサイト<wbr>（入力しないでください）<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label><span class="lb">会社名・団体名<span class="req">必須</span></span><input name="company" required autocomplete="organization"></label>
         <label><span class="lb">ご担当者名<span class="req">必須</span></span><input name="person" required autocomplete="name"></label>
         <label><span class="lb">メールアドレス<span class="req">必須</span></span><input name="email" type="email" required autocomplete="email"></label>
-        <label><span class="lb">ご相談したい<wbr>ライバー<span class="opt">任意</span></span><select name="liver"><option value="">未定・おまかせ</option><option value="mukky">ムキムキむっきー</option><option value="hal">高木ハル</option></select></label>
+        <label><span class="lb">ご相談したい<wbr>ライバー<span class="opt">任意</span></span><select name="liver"><option value="">未定・おまかせ</option><option value="mukky">ムキムキむっきー</option><option value="hal">高木ハル</option><option value="saya">さや</option><option value="ikupoyo">いくぽよ</option><option value="moon">裕</option></select></label>
         <label><span class="lb">ご相談内容<span class="req">必須</span></span><textarea name="body" rows="6" required placeholder="内容、時期、ご予算の目安など"></textarea></label>
         <p class="note">送信前に、<a href="/privacy/">プライバシーポリシー</a>を<wbr>ご確認ください。</p>
-        <button class="btn" type="submit">メールで<wbr>送る</button>
+        <button class="btn" type="submit">送信する</button>
         <p class="note form-msg" role="status"></p>
       </form>
     </div>
@@ -69,7 +84,7 @@
 <footer>
   <div class="wrap ft">
     <div>
-      <img src="/assets/logo-basic.png" alt="Invent on the way" width="1428" height="433">
+      <img src="/assets/logo-basic.png" alt="Invent on the way" width="1428" height="433" loading="lazy" decoding="async">
       <div>ライバー事務所 × コーチング</div>
       <div class="company"><b>会社概要</b><div>運営 CoEmbody株式会社 <wbr>「共に体現する」</div><div>代表取締役 片岡 和也</div><div>設立 2024年2月</div><div>所在地 〒108-0073 東京都港区三田3丁目4番3号 RIPL9. 104</div></div>
       <div style="margin-top:8px">© 2026 CoEmbody株式会社</div>
@@ -78,17 +93,33 @@
   </div>
 </footer>
 <script>
-// ?liver=slug で来たとき、対象ライバーを選んだ状態にする。送信はメールアプリで行う
+// ?liver=slug で来たとき、対象ライバーを選んだ状態にする。
+// 送信はサーバー（/contact/send.php）から info@coembody.jp にメールで届ける。
+// サーバーがPHPを動かせない場所（仮サイトなど）では、メールアプリを開く方法に切り替える。
 (function(){
   var f=document.getElementById('biz-form'),q=new URLSearchParams(location.search).get('liver');
   if(q){f.liver.value=q;}
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var to=f.dataset.email,msg=f.querySelector('.form-msg');
-    if(!to){msg.textContent='送信先のメールアドレスを設定中のため、現在は送信できません。';return;}
-    var liver=f.liver.options[f.liver.selectedIndex].text;
+  var msg=f.querySelector('.form-msg'),btn=f.querySelector('button[type=submit]');
+  function liverName(){return f.liver.value?f.liver.options[f.liver.selectedIndex].text:'';}
+  function viaMailApp(){
+    var to=f.dataset.email,liver=liverName()||'未定・おまかせ';
     var body='会社名：'+f.company.value+'\nご担当者：'+f.person.value+'\nメール：'+f.email.value+'\n対象ライバー：'+liver+'\n\n'+f.body.value;
     location.href='mailto:'+to+'?subject='+encodeURIComponent('【お仕事のご相談】'+liver)+'&body='+encodeURIComponent(body);
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    f.liver_name.value=liverName();
+    btn.disabled=true;btn.textContent='送信中…';msg.className='note form-msg';msg.textContent='';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};},function(){throw new Error('no-php');});})
+      .then(function(res){
+        if(res.j.ok){
+          msg.className='form-msg ok';msg.textContent=res.j.message;f.reset();
+          if(typeof gtag==='function')gtag('event','business_inquiry_sent',{liver:f.liver_name.value||'none'});
+        }else{msg.className='form-msg ng';msg.textContent=res.j.message;}
+      })
+      .catch(function(){viaMailApp();})
+      .then(function(){btn.disabled=false;btn.textContent='送信する';});
   });
 })();
 </script>

@@ -60,7 +60,7 @@ def _merge_no(chunks, head=5, total=10):
 
 
 # 改行させない英語のまとまり
-_KEEP = [("TikTok LIVE", "TikTok\u00a0LIVE"), ("Invent on the way", "Invent\u00a0on\u00a0the\u00a0way")]
+_KEEP = [("TikTok LIVE", "TikTok\u00a0LIVE"), ("Invent on the way", "Invent\u00a0on\u00a0the\u00a0way"), ("Invent on the Way", "Invent\u00a0on\u00a0the\u00a0Way")]
 
 
 def _wrap_text(t):
