@@ -1046,3 +1046,24 @@ header{background:var(--white);transform:translateZ(0)}
 .faq-check li{position:relative;padding-left:22px;font-size:14px;color:var(--ink);line-height:1.8}
 .faq-check li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:700}
 .faq-btns{margin-top:14px}
+
+/* コラム */
+.col-list{list-style:none;display:grid;gap:14px;margin-top:20px}
+.col-item a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;text-decoration:none;color:var(--ink)}
+.col-item a:hover{border-color:var(--blue)}
+.col-item h3{font-size:19px;line-height:1.6;margin:8px 0 4px}
+.col-item p{font-size:15px;color:var(--ink-2);margin-bottom:6px}
+.col-detail .nd-lead{background:var(--blue-soft);border-radius:16px;padding:20px 22px}
+.col-sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.col-sec+.col-sec{margin-top:20px}
+.col-sec h2{border-bottom:2px solid var(--blue);padding-bottom:12px}
+.col-sec p{line-height:2}
+.col-sec p+p{margin-top:14px}
+.col-cards{list-style:none;display:grid;gap:12px;margin-top:18px}
+.col-cards li{border:1.5px solid var(--blue);border-radius:14px;padding:16px 18px}
+.col-cards h3{font-size:16px;color:var(--blue);margin-bottom:4px}
+.col-cards p{font-size:15px;line-height:1.9}
+.col-points{list-style:none;display:grid;gap:10px;margin-top:18px;background:var(--blue-soft);border-radius:14px;padding:18px 20px;font-weight:700}
+.col-points li{display:flex;gap:10px}
+.col-points li::before{content:"✓";color:var(--blue)}
+@media (max-width:560px){.col-sec{padding:20px 18px}.col-item a{padding:18px}}
