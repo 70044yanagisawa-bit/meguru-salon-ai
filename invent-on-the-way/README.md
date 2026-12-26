@@ -41,6 +41,8 @@ npx wrangler deploy
 
 公開する記事が1本もない間は、本番にコラム欄は出ない。
 
+予約するときは、下書きに `"publish_on": "2027-01-02"` を足して `main` に入れる（`.github/workflows/publish-column.yml` が当日の朝に公開する）。取りやめるときは `publish_on` の行を消す。
+
 ## 改行（スマホ・iPhone）
 
 生成時に `tools/phrase_wrap.py` が日本語の文節の切れ目に `<wbr>` を入れる（Google の BudouX を使用、`pip install budoux`）。
