@@ -28,6 +28,15 @@ def load(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
+COLUMN_NAV = False  # 公開する記事があるときだけ、メニューとフッターに「コラム」を出す
+
+
+def columns(preview):
+    """data/column.json の記事を新しい順に。"draft": true の記事は確認用（/preview/）にだけ出す。"""
+    items = [c for c in load("column.json")["column"] if preview or not c.get("draft")]
+    return sorted(items, key=lambda c: c["date"], reverse=True)
+
+
 def filled(v):
     """（…）だけの仮テキストや空は「未入力」とみなす。"""
     if v is None:
@@ -71,7 +80,7 @@ def head(title, desc, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">{TYPEKIT}
-<link rel="stylesheet" href="/assets/style.css?v=20261209a">
+<link rel="stylesheet" href="/assets/style.css?v=20261226a">
 <script>document.documentElement.classList.add("js");(function(){{var r=document.documentElement,w=0;function f(){{if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh100",innerHeight+"px")}}f();addEventListener("resize",f)}})()</script>
 {"" if noindex else ga4_tag()}</head>
 <body>
@@ -85,6 +94,8 @@ def header(r, has_news, has_pickup):
     items.append((f"{r}/#support", "サポート"))
     if has_news:
         items.append((f"{r}/#news", "ニュース"))
+    if COLUMN_NAV:
+        items.append((f"{r}/column/", "コラム"))
     items.append(("/join/", "所属について"))
     links = "".join(f'<a href="{h}">{t}</a>' for h, t in items)
     return f'''<header>
@@ -108,6 +119,8 @@ def footer(r):
     if filled(s.get("company_address")):
         company.append(f'<div>所在地 {E(s["company_address"])}</div>')
     links = [f'<a href="{r}/contact/">お問い合わせ</a>', '<a href="/join/">所属について</a>']
+    if COLUMN_NAV:
+        links.insert(1, f'<a href="{r}/column/">コラム</a>')
     links.append(f'<a href="{E(s["privacy_url"])}">プライバシーポリシー</a>' if filled(s.get("privacy_url"))
                  else '<span class="muted">プライバシーポリシー（準備中）</span>')
     sns = [f'<a href="{E(u)}">{n}</a>' for n, u in
@@ -284,6 +297,91 @@ def build_news(n, livers, news, r):
     return page
 
 
+def column_list(items, r):
+    out = "\n".join(f'''      <li class="col-item">
+        <a href="{r}/column/{c["slug"]}/">
+          <div class="news-meta"><time datetime="{c["date"]}">{c["date"].replace("-", ".")}</time><span class="news-cat">{E(c["category"])}</span></div>
+          <h3>{E(c["title"])}</h3>
+          <p>{E(c["lead"])}</p>
+          <span class="lcard-more">読む <span aria-hidden="true">→</span></span>
+        </a>
+      </li>''' for c in items)
+    return f'<ul class="col-list">\n{out}\n    </ul>'
+
+
+def column_index(items, livers, news, r, preview):
+    page = head(("【デザイン確認用】" if preview else "") + "コラム｜Invent on the way",
+                "TikTok LIVE を始める前の疑問や、配信のコツをまとめています。", noindex=preview)
+    page += preview_banner() if preview else ""
+    page += header(r, bool(news), any(x.get("pickup") for x in livers))
+    page += f'''
+<main>
+<section class="subpage-head" style="border-top:0">
+  <div class="wrap">
+    <p class="crumb"><a href="{r}/">トップ</a> ／ コラム</p>
+    <h1>コラム</h1>
+    <p class="lead">TikTok LIVE を始める前の疑問や、配信のコツをまとめています。</p>
+  </div>
+</section>
+<section style="border-top:0;padding-top:24px"><div class="wrap">
+    {column_list(items, r)}
+</div></section>
+</main>
+{footer(r)}
+</body>
+</html>
+'''
+    return page
+
+
+def column_section(h, paragraphs, extra=None):
+    """記事の1区切り（白い枠）。extra の cards は例の紹介、points はチェックつきの一覧。"""
+    extra = extra or {}
+    out = f'<div class="col-sec"><h2>{E(h)}</h2>' + "".join(f"<p>{E(x)}</p>" for x in paragraphs)
+    if extra.get("cards"):
+        out += '<ul class="col-cards">' + "".join(f"<li><h3>{E(t)}</h3><p>{E(x)}</p></li>" for t, x in extra["cards"]) + "</ul>"
+    if extra.get("points"):
+        out += '<ul class="col-points">' + "".join(f"<li>{E(x)}</li>" for x in extra["points"]) + "</ul>"
+    return out + "</div>"
+
+
+def column_page(c, livers, news, r, preview):
+    page = head(("【下書き】" if c.get("draft") else "") + f'{c["title"]}｜Invent on the way', c["lead"], noindex=preview)
+    page += preview_banner() if preview else ""
+    page += header(r, bool(news), any(x.get("pickup") for x in livers))
+    body = "".join(column_section(*sec) for sec in c["sections"])
+    page += f'''
+<main class="news-detail col-detail">
+<section class="nd-head">
+  <div class="wrap nd-wrap">
+    <p class="crumb"><a href="{r}/">トップ</a> ／ <a href="{r}/column/">コラム</a></p>
+    <div class="news-meta"><time datetime="{c["date"]}">{c["date"].replace("-", ".")}</time><span class="news-cat">{E(c["category"])}</span></div>
+    <h1 class="nd-title">{E(c["title"])}</h1>
+    <p class="nd-lead">{E(c["lead"])}</p>
+  </div>
+</section>
+<section class="nd-sec">
+  <div class="wrap nd-wrap">
+    {body}
+  </div>
+</section>
+<section class="nd-sec nd-apply">
+  <div class="wrap nd-wrap">
+    <h2>気になることは、LINEで聞いてください</h2>
+    <p>配信の経験がなくても大丈夫です。</p>
+    <div class="btns">{line_btn()}</div>
+    <p class="note pp-link">ご相談の前に、<a href="/privacy/">プライバシーポリシー</a>をご確認ください。</p>
+  </div>
+</section>
+</main>
+
+{footer(r)}
+</body>
+</html>
+'''
+    return page
+
+
 WHY = (Path(__file__).resolve().parent / "partials" / "why.html").read_text(encoding="utf-8")
 FV = (Path(__file__).resolve().parent / "partials" / "fv.html").read_text(encoding="utf-8")
 STAFF = (Path(__file__).resolve().parent / "partials" / "staff.html").read_text(encoding="utf-8")
@@ -383,6 +481,19 @@ def build_top(livers, news, r, photos_dir, preview):
 </section>
 '''
 
+    column_sec = ""
+    cols = columns(preview)
+    if cols:
+        column_sec = f'''<!-- COLUMN -->
+<section id="column">
+  <div class="wrap">
+    <h2>コラム</h2>
+    {column_list(cols[:3], r)}
+    <div class="btns"><a class="textlink" href="{r}/column/">コラムをすべて見る</a></div>
+  </div>
+</section>
+'''
+
     faq = [
         ("配信をしたことがなくても大丈夫ですか？", "大丈夫です。配信の準備やテーマ選びから、コーチや仲間と一緒に考えられます。"),
         ("費用や報酬はどうなっていますか？", "初期費用は0円です。登録料・運用費・研修費は、すべて無料です。報酬の条件は、面談の際にご説明します。"),
@@ -455,7 +566,7 @@ def build_top(livers, news, r, photos_dir, preview):
 <!-- 相談にのる担当者・コーチ（部品は tools/partials/staff.html） -->
 {STAFF}
 {news_sec}
-<!-- FLOW & FAQ -->
+{column_sec}<!-- FLOW & FAQ -->
 <section id="join-faq">
   <div class="wrap flow-faq">
     <div>
@@ -889,6 +1000,13 @@ def write(path, text):
 
 
 def build(livers, news, out, r, photos_dir, preview):
+    global COLUMN_NAV
+    cols = columns(preview)
+    COLUMN_NAV = bool(cols)
+    if cols:
+        write(out / "column" / "index.html", column_index(cols, livers, news, r, preview))
+        for c in cols:
+            write(out / "column" / c["slug"] / "index.html", column_page(c, livers, news, r, preview))
     write(out / "index.html", build_top(livers, news, r, photos_dir, preview))
     write(out / "livers" / "index.html", liver_list_page(livers, r, photos_dir, preview))
     for l in livers:
@@ -922,6 +1040,7 @@ def sync_join():
 if __name__ == "__main__":
     prod_l, prod_n = load("livers.json")["livers"], load("news.json")["news"]
     build(prod_l, prod_n, PUB, "", "/assets/livers", preview=False)
+    COLUMN_NAV = bool(columns(False))
     write(PUB / "conditions" / "index.html", build_conditions())
     write(PUB / "privacy" / "index.html", build_privacy())
     sync_join()

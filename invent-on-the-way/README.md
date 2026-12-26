@@ -33,6 +33,14 @@ python3 tools/build_site.py
 npx wrangler deploy
 ```
 
+## コラムを足すとき
+
+1. `data/column.json` に記事を追加し、`"draft": true` を付ける
+2. `python3 tools/build_site.py` → `/preview/column/` で確認する
+3. OK なら `draft` の行を消して、もう一度生成し、`main` に入れる（自動で公開される）
+
+公開する記事が1本もない間は、本番にコラム欄は出ない。
+
 ## 改行（スマホ・iPhone）
 
 生成時に `tools/phrase_wrap.py` が日本語の文節の切れ目に `<wbr>` を入れる（Google の BudouX を使用、`pip install budoux`）。
