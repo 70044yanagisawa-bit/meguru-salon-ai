@@ -999,6 +999,16 @@ def write(path, text):
     path.write_text(text, encoding="utf-8")
 
 
+def column_sitemap(cols):
+    """公開コラムだけをGoogle向けの別サイトマップにする。既存 sitemap.xml は変更しない。"""
+    urls = ["https://invent.coembody.jp/column/"]
+    urls += [f"https://invent.coembody.jp/column/{c['slug']}/" for c in cols]
+    entries = "\n".join(f"  <url><loc>{E(url)}</loc></url>" for url in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + entries + '\n</urlset>\n')
+
+
 def build(livers, news, out, r, photos_dir, preview):
     global COLUMN_NAV
     cols = columns(preview)
@@ -1007,6 +1017,8 @@ def build(livers, news, out, r, photos_dir, preview):
         write(out / "column" / "index.html", column_index(cols, livers, news, r, preview))
         for c in cols:
             write(out / "column" / c["slug"] / "index.html", column_page(c, livers, news, r, preview))
+        if not preview:
+            write(out / "sitemap-column.xml", column_sitemap(cols))
     write(out / "index.html", build_top(livers, news, r, photos_dir, preview))
     write(out / "livers" / "index.html", liver_list_page(livers, r, photos_dir, preview))
     for l in livers:
